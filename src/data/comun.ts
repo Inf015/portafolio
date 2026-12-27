@@ -49,7 +49,7 @@ export const imagenes = {
   "ing-pista-posiciones": { src: "/capturas/ing-pista-posiciones.png", ancho: 802, alto: 670 },
   "ing-pista-trazado": { src: "/capturas/ing-pista-trazado.png", ancho: 802, alto: 440 },
   "tinta-vestibulo": { src: "/capturas/tinta-de-luna.jpg", ancho: 1600, alto: 1000 },
-  "demo-clinica": { src: "/capturas/demo-clinica.jpg", ancho: 1600, alto: 1000 },
+  "demo-junco": { src: "/capturas/demo-junco.jpg", ancho: 1600, alto: 1000 },
   /* Recorte de Gestor para el índice: hasta el hueco después de la tercera tarjeta. */
   "gestor-indice": { src: "/capturas/gestor-indice.jpg", ancho: 1866, alto: 1166 },
 } as const;

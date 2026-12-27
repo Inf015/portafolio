@@ -549,9 +549,9 @@ export const en: Contenido = {
       estado: "Demonstration project",
       figuras: [
         {
-          recurso: "demo-clinica",
-          alt: "Website prototype for a made-up dental clinic, with buttons to book a visit.",
-          pie: "Prototype for a made-up business.",
+          recurso: "demo-junco",
+          alt: "Website prototype for an invented physiotherapy clinic, with buttons to choose where it hurts.",
+          pie: "Prototype for an invented business: visitors choose where it hurts.",
         },
       ],
     },

@@ -546,9 +546,9 @@ export const es: Contenido = {
       estado: "Proyecto demostrativo",
       figuras: [
         {
-          recurso: "demo-clinica",
-          alt: "Prototipo de sitio para una clínica dental inventada, con botones para pedir cita.",
-          pie: "Prototipo para un negocio inventado.",
+          recurso: "demo-junco",
+          alt: "Prototipo de sitio para una clínica de fisioterapia inventada, con botones para elegir la zona del dolor.",
+          pie: "Prototipo para un negocio inventado: el visitante elige dónde le duele.",
         },
       ],
     },
