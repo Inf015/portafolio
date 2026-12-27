@@ -152,7 +152,6 @@ body {
     display: none;
     width: 44px;
     height: 44px;
-    order: 3;
     place-items: center;
     border: 2px solid currentColor;
     border-radius: 8px;
@@ -488,15 +487,54 @@ body {
     }
   }
 
+  /*
+   * Bajo 1024px la foto ocupa lo que dejan el texto y la tira, entre un mínimo y el alto
+   * de siempre: así los botones no quedan debajo de la tira.
+   */
+  @media (max-width: 1023px) {
+    .portada-foto {
+      flex: 1 1 0;
+      min-height: 112px;
+      max-height: clamp(210px, 36svh, 520px);
+    }
+
+    /* Si aun así no cabe, la tira deja de ir pegada (lo mide el componente). */
+    .escenario[data-suelta] .tira {
+      position: static;
+    }
+  }
+
+  /* Muy bajas (teléfono apaisado): nunca cabe, tampoco antes de hidratar. */
+  @media (max-width: 1023px) and (max-height: 600px) {
+    .tira {
+      position: static;
+    }
+  }
+
   /* Teléfonos bajos: menos foto y menos letra para que los botones quepan. */
   @media (max-width: 1023px) and (max-height: 760px) {
+    /* Foto angosta: la cara y el cuello de la camisa quedan enteros sobre el nombre. */
     .portada-foto {
-      height: 200px;
-      margin-top: 0;
+      width: 250px;
+      max-width: 100%;
+      max-height: 200px;
+      margin: 0 auto;
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent),
+        linear-gradient(transparent, #000 9%, #000 82%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent),
+        linear-gradient(transparent, #000 9%, #000 82%, transparent);
+      mask-composite: intersect;
+    }
+
+    .capturas {
+      flex-basis: 140px;
     }
 
     .portada-foto img {
-      object-position: 50% 13%;
+      object-position: 50% 11%;
     }
 
     .portada-texto {
@@ -527,6 +565,27 @@ body {
 
     .portada .acciones {
       margin-top: 14px;
+    }
+  }
+
+  /* Teléfonos muy bajos: la captura cede más antes de soltar la tira. */
+  @media (max-width: 1023px) and (max-height: 660px) {
+    .capturas {
+      flex-basis: 96px;
+    }
+  }
+
+  /* Muy angostos: la ubicación puede partirse para no desbordar. */
+  @media (max-width: 379px) {
+    .sin-corte {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 379px) and (max-height: 660px) {
+    .portada-bajada {
+      font-size: 1rem;
+      line-height: 1.3;
     }
   }
 
@@ -1070,19 +1129,6 @@ body {
     object-position: 50% 0;
   }
 
-  .ficha-palabra {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-content: center;
-    padding: 8px;
-    font-family: var(--fuente-display), ui-sans-serif, sans-serif;
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
-    font-weight: 800;
-    line-height: 0.95;
-    text-align: center;
-  }
-
   .ficha h3 {
     margin-top: 12px;
     font-size: 1.75rem;
@@ -1101,6 +1147,57 @@ body {
 
   .ficha-destacado p {
     font-size: 1.1875rem;
+  }
+
+  /* Tarjeta de texto: ocupa el alto de la fila, como las que tienen captura. */
+  .ficha-texto a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px 16px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tinta) 11%, transparent);
+  }
+
+  .ficha-texto a:is(:hover, :focus-visible) {
+    outline: 4px solid var(--tinta);
+    outline-offset: 4px;
+  }
+
+  .ficha-texto h3 {
+    margin-top: 0;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .ficha-texto p {
+    margin-top: 10px;
+    font-size: 1.125rem;
+  }
+
+  .ficha-texto .ficha-dato {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 799px) {
+    .ficha-texto a {
+      padding: 14px 12px;
+    }
+
+    .ficha-texto h3 {
+      font-size: 1.875rem;
+    }
+
+    .ficha-texto p {
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    .ficha-texto .ficha-dato {
+      padding-top: 10px;
+    }
   }
 
   .ficha-lista a {
@@ -1423,6 +1520,10 @@ body {
     margin-top: 48px;
   }
 
+  .galeria .centrada {
+    margin-inline: auto;
+  }
+
   .caso-cuerpo {
     display: grid;
     gap: 40px;
@@ -1539,5 +1640,98 @@ body {
   .sitio *,
   .escenario {
     transition: none !important;
+  }
+}
+
+/*
+ * Imprimir la portada o un caso: papel blanco, tinta oscura y nada fijo. Todo cuelga de
+ * `.sitio`, así que el CV conserva sus propias reglas (`cv.css`).
+ */
+@media print {
+  body:has(.sitio) {
+    background: #fff;
+  }
+
+  body:has(.sitio) .saltar,
+  .sitio :is(.cab, .tira, .filtros, .vecinos, .capturas) {
+    display: none !important;
+  }
+
+  .sitio,
+  .sitio * {
+    --fondo: #fff !important;
+    --tinta: #0e1626 !important;
+    background: transparent !important;
+    color: #0e1626 !important;
+    transition: none !important;
+  }
+
+  .sitio {
+    font-size: 11pt;
+  }
+
+  .sitio .escenario {
+    display: block;
+    min-height: 0;
+  }
+
+  .sitio .escenas {
+    display: block;
+  }
+
+  .sitio .escena {
+    display: block;
+    min-height: 0;
+    padding: 0 0 8mm;
+    visibility: visible;
+    opacity: 1;
+    break-inside: avoid;
+  }
+
+  .sitio .portada-foto {
+    width: 40mm;
+    height: 50mm;
+    min-height: 0;
+    margin: 0 clamp(20px, 3.9vw, 56px);
+    mask-image: none;
+  }
+
+  .sitio .portada-texto {
+    margin: 4mm 0 0;
+    padding-block: 0;
+  }
+
+  .sitio .portada h1 {
+    font-size: 3rem;
+  }
+
+  .sitio .proyecto .frase,
+  .sitio .caso .frase {
+    margin-top: 2mm;
+    font-size: 2rem;
+  }
+
+  .sitio .proyecto .acciones {
+    display: none;
+  }
+
+  .sitio .seccion {
+    padding: 8mm 0 0;
+  }
+
+  .sitio .titulo-contacto,
+  .sitio .titulo-seccion {
+    font-size: 2.5rem;
+    break-after: avoid;
+  }
+
+  .sitio :is(.ficha, .bloque, figure, .puestos > li) {
+    break-inside: avoid;
+  }
+
+  .sitio .caso figure img {
+    max-height: 100mm;
+    object-fit: contain;
+    object-position: left;
   }
 }

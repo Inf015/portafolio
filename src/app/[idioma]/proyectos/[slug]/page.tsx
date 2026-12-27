@@ -40,22 +40,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: titulo,
       description: p.resumen,
       siteName: perfil.nombre,
-      // Declarar `openGraph` aquí pisa la imagen heredada del segmento del idioma.
-      images: [{ url: `/${idioma}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title: titulo, description: p.resumen },
   };
 }
 
+/** Capturas que a su tamaño de archivo se ven desproporcionadas: van más pequeñas y centradas. */
+const ANCHO_MAXIMO: Partial<Record<Figura["recurso"], number>> = { "franky-registro": 560 };
+
 /** Una captura del caso, nunca más grande que su archivo ni más alta que la pantalla. */
 function Captura({ figura: f, principal = false }: { figura: Figura; principal?: boolean }) {
   const img = imagenes[f.recurso];
   const a = img.ancho / img.alto;
+  const tope = ANCHO_MAXIMO[f.recurso];
   return (
     <figure
+      className={tope ? "centrada" : undefined}
       style={{
         flex: `${a} 1 ${Math.round(a * 300)}px`,
-        maxWidth: `min(100%, ${img.ancho}px, calc(80svh * ${a}))`,
+        maxWidth: `min(100%, ${tope ?? img.ancho}px, calc(80svh * ${a}))`,
       }}
     >
       <CapturaSegunPantalla

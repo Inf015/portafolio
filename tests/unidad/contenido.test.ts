@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ejecucion, imagenes } from "@/data/comun";
 import {
   contenido,
+  datoDe,
+  enlaceDeIdioma,
   IDIOMAS,
   proyectoConVecinos,
   rutas,
@@ -138,7 +140,55 @@ describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
     expect(c.cv.archivoPdf).toMatch(/^[A-Za-z0-9_.-]+\.pdf$/);
   });
 
-  it("los certificados no llevan año, salvo el ISTQB en progreso", () => {
+  it("la línea de estado suma la cifra de pruebas, sacada de `cifra`", () => {
+    const franky = c.proyectos.find((p) => p.slug === "franky")!;
+    expect(datoDe(franky)).toBe(`${franky.estado}. ${franky.cifra!.valor} ${franky.cifra!.nota}.`);
+    const gestor = c.proyectos.find((p) => p.slug === "gestor")!;
+    expect(datoDe(gestor)).toBe(`${gestor.estado}.`);
+    const infanteria = c.proyectos.find((p) => p.slug === "la-infanteria")!;
+    expect(datoDe(infanteria)).toBe(`${infanteria.cifra!.valor} ${infanteria.cifra!.nota}.`);
+  });
+
+  it("no lista VPN entre las habilidades", () => {
+    expect(c.habilidades.flatMap((g) => g.items)).not.toContain("VPN");
+  });
+
+  it("dice qué negocio es el de Gestor", () => {
+    const gestor = c.proyectos.find((p) => p.slug === "gestor")!;
+    const negocio = idioma === "es" ? /negocio de páginas web/ : /website business/;
+    expect(gestor.frase).toMatch(negocio);
+    expect(gestor.lineaCv).toMatch(negocio);
+  });
+
+  it("los casos no repiten bloques ni el estado", () => {
+    const de = (slug: string) => c.proyectos.find((p) => p.slug === slug)!;
+    expect(de("focused").caso.verifique).toBeUndefined();
+    expect(de("facturacion").caso.resultado).toBeUndefined();
+    for (const p of c.proyectos) {
+      if (!p.estado || !p.caso.resultado) continue;
+      expect(p.caso.resultado.toLowerCase(), p.slug).not.toContain(p.estado.toLowerCase());
+    }
+  });
+
+  it("dice en la portada que está abierto a cualquier puesto, una sola vez", () => {
+    const abierto = idioma === "es" ? /cualquier puesto/i : /any software engineering/i;
+    expect(c.disponibilidad).toMatch(abierto);
+    expect(c.sobreMi.join(" ")).not.toMatch(abierto);
+  });
+
+  it("el enlace de idioma conserva la página y el hash", () => {
+    const otro = idioma === "es" ? "en" : "es";
+    expect(enlaceDeIdioma(`/${idioma}`, idioma, otro, "#franky")).toBe(`/${otro}#franky`);
+    expect(enlaceDeIdioma(`/${idioma}/proyectos/gestor`, idioma, otro, "")).toBe(
+      `/${otro}/proyectos/gestor`,
+    );
+  });
+
+  it("los certificados no llevan año", () => {
+    for (const cert of c.certificaciones) expect(cert).not.toHaveProperty("anio");
+  });
+
+  it("los certificados van en orden", () => {
     const sinAnio = c.certificaciones.filter((x) => !x.nombre.startsWith("ISTQB"));
     expect(sinAnio.map((x) => x.nombre)).toEqual([
       "Git y GitHub",
@@ -147,7 +197,6 @@ describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
       "HTML5",
       "Internet Security",
     ].map((n) => (idioma === "en" && n === "Git y GitHub" ? "Git and GitHub" : n)));
-    expect(sinAnio.every((x) => x.anio === undefined)).toBe(true);
     expect(c.certificaciones[0].nombre).toBe("ISTQB Foundation Level");
   });
 

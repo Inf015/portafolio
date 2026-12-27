@@ -8,6 +8,7 @@ import { Habilidades } from "@/components/Habilidades";
 import { Portada } from "@/components/Portada";
 import { Proyectos } from "@/components/Proyectos";
 import { esIdioma } from "@/data/contenido";
+import { jsonSeguro, persona } from "@/lib/persona";
 
 export default async function Inicio({ params }: { params: Promise<{ idioma: string }> }) {
   const { idioma } = await params;
@@ -15,6 +16,7 @@ export default async function Inicio({ params }: { params: Promise<{ idioma: str
 
   return (
     <div className="sitio">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonSeguro(persona(idioma)) }} />
       <CabeceraSitio idioma={idioma} />
       <main id="contenido">
         <Portada idioma={idioma} />

@@ -31,7 +31,7 @@ export function Formacion({ idioma }: { idioma: Idioma }) {
                 <li key={x.nombre}>
                   <strong>{x.nombre}</strong>
                   <span>
-                    {[x.emisor, x.estado, x.anio].filter(Boolean).join(", ")}
+                    {[x.emisor, x.estado].filter(Boolean).join(", ")}
                   </span>
                 </li>
               ))}

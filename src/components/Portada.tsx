@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { imagenes, perfil } from "@/data/comun";
-import { contenido, rutas, type Idioma, type Proyecto } from "@/data/contenido";
+import { contenido, datoDe, rutas, type Idioma, type Proyecto } from "@/data/contenido";
 import { paleta, temas, variables } from "@/data/temas";
 import { CapturaSegunPantalla } from "./CapturaSegunPantalla";
 import { Escenario, type Miniatura } from "./Escenario";
@@ -65,7 +65,7 @@ export function Portada({ idioma }: { idioma: Idioma }) {
           </h1>
           <p className="portada-titular">{c.titular}</p>
           <p className="portada-bajada">
-            {c.sobreMi[0]} <span className="sin-corte">{c.ubicacion}.</span>
+            {c.sobreMi[0]} {c.disponibilidad} <span className="sin-corte">{c.ubicacion}.</span>
           </p>
           <p className="acciones">
             <a href="#contacto" className="boton boton-lleno">
@@ -99,6 +99,7 @@ function EscenaProyecto({ proyecto: p, idioma }: { proyecto: Proyecto; idioma: I
     0,
   );
   const unaSola = capturas.length === 1 && principal;
+  const dato = datoDe(p);
 
   return (
     <section
@@ -113,7 +114,7 @@ function EscenaProyecto({ proyecto: p, idioma }: { proyecto: Proyecto; idioma: I
         <h2 id={`titulo-${p.slug}`}>{p.nombre}</h2>
         <p className={`frase ${p.frase.length > 44 ? "frase-larga" : ""}`}>{p.frase}</p>
         <p className="proyecto-datos">
-          {p.tags.join(", ")}.{p.estado && <span>{p.estado}.</span>}
+          {p.tags.join(", ")}.{dato && <span>{dato}</span>}
         </p>
         <p className="acciones">
           <a href={rutas.proyecto(idioma, p.slug)} className="boton boton-lleno">

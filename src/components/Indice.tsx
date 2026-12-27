@@ -12,6 +12,8 @@ export type Ficha = {
   nivel: Nivel;
   categorias: Categoria[];
   href: string;
+  /** Estado y cifra: la tercera línea de las tarjetas sin captura. */
+  dato: string;
   imagen?: { src: string; ancho: number; alto: number };
 };
 
@@ -49,12 +51,19 @@ export function Indice({ titulo, fichas, textos }: Props) {
       </p>
 
       <ul className="indice">
-        {fichas.map((f) => (
-          <li key={f.slug} className={`ficha ficha-${f.nivel}`} data-slug={f.slug} hidden={!visibles.includes(f)}>
-            <Link href={f.href}>
-              {f.nivel !== "lista" && (
-                <span className="ficha-media" aria-hidden="true">
-                  {f.imagen ? (
+        {fichas.map((f) => {
+          // Un proyecto de peso medio sin captura se presenta como tarjeta de texto.
+          const deTexto = f.nivel === "secundario" && !f.imagen;
+          return (
+            <li
+              key={f.slug}
+              className={`ficha ficha-${f.nivel}${deTexto ? " ficha-texto" : ""}`}
+              data-slug={f.slug}
+              hidden={!visibles.includes(f)}
+            >
+              <Link href={f.href}>
+                {f.imagen && f.nivel !== "lista" && (
+                  <span className="ficha-media" aria-hidden="true">
                     <Image
                       src={f.imagen.src}
                       alt=""
@@ -62,16 +71,15 @@ export function Indice({ titulo, fichas, textos }: Props) {
                       height={f.imagen.alto}
                       sizes={f.nivel === "destacado" ? "(min-width: 800px) 50vw, 100vw" : "(min-width: 800px) 25vw, 50vw"}
                     />
-                  ) : (
-                    <span className="ficha-palabra">{f.nombre}</span>
-                  )}
-                </span>
-              )}
-              <h3>{f.nombre}</h3>
-              <p>{f.frase}</p>
-            </Link>
-          </li>
-        ))}
+                  </span>
+                )}
+                <h3>{f.nombre}</h3>
+                <p>{f.frase}</p>
+                {deTexto && <p className="ficha-dato">{f.dato}</p>}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

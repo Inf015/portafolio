@@ -20,9 +20,10 @@ export const en: Contenido = {
   ubicacion: "Santo Domingo, Dominican Republic",
 
   sobreMi: [
-    "I am a software engineer, graduated Magna Cum Laude from INTEC. I work at Carga Fácil GHH as a junior developer and in IT support.",
-    "I build software from start to finish, with a focus on QA and applied artificial intelligence. I am open to any software engineering role.",
+    "I am a software engineer and graduated Magna Cum Laude from INTEC. I work at Carga Fácil GHH as a junior developer and in IT support.",
+    "My emphasis is on QA and applied artificial intelligence: I look for what breaks in software, and I use AI where it solves something concrete.",
   ],
+  disponibilidad: "Open to any software engineering role.",
 
   secciones: {
     proyectos: { titulo: "Projects" },
@@ -165,7 +166,6 @@ export const en: Contenido = {
         "Docker",
         "systemd",
         "nginx",
-        "VPN",
         "Backups",
         "Monitoring",
       ],
@@ -197,7 +197,7 @@ export const en: Contenido = {
       logros: [
         "I build and maintain the team's web platform in Next.js and Supabase: a public site and an authenticated admin panel.",
         `I back the site with ${cifraDe("La Infantería")} vitest unit tests, plus smoke and security suites.`,
-        "I run the shop's systems and lead brand identity, online presence and results documentation.",
+        "I run the workshop's systems and lead brand identity, online presence and results documentation.",
       ],
       tags: ["Next.js", "Supabase", "vitest", "Security testing", "Brand"],
     },
@@ -218,15 +218,15 @@ export const en: Contenido = {
         problema:
           "While driving you cannot read tables or type. You have to ask out loud and get a short, correct answer.",
         hice: [
-          "I recognize speech on the computer itself with ONNX models, triggered by a controller button so it only listens when I ask.",
-          "I record telemetry as fixed-length binary records, because in JSON each hour would take about eight times more space.",
+          "Speech is recognized on the computer itself with ONNX models, and a controller button triggers it, so it only listens when I ask.",
+          "I record telemetry as fixed-length binary records, because in JSON each hour would take about eight times as much space.",
           "The language model interprets what I say, but the code validates the command and computes the numbers, because in a test the models reversed a fuel figure.",
-          "I split recording, voice and answers into processes with a supervisor, because an audio or recognition fault can close a whole process without the code being able to catch it.",
+          "I split recording, voice and answers into processes with a supervisor, because an audio or recognition fault can crash a whole process without the code being able to catch it.",
         ],
         verifique:
           "With pytest I test the calculations, the adapters and the processes, using fake parts and recorded laps instead of a running game. The tests protect that recording continues even if another part fails and that a number I did not say is not accepted without confirmation. An independent verification found that restarting with a full disk split the recorded session, and I fixed it.",
         resultado:
-          "It is in development and I do not use it in real races yet. I test it with recorded laps and with the simulator.",
+          "I do not use it in real races yet. I test it with recorded laps and with the simulator.",
       },
       tags: ["Python", "ONNX", "Anthropic API", "pytest", "Voice"],
       estado: "In development",
@@ -262,7 +262,7 @@ export const en: Contenido = {
         problema:
           "I wanted my own assistant and a place to run my services, with control over what each part is allowed to do.",
         hice: [
-          "A voice assistant for the web, the iPhone and the Apple Watch. Code handles simple commands without a model, to answer sooner, and a local model answers when the quota runs out.",
+          "A voice assistant for the web, the iPhone and the Apple Watch. Code handles simple commands without a model, so it answers faster, and a local model answers when the quota runs out.",
           "Anything arriving by email, audio or screenshot is treated as data and never as a command, and an email stays pending until I approve it, so someone else's text cannot act in my name.",
           "A web panel with typed actions instead of free-form commands, two-step confirmation and a record of every run, so a misheard phrase cannot execute anything by itself.",
           "I designed, directed and validated the infrastructure, built with AI help: Proxmox, Linux, systemd and Docker, with backups and monitoring.",
@@ -270,7 +270,7 @@ export const en: Contenido = {
         verifique:
           "The pytest tests use real files and SQLite databases in temporary folders, and only mock external calls. They protect rules that must not break: one fails if a secret appears in the repository and others require confirmation before an email is sent.",
         resultado:
-          "In daily use, to set reminders, check my pending items and ask questions by voice.",
+          "I use it daily to set reminders, check my to-dos and ask questions by voice.",
       },
       tags: ["Python", "Proxmox", "Linux", "Docker", "systemd", "pytest"],
       estado: "In use",
@@ -291,8 +291,8 @@ export const en: Contenido = {
     {
       slug: "gestor",
       nombre: "Gestor",
-      frase: "Clients, collections and follow-up for my business in one place",
-      lineaCv: "FastAPI and SQLite system for the prospects, clients, jobs and collections of my business",
+      frase: "Clients, collections and follow-up for my website business",
+      lineaCv: "FastAPI and SQLite system for the prospects, clients, jobs and collections of my website business",
       resumen:
         "My own system for finding website clients and looking after them. It brings together prospects, clients, collections, ongoing jobs and follow-up.",
       rol: "Author",
@@ -310,7 +310,7 @@ export const en: Contenido = {
         verifique:
           "With pytest I cover the pages, the collections, the migrations and the deployment. Among other things, they check that a maintenance fee is not billed twice, that the application keeps responding while the database is busy and that a phone number does not end up in the server logs.",
         resultado:
-          "In production: it is where I keep the business's prospects, ongoing jobs and collections.",
+          "It is where I keep the business's prospects, ongoing jobs and collections.",
       },
       tags: ["Python", "FastAPI", "SQLite", "Jinja2", "systemd", "pytest"],
       estado: "In production",
@@ -354,7 +354,7 @@ export const en: Contenido = {
         verifique:
           "With pytest I cover the bot commands, the sources, the conversion and the subscriptions. Several tests pin failures that already happened, such as a broken source that looked up to date or a device type that made the conversion fail.",
         resultado:
-          "In production, with real users who get the new chapters of their series on their reader.",
+          "Real users get the new chapters of their series on their reader.",
       },
       tags: ["Python", "Telegram Bot API", "Docker", "pytest"],
       estado: "In production",
@@ -378,13 +378,13 @@ export const en: Contenido = {
       nombre: "La Infantería Motorsport",
       frase: "A racing team's site and admin panel, with tested permissions",
       resumen:
-        "Web platform for the team and the shop on Next.js and Supabase. It has a public site and an authenticated admin panel.",
+        "Web platform for the team and its workshop, built on Next.js and Supabase. It has a public site and an authenticated admin panel.",
       rol: "Development, QA and administration",
       nivel: "secundario",
       categorias: ["web", "qa"],
       caso: {
         problema:
-          "The site had to show the cars, results and products of the team and the shop, with content published without touching code.",
+          "The site had to show the cars, results and products of the team and the workshop, with content published without touching code.",
         hice: [
           "The public site and the admin panel, separated by route.",
           "Database permission rules so the public can only read what is published.",
@@ -442,8 +442,6 @@ export const en: Contenido = {
           "The functional test cases for the patient and clinical staff flows.",
           "Regression suites before each release, with defect tracking in Azure DevOps.",
         ],
-        verifique:
-          "Functional cases and regression over the patient and clinical staff modules.",
       },
       tags: ["Flutter", "Dart", "Manual QA", "Azure DevOps"],
       estado: "Final degree project",
@@ -466,7 +464,6 @@ export const en: Contenido = {
           "Prescription reading from a photo with Claude Haiku; the photo is not stored.",
         ],
         verifique: "Automated vitest tests.",
-        resultado: "In use.",
       },
       tags: ["Next.js", "PostgreSQL", "Anthropic API", "vitest"],
       estado: "In use",
@@ -579,7 +576,6 @@ export const en: Contenido = {
       nombre: "ISTQB Foundation Level",
       emisor: "ISTQB",
       estado: "In progress",
-      anio: "2026",
     },
     { nombre: "Git and GitHub", emisor: "Ademass" },
     { nombre: "Python", emisor: "Ademass" },

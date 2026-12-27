@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { contenido } from "@/data/contenido";
-import { SITIO } from "@/data/comun";
+import { perfil, SITIO } from "@/data/comun";
 import { IDIOMAS } from "@/data/idiomas";
 
 /**
@@ -32,6 +32,16 @@ const escaparRegex = (texto: string) => texto.replace(/[.*+?^${}()|[\]\\]/g, "\\
 /** El `href` del enlace canónico de una página. */
 const canonico = (html: string) =>
   html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0].match(/href="([^"]+)"/)?.[1] ?? "";
+
+/** El `content` de una etiqueta `meta` por su `property`. */
+const meta = (html: string, propiedad: string) =>
+  html.match(new RegExp(`<meta property="${propiedad}" content="([^"]*)"`))?.[1] ?? "";
+
+/** La URL de los metadatos apunta al dominio canónico; aquí se pide al sitio levantado. */
+const rutaDe = (url: string) => {
+  const u = new URL(url.replace(/&amp;/g, "&"), BASE);
+  return u.pathname + u.search;
+};
 
 const proyectosDe = (idioma: (typeof IDIOMAS)[number]) => contenido[idioma].proyectos;
 
@@ -107,9 +117,47 @@ describe.each(IDIOMAS)("el sitio en %s", (idioma) => {
     const html = await (await pedir(`/${idioma}`)).text();
     expect(html).toMatch(/property="og:image"/);
 
-    const r = await pedir(`/${idioma}/opengraph-image`);
-    expect(r.status).toBe(200);
-    expect(r.headers.get("content-type")).toContain("image/png");
+    const imagen = await pedir(rutaDe(meta(html, "og:image")));
+    expect(imagen.status).toBe(200);
+    expect(imagen.headers.get("content-type")).toContain("image/png");
+  });
+
+  it("describe la imagen en su idioma", async () => {
+    const html = await (await pedir(`/${idioma}`)).text();
+    expect(meta(html, "og:image:alt")).toBe(escapar(`${perfil.nombre}, ${contenido[idioma].titulo}`));
+  });
+
+  it("cada proyecto tiene su propia imagen, con su nombre en el texto alternativo", async () => {
+    const vistas = new Set<string>();
+    for (const p of proyectosDe(idioma)) {
+      const html = await (await pedir(`/${idioma}/proyectos/${p.slug}`)).text();
+      expect(meta(html, "og:image"), p.slug).toContain(`/proyectos/${p.slug}/opengraph-image`);
+      expect(meta(html, "og:image:alt"), p.slug).toBe(escapar(`${p.nombre}: ${p.frase}`));
+      vistas.add(meta(html, "og:image"));
+    }
+    expect(vistas.size).toBe(proyectosDe(idioma).length);
+    const imagen = await pedir(rutaDe([...vistas][0]));
+    expect(imagen.status).toBe(200);
+    expect(imagen.headers.get("content-type")).toContain("image/png");
+  }, 60_000);
+
+  it("la portada lleva JSON-LD de la persona, sin teléfono", async () => {
+    const html = await (await pedir(`/${idioma}`)).text();
+    const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "";
+    expect(json).not.toBe("");
+    expect(JSON.parse(json)["@type"]).toBe("Person");
+    expect(json).not.toMatch(/telephone/i);
+  });
+
+  it("el índice nombra cada proyecto una sola vez en su enlace", async () => {
+    const html = await (await pedir(`/${idioma}`)).text();
+    const fichas = [...html.matchAll(/<li class="ficha [^"]*" data-slug="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+    expect(fichas).toHaveLength(proyectosDe(idioma).length);
+    for (const [, slug, dentro] of fichas) {
+      const nombre = proyectosDe(idioma).find((p) => p.slug === slug)!.nombre;
+      const texto = dentro.replace(/<[^>]+>/g, "|");
+      expect(texto.split("|").filter((t) => t === escapar(nombre)), slug).toHaveLength(1);
+    }
   });
 });
 

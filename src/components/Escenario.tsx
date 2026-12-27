@@ -61,6 +61,29 @@ export function Escenario({ miniaturas, textos, children }: Props) {
     return () => window.removeEventListener("hashchange", desdeHash);
   }, [miniaturas, irA]);
 
+  /*
+   * La tira se queda pegada abajo solo si no tapa nada: cuando los botones de alguna escena
+   * quedarían debajo en la primera vista, pasa a ir después del contenido.
+   */
+  useEffect(() => {
+    const el = raiz.current!;
+    const tira = el.querySelector<HTMLElement>(".tira")!;
+    const medir = () => {
+      const arriba = el.getBoundingClientRect().top;
+      const fondo = Math.max(
+        ...Array.from(el.querySelectorAll("[data-escena] .acciones"), (a) => a.getBoundingClientRect().bottom - arriba),
+      );
+      el.toggleAttribute("data-suelta", fondo > document.documentElement.clientHeight - tira.offsetHeight);
+    };
+    const observador = new ResizeObserver(medir);
+    el.querySelectorAll(".portada-texto, .proyecto-texto").forEach((t) => observador.observe(t));
+    window.addEventListener("resize", medir);
+    return () => {
+      observador.disconnect();
+      window.removeEventListener("resize", medir);
+    };
+  }, []);
+
   // La cabecera flota sobre la escena y toma su tinta.
   useEffect(() => {
     const estilo = document.documentElement.style;

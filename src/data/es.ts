@@ -18,8 +18,9 @@ export const es: Contenido = {
 
   sobreMi: [
     "Soy ingeniero de software, egresado Magna Cum Laude del INTEC. Trabajo en Carga Fácil GHH como desarrollador junior y en soporte TI.",
-    "Hago software de principio a fin, con énfasis en QA y en inteligencia artificial aplicada. Estoy abierto a cualquier puesto de ingeniería de software.",
+    "Mi énfasis está en QA y en inteligencia artificial aplicada: busco lo que falla en el software y uso IA donde resuelve algo concreto.",
   ],
+  disponibilidad: "Abierto a cualquier puesto de ingeniería de software.",
 
   secciones: {
     proyectos: { titulo: "Proyectos" },
@@ -162,7 +163,6 @@ export const es: Contenido = {
         "Docker",
         "systemd",
         "nginx",
-        "VPN",
         "Copias de seguridad",
         "Monitoreo",
       ],
@@ -223,7 +223,7 @@ export const es: Contenido = {
         verifique:
           "Con pytest pruebo los cálculos, los adaptadores y los procesos, con piezas falsas y vueltas grabadas en lugar del juego abierto. Las pruebas protegen que la grabación siga aunque otra parte falle y que un número que no dije no se acepte sin confirmar. Una verificación independiente encontró que reiniciar con el disco lleno partía la sesión grabada y lo corregí.",
         resultado:
-          "Está en desarrollo y todavía no lo uso en carreras reales. Lo pruebo con vueltas grabadas y con el simulador.",
+          "Todavía no lo uso en carreras reales. Lo pruebo con vueltas grabadas y con el simulador.",
       },
       tags: ["Python", "ONNX", "API de Anthropic", "pytest", "Voz"],
       estado: "En desarrollo",
@@ -267,7 +267,7 @@ export const es: Contenido = {
         verifique:
           "Las pruebas en pytest usan archivos y bases SQLite reales en carpetas temporales, y solo simulan las llamadas externas. Protegen reglas que no deben romperse: una falla si aparece un secreto en el repositorio y otras exigen confirmación antes de enviar un correo.",
         resultado:
-          "En uso diario, para pedir recordatorios, consultar mis pendientes y hacer consultas por voz.",
+          "Lo uso a diario para crear recordatorios, revisar mis pendientes y consultar por voz.",
       },
       tags: ["Python", "Proxmox", "Linux", "Docker", "systemd", "pytest"],
       estado: "En uso",
@@ -288,8 +288,8 @@ export const es: Contenido = {
     {
       slug: "gestor",
       nombre: "Gestor",
-      frase: "Clientes, cobros y seguimiento de mi negocio en un solo lugar",
-      lineaCv: "Sistema en FastAPI y SQLite para los prospectos, clientes, trabajos y cobros de mi negocio",
+      frase: "Clientes, cobros y seguimiento de mi negocio de páginas web",
+      lineaCv: "Sistema en FastAPI y SQLite para los prospectos, clientes, trabajos y cobros de mi negocio de páginas web",
       resumen:
         "Sistema propio para conseguir clientes de páginas web y atenderlos. Reúne prospectos, clientes, cobros, trabajos en curso y seguimiento.",
       rol: "Autor",
@@ -307,7 +307,7 @@ export const es: Contenido = {
         verifique:
           "Con pytest cubro las páginas, los cobros, las migraciones y el despliegue. Entre otras cosas, comprueban que un mantenimiento no quede cobrado dos veces, que la aplicación siga respondiendo con la base ocupada y que un teléfono no termine escrito en los registros del servidor.",
         resultado:
-          "En producción: es donde llevo los prospectos, los trabajos en curso y los cobros del negocio.",
+          "Es donde llevo los prospectos, los trabajos en curso y los cobros del negocio.",
       },
       tags: ["Python", "FastAPI", "SQLite", "Jinja2", "systemd", "pytest"],
       estado: "En producción",
@@ -351,7 +351,7 @@ export const es: Contenido = {
         verifique:
           "Con pytest cubro los comandos del bot, las fuentes, la conversión y las suscripciones. Varias pruebas fijan fallos que ya ocurrieron, como una fuente rota que parecía estar al día o un tipo de dispositivo que hacía fallar la conversión.",
         resultado:
-          "En producción, con usuarios reales que reciben en su lector los capítulos nuevos de sus series.",
+          "Usuarios reales reciben en su lector los capítulos nuevos de sus series.",
       },
       tags: ["Python", "Telegram Bot API", "Docker", "pytest"],
       estado: "En producción",
@@ -439,8 +439,6 @@ export const es: Contenido = {
           "Los casos de prueba funcionales de los flujos de pacientes y de personal clínico.",
           "Las suites de regresión antes de cada entrega, con seguimiento de defectos en Azure DevOps.",
         ],
-        verifique:
-          "Casos funcionales y regresión sobre los módulos de pacientes y de personal clínico.",
       },
       tags: ["Flutter", "Dart", "QA manual", "Azure DevOps"],
       estado: "Proyecto final de carrera",
@@ -463,7 +461,6 @@ export const es: Contenido = {
           "Lectura de recetas por foto con Claude Haiku; la foto no se guarda.",
         ],
         verifique: "Pruebas automatizadas con vitest.",
-        resultado: "En uso.",
       },
       tags: ["Next.js", "PostgreSQL", "API de Anthropic", "vitest"],
       estado: "En uso",
@@ -576,7 +573,6 @@ export const es: Contenido = {
       nombre: "ISTQB Foundation Level",
       emisor: "ISTQB",
       estado: "En progreso",
-      anio: "2026",
     },
     { nombre: "Git y GitHub", emisor: "Ademass" },
     { nombre: "Python", emisor: "Ademass" },

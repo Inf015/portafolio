@@ -137,6 +137,8 @@ export type Contenido = {
   descripcion: string;
   ubicacion: string;
   sobreMi: string[];
+  /** La oración de la portada: a qué puestos está abierto. */
+  disponibilidad: string;
 
   secciones: Record<ClaveSeccion, Seccion>;
 
@@ -160,7 +162,6 @@ export type Contenido = {
     emisor: string;
     /** Solo si está en curso; un certificado terminado no lo lleva. */
     estado?: string;
-    anio?: string;
   }[];
   idiomas: { idioma: string; nivel: string }[];
   intereses: string[];

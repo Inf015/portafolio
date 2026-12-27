@@ -51,3 +51,8 @@ export function idiomaPreferido(cabecera: string | null): Idioma | null {
   const elegido = preferencias.find((p) => esIdioma(p.base))?.base;
   return elegido !== undefined && esIdioma(elegido) ? elegido : null;
 }
+
+/** La misma página en el otro idioma: cambia solo el prefijo y conserva el hash. */
+export function enlaceDeIdioma(ruta: string, actual: Idioma, otro: Idioma, hash = "") {
+  return ruta.replace(`/${actual}`, `/${otro}`) + hash;
+}

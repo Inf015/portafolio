@@ -6,9 +6,10 @@
 import { en } from "./en";
 import { es } from "./es";
 import type { Idioma } from "./idiomas";
-import type { Contenido, Slug } from "./tipos";
+import type { Contenido, Proyecto, Slug } from "./tipos";
 
 export {
+  enlaceDeIdioma,
   esIdioma,
   IDIOMA_POR_DEFECTO,
   IDIOMAS,
@@ -46,4 +47,12 @@ export function proyectoConVecinos(idioma: Idioma, slug: string) {
     anterior: proyectos.at(i - 1)!,
     siguiente: proyectos[(i + 1) % proyectos.length],
   };
+}
+
+/** El estado y la cifra de pruebas de un proyecto, en una línea. Vacía si no tiene ninguno. */
+export function datoDe({ estado, cifra }: Proyecto) {
+  return [estado, cifra && `${cifra.valor} ${cifra.nota}`]
+    .filter(Boolean)
+    .map((parte) => `${parte}.`)
+    .join(" ");
 }

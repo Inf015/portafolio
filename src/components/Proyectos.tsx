@@ -1,5 +1,5 @@
 import { imagenes, type ClaveImagen } from "@/data/comun";
-import { contenido, rutas, type Idioma, type Slug } from "@/data/contenido";
+import { contenido, datoDe, rutas, type Idioma, type Slug } from "@/data/contenido";
 import { paleta, variables } from "@/data/temas";
 import { Indice } from "./Indice";
 
@@ -21,6 +21,7 @@ export function Proyectos({ idioma }: { idioma: Idioma }) {
             nivel: p.nivel,
             categorias: p.categorias,
             href: rutas.proyecto(idioma, p.slug),
+            dato: datoDe(p),
             imagen: (p.figuras || EN_INDICE[p.slug]) && imagenes[EN_INDICE[p.slug] ?? p.figuras![0].recurso],
           }))}
         />

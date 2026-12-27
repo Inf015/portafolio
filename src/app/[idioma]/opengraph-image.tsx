@@ -1,30 +1,31 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { ImageResponse } from "next/og";
 import { perfil } from "@/data/comun";
 import { contenido, esIdioma, IDIOMAS } from "@/data/contenido";
 import { paleta } from "@/data/temas";
+import { imagenOG, TAMANO_OG, TIPO_OG } from "@/lib/og";
 
 /* La tarjeta que se ve al compartir el enlace: la primera pantalla del sitio. */
-
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-export const alt = `${perfil.nombre}, ${contenido.es.titulo}`;
 
 export function generateStaticParams() {
   return IDIOMAS.map((idioma) => ({ idioma }));
 }
 
-export default async function ImagenOG({ params }: { params: Promise<{ idioma: string }> }) {
+const textosDe = async (params: { idioma: string } | Promise<{ idioma: string }>) => {
   const { idioma } = await params;
-  const c = contenido[esIdioma(idioma) ? idioma : "es"];
-  const [fuente, foto] = await Promise.all([
-    // Sofia Sans Extra Condensed 800 (licencia OFL), la misma del sitio.
-    readFile(join(process.cwd(), "src/app/[idioma]/fuente-og.ttf")),
-    readFile(join(process.cwd(), "public/fotos/retrato.jpg"), "base64"),
-  ]);
+  return contenido[esIdioma(idioma) ? idioma : "es"];
+};
 
-  return new ImageResponse(
+export async function generateImageMetadata({ params }: { params: { idioma: string } }) {
+  const c = await textosDe(params);
+  return [{ id: "og", alt: `${perfil.nombre}, ${c.titulo}`, size: TAMANO_OG, contentType: TIPO_OG }];
+}
+
+export default async function ImagenOG({ params }: { params: Promise<{ idioma: string }> }) {
+  const c = await textosDe(params);
+  const foto = await readFile(join(process.cwd(), "public/fotos/retrato.jpg"), "base64");
+
+  return imagenOG(
     (
       <div
         style={{
@@ -63,6 +64,5 @@ export default async function ImagenOG({ params }: { params: Promise<{ idioma: s
         />
       </div>
     ),
-    { ...size, fonts: [{ name: "Sofia", data: fuente, weight: 800 }] },
   );
 }
