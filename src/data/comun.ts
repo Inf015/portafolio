@@ -50,6 +50,18 @@ export const imagenes = {
   "ing-pista-trazado": { src: "/capturas/ing-pista-trazado.png", ancho: 802, alto: 440 },
   "tinta-vestibulo": { src: "/capturas/tinta-de-luna.jpg", ancho: 1600, alto: 1000 },
   "demo-junco": { src: "/capturas/demo-junco.jpg", ancho: 1600, alto: 1000 },
+  "infanteria-inicio": { src: "/capturas/infanteria-inicio.jpg", ancho: 1600, alto: 700 },
+  "infanteria-servicios": { src: "/capturas/infanteria-servicios.jpg", ancho: 1600, alto: 945 },
+  "infanteria-movil": { src: "/capturas/infanteria-movil.jpg", ancho: 640, alto: 1385 },
+  "facturacion-lista": { src: "/capturas/facturacion-lista.jpg", ancho: 1600, alto: 720 },
+  "facturacion-detalle": { src: "/capturas/facturacion-detalle.jpg", ancho: 640, alto: 1385 },
+  "facturacion-reportes": { src: "/capturas/facturacion-reportes.jpg", ancho: 640, alto: 1385 },
+  "delta-mapa": { src: "/capturas/delta-mapa.jpg", ancho: 976, alto: 743 },
+  "tinta-biblioteca": { src: "/capturas/tinta-biblioteca.jpg", ancho: 1600, alto: 1000 },
+  /* Recortes para el índice: lo que se reconoce a tamaño de miniatura. */
+  "infanteria-indice": { src: "/capturas/infanteria-indice.jpg", ancho: 1320, alto: 825 },
+  "facturacion-indice": { src: "/capturas/facturacion-indice.jpg", ancho: 944, alto: 590 },
+  "delta-indice": { src: "/capturas/delta-indice.jpg", ancho: 976, alto: 600 },
   /* Recorte de Gestor para el índice: hasta el hueco después de la tercera tarjeta. */
   "gestor-indice": { src: "/capturas/gestor-indice.jpg", ancho: 1866, alto: 1166 },
 } as const;

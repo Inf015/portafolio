@@ -420,6 +420,23 @@ export const en: Contenido = {
         ],
       },
       tags: ["Next.js", "Supabase", "PostgreSQL", "vitest"],
+      figuras: [
+        {
+          recurso: "infanteria-inicio",
+          alt: "Workshop page with a photo of tools, a headline about speed and precision, and four team figures.",
+          pie: "How the public site introduces the workshop.",
+        },
+        {
+          recurso: "infanteria-servicios",
+          alt: "Services page with cards such as diagnostics, general mechanics and track preparation.",
+          pie: "The workshop's services.",
+        },
+        {
+          recurso: "infanteria-movil",
+          alt: "The workshop introduction on a phone screen.",
+          pie: "The same site on a phone.",
+        },
+      ],
       cifra: { valor: cifraDe("La Infantería"), nota: "unit tests" },
     },
     {
@@ -454,6 +471,11 @@ export const en: Contenido = {
       estado: "Public code",
       enlace: "https://github.com/Inf015/Delta",
       figuras: [
+        {
+          recurso: "delta-mapa",
+          alt: "Track map in Delta, colored by which session is faster in each stretch, with both lap times and the gap.",
+          pie: "Where each session gains, with sample data.",
+        },
         {
           recurso: "delta-telemetria",
           alt: "Telemetry traces of a lap in Delta: speed curve with throttle and brake channels along the circuit.",
@@ -515,6 +537,23 @@ export const en: Contenido = {
       },
       tags: ["Next.js", "PostgreSQL", "Anthropic API", "vitest"],
       estado: "In use",
+      figuras: [
+        {
+          recurso: "facturacion-lista",
+          alt: "Invoice list with a customer search box and each invoice's amount and payment status.",
+          pie: "Invoice list, with sample data.",
+        },
+        {
+          recurso: "facturacion-detalle",
+          alt: "An invoice on a phone with its line items, shipping, total and balance due.",
+          pie: "A single invoice, with sample data.",
+        },
+        {
+          recurso: "facturacion-reportes",
+          alt: "A period report on a phone with income, net profit and total billed.",
+          pie: "Report for a period, with sample data.",
+        },
+      ],
       cifra: { valor: cifraDe("Facturación"), nota: "automated tests" },
     },
     {
@@ -584,6 +623,11 @@ export const en: Contenido = {
       estado: "Demonstration project",
       enlace: "https://libreria-encantada.vercel.app",
       figuras: [
+        {
+          recurso: "tinta-biblioteca",
+          alt: "3D library with bookshelves on both sides, floating candles and a line of text about books that wait.",
+          pie: "The library, one of the takes on the bookshop.",
+        },
         {
           recurso: "tinta-vestibulo",
           alt: "3D lobby with three doors leading to three takes on the bookshop.",

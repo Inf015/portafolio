@@ -4,7 +4,12 @@ import { paleta, variables } from "@/data/temas";
 import { Indice } from "./Indice";
 
 /** Captura que el índice muestra en lugar de la primera de la ficha, cuando la ficha lo pide. */
-const EN_INDICE: Partial<Record<Slug, ClaveImagen>> = { gestor: "gestor-indice" };
+const EN_INDICE: Partial<Record<Slug, ClaveImagen>> = {
+  gestor: "gestor-indice",
+  "la-infanteria": "infanteria-indice",
+  delta: "delta-indice",
+  facturacion: "facturacion-indice",
+};
 
 export function Proyectos({ idioma }: { idioma: Idioma }) {
   const c = contenido[idioma];

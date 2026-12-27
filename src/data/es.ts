@@ -417,6 +417,23 @@ export const es: Contenido = {
         ],
       },
       tags: ["Next.js", "Supabase", "PostgreSQL", "vitest"],
+      figuras: [
+        {
+          recurso: "infanteria-inicio",
+          alt: "Página del taller con una foto de herramientas, el título «Velocidad, precisión y dominio técnico» y cuatro cifras del equipo.",
+          pie: "La presentación del taller en el sitio público.",
+        },
+        {
+          recurso: "infanteria-servicios",
+          alt: "Página de servicios con tarjetas como diagnóstico, mecánica general y preparación para pista.",
+          pie: "Los servicios del taller.",
+        },
+        {
+          recurso: "infanteria-movil",
+          alt: "La presentación del taller en la pantalla de un teléfono.",
+          pie: "El mismo sitio en el teléfono.",
+        },
+      ],
       cifra: { valor: cifraDe("La Infantería"), nota: "pruebas unitarias" },
     },
     {
@@ -451,6 +468,11 @@ export const es: Contenido = {
       estado: "Código público",
       enlace: "https://github.com/Inf015/Delta",
       figuras: [
+        {
+          recurso: "delta-mapa",
+          alt: "Mapa de un circuito en Delta, coloreado según qué sesión es más rápida en cada tramo, con los dos tiempos y la diferencia.",
+          pie: "Dónde gana cada sesión, con datos de ejemplo.",
+        },
         {
           recurso: "delta-telemetria",
           alt: "Trazas de telemetría de una vuelta en Delta: curva de velocidad y canales de acelerador y freno a lo largo del circuito.",
@@ -512,6 +534,23 @@ export const es: Contenido = {
       },
       tags: ["Next.js", "PostgreSQL", "API de Anthropic", "vitest"],
       estado: "En uso",
+      figuras: [
+        {
+          recurso: "facturacion-lista",
+          alt: "Lista de facturas con buscador por cliente, montos y estado de pago de cada una.",
+          pie: "Lista de facturas, con datos de ejemplo.",
+        },
+        {
+          recurso: "facturacion-detalle",
+          alt: "Factura en el teléfono con sus líneas, el envío, el total y el saldo pendiente.",
+          pie: "Una factura, con datos de ejemplo.",
+        },
+        {
+          recurso: "facturacion-reportes",
+          alt: "Reporte de un período en el teléfono con ingresos, ganancia neta y total facturado.",
+          pie: "Reporte del período, con datos de ejemplo.",
+        },
+      ],
       cifra: { valor: cifraDe("Facturación"), nota: "pruebas automatizadas" },
     },
     {
@@ -581,6 +620,11 @@ export const es: Contenido = {
       estado: "Proyecto demostrativo",
       enlace: "https://libreria-encantada.vercel.app",
       figuras: [
+        {
+          recurso: "tinta-biblioteca",
+          alt: "Biblioteca en 3D con estanterías a los lados, velas flotantes y la frase «Hay libros que esperan».",
+          pie: "La biblioteca, una de las propuestas de la librería.",
+        },
         {
           recurso: "tinta-vestibulo",
           alt: "Vestíbulo en 3D con tres puertas que llevan a tres propuestas de la librería.",

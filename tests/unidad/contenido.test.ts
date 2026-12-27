@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ejecucion, imagenes } from "@/data/comun";
 import {
@@ -166,8 +166,13 @@ describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
   });
 
   it("no publica nada de la infraestructura privada", () => {
-    const prohibido =
-      /\b\d{1,3}(\.\d{1,3}){3}\b/i;
+    // Los nombres propios a evitar viven en un archivo local: escribirlos aquí los publicaría.
+    const lista = "odd/privado.txt";
+    const privadas = existsSync(lista)
+      ? readFileSync(lista, "utf8").split("\n").filter(Boolean)
+      : [];
+    const direccionIp = String.raw`\b\d{1,3}(\.\d{1,3}){3}\b`;
+    const prohibido = new RegExp([direccionIp, ...privadas].join("|"), "i");
     const fugas = textos
       .filter(([, texto]) => prohibido.test(texto))
       .map(([ruta]) => ruta);
@@ -179,6 +184,19 @@ describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
     for (const figura of c.proyectos.flatMap((p) => p.figuras ?? [])) {
       expect(claves).toContain(figura.recurso);
     }
+  });
+
+  it("entre los proyectos de peso medio, solo Focused va sin captura", () => {
+    const sin = c.proyectos.filter((p) => p.nivel === "secundario" && !p.figuras?.length);
+    expect(sin.map((p) => p.slug)).toEqual(["focused"]);
+  });
+
+  it("los datos de ejemplo se dicen en Facturación y en el mapa de Delta", () => {
+    const aviso = idioma === "es" ? /con datos de ejemplo/ : /with sample data/;
+    const figuras = c.proyectos.flatMap((p) => p.figuras ?? []);
+    const deEjemplo = figuras.filter((f) => f.recurso.startsWith("facturacion-") || f.recurso === "delta-mapa");
+    expect(deEjemplo).toHaveLength(4);
+    for (const f of deEjemplo) expect(f.pie, f.recurso).toMatch(aviso);
   });
 
   it("todos los enlaces de proyecto son https y sin barra final", () => {
@@ -333,6 +351,38 @@ describe("la versión en inglés está realmente traducida", () => {
   });
 });
 
+
+/** Ancho y alto reales de un PNG o un JPEG, leídos de su cabecera. */
+function medidas(archivo: Buffer) {
+  if (archivo.readUInt32BE(0) === 0x89504e47) {
+    return { ancho: archivo.readUInt32BE(16), alto: archivo.readUInt32BE(20) };
+  }
+  for (let i = 2; i < archivo.length; i += 2 + archivo.readUInt16BE(i + 2)) {
+    const marca = archivo[i + 1];
+    // Los marcadores SOF llevan el tamaño; C4, C8 y CC son tablas y extensiones.
+    if (marca >= 0xc0 && marca <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marca)) {
+      return { ancho: archivo.readUInt16BE(i + 7), alto: archivo.readUInt16BE(i + 5) };
+    }
+  }
+  throw new Error("imagen sin tamaño");
+}
+
+describe("los archivos de imagen", () => {
+  const publico = (src: string) => readFileSync(new URL(`../../public${src}`, import.meta.url));
+
+  it.each(Object.entries(imagenes))("%s existe y mide lo que declara", (_, img) => {
+    expect(medidas(publico(img.src))).toEqual({ ancho: img.ancho, alto: img.alto });
+  });
+
+  it("los recortes de teléfono existen y miden lo que declaran", () => {
+    const fuente = readFileSync(new URL("../../src/components/CapturaSegunPantalla.tsx", import.meta.url), "utf8");
+    const recortes = [...fuente.matchAll(/src: "(\/capturas\/[^"]+)", ancho: (\d+), alto: (\d+)/g)];
+    expect(recortes.length).toBeGreaterThan(0);
+    for (const [, src, ancho, alto] of recortes) {
+      expect(medidas(publico(src)), src).toEqual({ ancho: Number(ancho), alto: Number(alto) });
+    }
+  });
+});
 
 describe("las cifras de pruebas", () => {
   /** Qué suites respaldan la cifra de cada proyecto. */
