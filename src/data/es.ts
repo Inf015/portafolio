@@ -207,23 +207,28 @@ export const es: Contenido = {
       frase: "Un ingeniero de pista por voz para simuladores",
       lineaCv: "Asistente de voz en Python: reconocimiento local, telemetría grabada y números calculados por el código",
       resumen:
-        "Asistente que escucha preguntas mientras manejas en el simulador y responde hablando, con datos tomados del juego. La voz se reconoce en la propia computadora y el proyecto sigue en desarrollo.",
+        "Asistente de voz que responde preguntas mientras manejas en el simulador, con datos del juego. Reconoce la voz en la computadora y sigue en desarrollo.",
       rol: "Autor",
       nivel: "destacado",
       categorias: ["escritorio", "ia", "qa"],
       caso: {
-        problema:
-          "Mientras manejas no puedes mirar tablas ni escribir. Hay que preguntar en voz alta y recibir una respuesta corta y correcta.",
-        hice: [
-          "Reconozco la voz en la propia computadora con modelos ONNX, activados con un botón del mando para que solo escuche cuando se lo pido.",
-          "Grabo la telemetría en registros binarios de largo fijo, porque en JSON cada hora ocuparía unas ocho veces más.",
-          "El modelo de lenguaje interpreta lo que digo, pero el código valida la orden y calcula los números, porque en una prueba los modelos invirtieron un dato de combustible.",
-          "Separé la grabación, la voz y las respuestas en procesos con un supervisor, porque un fallo del audio o del reconocimiento puede cerrar un proceso entero sin que el código lo atrape.",
+        intro:
+          "Un asistente de voz al que le preguntas mientras manejas en el simulador y te responde con datos del juego.",
+        porQue:
+          "Quería un ingeniero de pista con quien hablar en tiempo real durante mis sesiones de sim racing.",
+        reto: {
+          titulo: "que no diera por válida una vuelta anulada",
+          texto:
+            "El juego me anuló una vuelta por cortar la pista y el asistente dijo cuatro veces que era válida: el único dato que leía nunca cambiaba. Ahora lee el aviso de corte del juego y, cuando no tiene el dato, dice que no lo sabe. Lo confirmé en el simulador, en mi computadora.",
+        },
+        hoy: "En desarrollo. Lo pruebo en el simulador y todavía no lo uso en carreras reales.",
+        aprendi: "Cuando la fuente no dice nada, la respuesta correcta es «no lo sé».",
+        detalles: [
+          "La voz se reconoce en la propia computadora con modelos ONNX, activados con un botón del mando.",
+          "El modelo de lenguaje interpreta la frase; el código valida la orden y calcula los números.",
+          "Grabación, voz y respuestas corren en procesos separados, con un supervisor.",
+          "La telemetría se guarda en registros binarios de largo fijo.",
         ],
-        verifique:
-          "Con pytest pruebo los cálculos, los adaptadores y los procesos, con piezas falsas y vueltas grabadas en lugar del juego abierto. Las pruebas protegen que la grabación siga aunque otra parte falle y que un número que no dije no se acepte sin confirmar. Una verificación independiente encontró que reiniciar con el disco lleno partía la sesión grabada y lo corregí.",
-        resultado:
-          "Todavía no lo uso en carreras reales. Lo pruebo con vueltas grabadas y con el simulador.",
       },
       tags: ["Python", "ONNX", "API de Anthropic", "pytest", "Voz"],
       estado: "En desarrollo",
@@ -251,23 +256,28 @@ export const es: Contenido = {
       frase: "Home lab y asistente con IA",
       lineaCv: "Asistente con voz, panel web con acciones tipadas y la infraestructura en Linux que los aloja",
       resumen:
-        "Mi laboratorio en casa: un asistente con voz, automatizaciones y los servicios que uso a diario. Se maneja también desde un panel web y una app para iPhone y Apple Watch.",
+        "Mi laboratorio en casa: asistente con voz, automatizaciones y los servicios que uso a diario, con panel web y app para iPhone y Apple Watch.",
       rol: "Autor y administrador",
       nivel: "destacado",
       categorias: ["infraestructura", "ia", "web", "movil", "qa"],
       caso: {
-        problema:
-          "Quería un asistente propio y un lugar donde correr mis servicios, con control sobre lo que cada parte puede hacer.",
-        hice: [
-          "Un asistente con voz para la web, el iPhone y el Apple Watch. Las órdenes simples las resuelve el código sin modelo, para contestar antes, y si se agota el cupo responde un modelo local.",
-          "Lo que llega por correo, audio o capturas se trata como dato y nunca como orden, y un correo queda pendiente hasta que lo apruebo, para que un texto ajeno no actúe en mi nombre.",
-          "Un panel web con acciones tipadas en lugar de comandos libres, confirmación en dos pasos y registro de cada ejecución, para que una frase mal entendida no ejecute nada sola.",
-          "Diseñé, dirigí y validé la infraestructura, hecha con ayuda de IA: Proxmox, Linux, systemd y Docker, con copias de seguridad y monitoreo.",
+        intro:
+          "Mi laboratorio en casa y el asistente con voz que corre en él, para la web, el iPhone y el Apple Watch.",
+        porQue:
+          "Quería reemplazar mi Alexa por un asistente con el que pudiera hablar con naturalidad, sin darle una sola orden a la vez.",
+        reto: {
+          titulo: "que no me hiciera esperar",
+          texto:
+            "Tardaba demasiado en contestar: una orden compuesta tomaba de 21 a 30 segundos. Ahora el código resuelve las órdenes simples sin modelo, en 0.8 segundos. Cambié cómo detecta que terminé de hablar y el audio suena mientras se genera. La respuesta del modelo bajó de 8.6 a 5.3 segundos de mediana. Todavía se puede mejorar.",
+        },
+        hoy: `Lo uso a diario. Tiene ${cifraDe("Franky", "Panel")} pruebas automatizadas.`,
+        aprendi: "Hay que medir con conversaciones reales, porque mis estimaciones estaban equivocadas.",
+        detalles: [
+          "Lo que llega por correo, audio o capturas se trata como dato, nunca como orden.",
+          "El panel web usa acciones tipadas, confirmación en dos pasos y registro de cada ejecución.",
+          "Diseñé, dirigí y validé la infraestructura, hecha con ayuda de IA: Proxmox, Linux, systemd y Docker.",
+          "Si se agota el cupo, responde un modelo local.",
         ],
-        verifique:
-          "Las pruebas en pytest usan archivos y bases SQLite reales en carpetas temporales, y solo simulan las llamadas externas. Protegen reglas que no deben romperse: una falla si aparece un secreto en el repositorio y otras exigen confirmación antes de enviar un correo.",
-        resultado:
-          "Lo uso a diario para crear recordatorios, revisar mis pendientes y consultar por voz.",
       },
       tags: ["Python", "Proxmox", "Linux", "Docker", "systemd", "pytest"],
       estado: "En uso",
@@ -296,18 +306,22 @@ export const es: Contenido = {
       nivel: "destacado",
       categorias: ["web", "qa"],
       caso: {
-        problema:
-          "Necesitaba saber a quién escribirle, quién contestó, qué trabajo está en curso y quién debe.",
-        hice: [
-          "El recorrido de cada prospecto hasta que es cliente, con los seguimientos pendientes a la vista para no depender de mi memoria.",
-          "Cobros que no se borran: se anulan con motivo o se corrigen con otro movimiento, un pago lo confirma una persona y cada cambio queda con su autor, para poder reconstruir las cuentas.",
-          "Montos en centavos enteros y la tasa de cambio guardada en cada pago en pesos, para que un cobro ya hecho no cambie cuando cambia el dólar.",
-          "Páginas generadas en el servidor con FastAPI y SQLite, y migraciones numeradas que no se editan una vez publicadas, para que la base se actualice siempre igual.",
+        intro:
+          "El sistema donde llevo los prospectos, clientes, trabajos y cobros de mi negocio de páginas web.",
+        porQue:
+          "Quería un solo lugar para todo lo de mi negocio de páginas web.",
+        reto: {
+          titulo: "no contar un saludo automático como cliente",
+          texto:
+            "Algunos negocios contestan con un saludo automático, y el sistema lo contaba como un cliente interesado. Ahora solo descarta una respuesta si el mensaje completo coincide con un saludo conocido. Si hay duda, la cuenta como escrita por una persona, porque perder un cliente real es peor.",
+        },
+        hoy: "En producción desde noviembre de 2026.",
+        aprendi: "Cuando hay duda, conviene elegir el error que sale más barato.",
+        detalles: [
+          "Los cobros no se borran: se anulan con motivo o se corrigen con otro movimiento.",
+          "Los montos se guardan en centavos enteros y cada pago en pesos conserva su tasa de cambio.",
+          "Cada cambio queda registrado con su autor.",
         ],
-        verifique:
-          "Con pytest cubro las páginas, los cobros, las migraciones y el despliegue. Entre otras cosas, comprueban que un mantenimiento no quede cobrado dos veces, que la aplicación siga respondiendo con la base ocupada y que un teléfono no termine escrito en los registros del servidor.",
-        resultado:
-          "Es donde llevo los prospectos, los trabajos en curso y los cobros del negocio.",
       },
       tags: ["Python", "FastAPI", "SQLite", "Jinja2", "systemd", "pytest"],
       estado: "En producción",
@@ -340,18 +354,23 @@ export const es: Contenido = {
       nivel: "destacado",
       categorias: ["web", "infraestructura", "qa"],
       caso: {
-        problema:
-          "Nació de un problema personal: preparar a mano cada lectura para un lector de tinta electrónica.",
-        hice: [
-          "Biblioteca, dispositivos y avisos separados por persona, para que cada quien reciba solo lo suyo en su Kobo o Kindle.",
-          "Un proceso que descarga, convierte y entrega, con un módulo por fuente, para que arreglar un sitio no cambie el comportamiento de los demás.",
-          "Si una fuente falla, el bot lo dice en lugar de responder que no hay novedades, y un capítulo sin publicar se salta y se reintenta para que no detenga la serie.",
-          "Reviso cada dirección que envía un usuario antes de descargarla, para que no apunte a la red interna del servidor. Se despliega con Docker.",
+        intro:
+          "Un bot de Telegram que sigue tus series y te deja cada capítulo nuevo en el Kobo o el Kindle.",
+        porQue:
+          "Preparaba a mano cada lectura para mi lector: descargar, convertir y pasar el archivo. Lo automaticé para mí y hoy lo usan otras personas.",
+        reto: {
+          titulo: "que no fallara en silencio",
+          texto:
+            "Cuando una página de origen se rompía, el bot respondía que no había capítulos nuevos. Parecía estar al día y no lo estaba. Separé cada fuente en su propio módulo, hice que el bot avise cuando una falla y dejé una prueba para que no vuelva a pasar.",
+        },
+        hoy: `En producción, con usuarios reales y ${cifraDe("Kepubli")} pruebas automatizadas.`,
+        aprendi: "Un error que se ve es mejor que una respuesta tranquila y falsa.",
+        detalles: [
+          "Cada persona tiene su biblioteca, sus dispositivos y sus avisos.",
+          "Toda dirección que envía un usuario se revisa para que no alcance la red interna del servidor.",
+          "Un capítulo sin publicar se salta y se reintenta después.",
+          "Se despliega con Docker.",
         ],
-        verifique:
-          "Con pytest cubro los comandos del bot, las fuentes, la conversión y las suscripciones. Varias pruebas fijan fallos que ya ocurrieron, como una fuente rota que parecía estar al día o un tipo de dispositivo que hacía fallar la conversión.",
-        resultado:
-          "Usuarios reales reciben en su lector los capítulos nuevos de sus series.",
       },
       tags: ["Python", "Telegram Bot API", "Docker", "pytest"],
       estado: "En producción",
@@ -380,15 +399,22 @@ export const es: Contenido = {
       nivel: "secundario",
       categorias: ["web", "qa"],
       caso: {
-        problema:
-          "El sitio tenía que mostrar autos, resultados y productos del equipo y del taller, con contenido que se publica sin tocar código.",
-        hice: [
-          "El sitio público y el panel de administración, separados por rutas.",
-          "Reglas de permisos en la base de datos para que el público solo lea lo publicado.",
-          "Una auditoría ISTQB del propio sitio, con los defectos corregidos y cerrados con su prueba de regresión.",
+        intro:
+          "El sitio público y el panel de administración de un equipo de carreras y su taller.",
+        porQue:
+          "Para que el equipo y el taller publiquen sus autos, resultados y productos sin tocar código.",
+        reto: {
+          titulo: "pruebas que no podían fallar",
+          texto:
+            "Las pruebas del carrusel en el navegador seguían en verde con el carrusel roto. Una revisión independiente las rechazó cuatro veces. En vez de arreglar solo esa prueba, corregí toda la familia de pruebas que tenía el mismo problema.",
+        },
+        hoy: `Sigo a cargo del sitio, que tiene ${cifraDe("La Infantería")} pruebas unitarias.`,
+        aprendi: "Una prueba en verde no demuestra nada hasta que la has visto fallar.",
+        detalles: [
+          "Reglas de permisos en la base de datos: el público solo lee lo publicado.",
+          "Las pruebas de seguridad comprueban que lo no permitido falle y los datos sigan intactos.",
+          "Auditoría ISTQB del propio sitio, con cada defecto cerrado con su prueba de regresión.",
         ],
-        verifique:
-          "Pruebas unitarias, de humo y de seguridad en vitest. Las de seguridad comprueban que lo no permitido falle y que los datos sigan intactos.",
       },
       tags: ["Next.js", "Supabase", "PostgreSQL", "vitest"],
       cifra: { valor: cifraDe("La Infantería"), nota: "pruebas unitarias" },
@@ -403,17 +429,26 @@ export const es: Contenido = {
       nivel: "secundario",
       categorias: ["web", "ia", "qa"],
       caso: {
-        hice: [
-          "Una API en FastAPI con PostgreSQL y procesamiento asíncrono con Celery y Redis.",
+        intro:
+          "Una plataforma web que analiza la telemetría de una sesión de simulador y compara vueltas.",
+        porQue:
+          "Para encontrar en qué parte de una vuelta se pierde tiempo.",
+        reto: {
+          titulo: "resultados equivocados sin ningún error a la vista",
+          texto:
+            "Cuando faltaban los datos de un sector, el tiempo de la vuelta entera aparecía como tiempo por ganar, y nada avisaba. Lo corregí para que un dato ausente no se trate como un resultado.",
+        },
+        hoy: `El código es público en GitHub, con ${cifraDe("Delta")} pruebas automatizadas.`,
+        aprendi: "En un análisis, los peores errores son los que no parecen errores.",
+        detalles: [
+          "API en FastAPI con PostgreSQL y procesamiento asíncrono con Celery y Redis.",
           "Lectores propios para archivos de telemetría y de configuración del auto.",
-          "Comparación entre vueltas, con la API de Anthropic para interpretar los resultados.",
-          "Una interfaz en Next.js con cuentas y roles de piloto, técnico y administrador.",
+          "La API de Anthropic ayuda a interpretar la comparación entre vueltas.",
+          "Interfaz en Next.js con roles de piloto, técnico y administrador.",
         ],
-        verifique:
-          "Pruebas automatizadas en pytest sobre los lectores y el motor de análisis.",
       },
       tags: ["FastAPI", "PostgreSQL", "Celery", "Next.js", "Docker", "pytest"],
-      estado: "En desarrollo",
+      estado: "Código público",
       enlace: "https://github.com/Inf015/Delta",
       figuras: [
         {
@@ -434,10 +469,15 @@ export const es: Contenido = {
       nivel: "secundario",
       categorias: ["movil", "web", "qa"],
       caso: {
-        hice: [
-          "La app móvil en Flutter.",
-          "Los casos de prueba funcionales de los flujos de pacientes y de personal clínico.",
-          "Las suites de regresión antes de cada entrega, con seguimiento de defectos en Azure DevOps.",
+        intro:
+          "Un sistema móvil y web que conecta a pacientes con TDAH con psicólogos y psiquiatras.",
+        porQue:
+          "Fue mi proyecto final de la carrera de Ingeniería de Software.",
+        hoy: "Quedó entregado como proyecto final en INTEC.",
+        detalles: [
+          "Desarrollé la app móvil en Flutter.",
+          "Escribí los casos de prueba funcionales de los flujos de pacientes y de personal clínico.",
+          "Corrí las suites de regresión antes de cada entrega, con los defectos en Azure DevOps.",
         ],
       },
       tags: ["Flutter", "Dart", "QA manual", "Azure DevOps"],
@@ -448,19 +488,27 @@ export const es: Contenido = {
       nombre: "Facturación",
       frase: "Facturas, cobros y recetas leídas desde una foto",
       resumen:
-        "App web instalable en el teléfono para facturar en un negocio pequeño. Lee recetas fotografiadas con un modelo de visión y una persona confirma los datos antes de guardar.",
+        "App web para facturar desde el teléfono en un negocio pequeño. Lee recetas fotografiadas y una persona confirma los datos antes de guardar.",
       rol: "Autor",
       nivel: "secundario",
       categorias: ["web", "movil", "ia"],
       caso: {
-        problema:
-          "El negocio factura sin manejar inventario, cobra al contado o a crédito con abonos y sus precios cambian con el mercado.",
-        hice: [
+        intro:
+          "Una app web para facturar desde el teléfono en un negocio pequeño.",
+        porQue:
+          "El negocio necesitaba facturar sin llevar inventario, con precios que cambian, y leer recetas desde una foto.",
+        reto: {
+          titulo: "leer letra a mano sin inventar",
+          texto:
+            "En una prueba pequeña, con seis recetas, la app leyó bien las ocho cantidades. Puso el nombre en cuatro y lo dejó en blanco en dos, sin inventar ninguno. Antes de guardar, una persona confirma los datos.",
+        },
+        hoy: `En uso desde noviembre de 2026, con ${cifraDe("Facturación")} pruebas automatizadas.`,
+        aprendi: "Es mejor un campo en blanco que una suposición.",
+        detalles: [
           "Facturas al contado y a crédito, con pagos y abonos.",
-          "Precios editables con historial y reportes.",
-          "Lectura de recetas por foto con Claude Haiku; la foto no se guarda.",
+          "Precios editables, con historial y reportes.",
+          "Las recetas se leen con Claude Haiku y la foto no se guarda.",
         ],
-        verifique: "Pruebas automatizadas con vitest.",
       },
       tags: ["Next.js", "PostgreSQL", "API de Anthropic", "vitest"],
       estado: "En uso",
@@ -476,14 +524,21 @@ export const es: Contenido = {
       nivel: "lista",
       categorias: ["ia", "qa"],
       caso: {
-        problema:
-          "Probar a mano un bot conversacional no escala, y comparar textos exactos no sirve porque la respuesta correcta nunca es igual.",
-        hice: [
-          "Escenarios en archivos JSON con una persona, un objetivo y una lista de criterios.",
-          "Ejecución con modelos locales en Ollama, sin que las conversaciones salgan de la máquina.",
-          "Un reporte HTML por corrida con cada criterio, su evidencia y la conversación completa.",
+        intro:
+          "Una herramienta que conversa con tu bot de WhatsApp como si fuera un cliente y luego califica la conversación.",
+        porQue:
+          "Probar a mano un bot que conversa toma demasiado tiempo, y comparar textos exactos no sirve: la respuesta correcta nunca es igual.",
+        reto: {
+          titulo: "un juez que inventaba la evidencia",
+          texto:
+            "Si el cliente simulado se iba al principio, la conversación quedaba vacía y el modelo calificaba una charla que nunca ocurrió. Ahora la conversación tiene que empezar de verdad, y si el bot no responde, el resultado es «no evaluable».",
+        },
+        hoy: `Es de código abierto y tiene ${cifraDe("botqa")} pruebas automatizadas.`,
+        aprendi: "Una herramienta para probar necesita sus propias pruebas.",
+        detalles: [
+          "Los modelos corren en local con Ollama; los mensajes sí viajan por WhatsApp.",
+          "Cada corrida deja un reporte HTML con los criterios, la evidencia y la conversación.",
         ],
-        verifique: "Pruebas automatizadas del propio motor.",
       },
       tags: ["Node.js", "Ollama", "Pruebas E2E", "Código abierto"],
       enlace: "https://github.com/Inf015/botqa",
@@ -506,12 +561,21 @@ export const es: Contenido = {
       nivel: "lista",
       categorias: ["web", "qa"],
       caso: {
-        hice: [
-          "HTML, CSS y JavaScript sin paso de compilación, con escenas WebGL en three.js.",
-          "Una versión utilizable en móvil y con movimiento reducido, para que el 3D no sea obligatorio.",
+        intro:
+          "La demo de una librería inventada, a la que se entra por un vestíbulo en 3D.",
+        porQue:
+          "Quería una demo llamativa para una librería que no existe.",
+        reto: {
+          titulo: "un 3D que daba tirones",
+          texto:
+            "En mi laptop, la escena iba entre 48 y 66 cuadros por segundo. Calculé la iluminación por adelantado, aligeré los efectos y dejé que la resolución se adapte. Ahora llega a 120.",
+        },
+        hoy: `La demo está en línea y tiene ${cifraDe("Tinta de Luna")} pruebas automatizadas.`,
+        aprendi: "Hay que medir antes y después en el aparato real.",
+        detalles: [
+          "HTML, CSS y JavaScript sin compilación, con escenas WebGL en three.js.",
+          "Funciona en el teléfono y con movimiento reducido, así que el 3D es opcional.",
         ],
-        verifique:
-          "Pruebas con node:test sobre la lógica de la tienda y pruebas de humo en escritorio y móvil.",
       },
       tags: ["JavaScript", "three.js", "WebGL", "node:test", "Playwright"],
       estado: "Proyecto demostrativo",
@@ -530,16 +594,25 @@ export const es: Contenido = {
       nombre: "Tienda y demos",
       frase: "Una tienda de muestra y prototipos según el tipo de negocio",
       resumen:
-        "Tienda en línea de demostración con panel de administración, y prototipos de sitios para distintos tipos de negocio. Todos los negocios, productos y pagos son de ejemplo.",
+        "Tienda de demostración con panel de administración y prototipos de sitios para distintos negocios. Todo lo que muestran es de ejemplo.",
       rol: "Diseño y desarrollo",
       nivel: "lista",
       categorias: ["web"],
       caso: {
-        problema:
+        intro:
+          "Una tienda en línea de muestra y prototipos de sitios para unos veinte tipos de negocio.",
+        porQue:
           "Es más fácil decidir sobre una página que se puede recorrer que sobre una descripción.",
-        hice: [
-          "Una tienda con catálogo, compra con tarjeta de prueba y panel de productos y pedidos.",
-          "Prototipos en tres estilos y tres niveles de complejidad.",
+        reto: {
+          titulo: "que volver atrás no pareciera un pago fallido",
+          texto:
+            "Después de pagar, tocar «Atrás» daba la impresión de que el pago había fallado. Ahora el comprador vuelve a la confirmación de su compra.",
+        },
+        hoy: "Las demos son públicas y todo lo que muestran es inventado.",
+        aprendi: "Recorrer la compra completa como cliente encuentra lo que no aparece al probar cada pieza.",
+        detalles: [
+          "Tienda con catálogo, pago con tarjeta de prueba y panel de productos y pedidos.",
+          "Prototipos con fotos reales, uno para cada tipo de negocio.",
         ],
       },
       tags: ["Next.js", "Vendure", "HTML", "Vercel"],
@@ -627,10 +700,11 @@ export const es: Contenido = {
     },
     caso: {
       verCaso: "Ver el caso",
-      problema: "Problema",
-      hice: "Qué hice",
-      verifique: "Cómo lo verifiqué",
-      resultado: "Resultado",
+      porQue: "Por qué lo hice",
+      reto: "El reto",
+      hoy: "Cómo está hoy",
+      aprendi: "Qué aprendí",
+      detalles: "Detalles técnicos",
       rol: "Rol",
       tecnologias: "Tecnologías",
       verProyecto: "Ver proyecto",

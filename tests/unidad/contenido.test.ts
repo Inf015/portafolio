@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ejecucion, imagenes } from "@/data/comun";
 import {
@@ -30,6 +31,9 @@ function cadenas(valor: unknown, ruta = ""): [string, string][] {
   }
   return [];
 }
+
+const palabras = (texto: string) => texto.split(/\s+/).filter((t) => /[\p{L}\p{N}]/u.test(t)).length;
+const oraciones = (texto: string) => texto.split(/(?<=[.!?])\s+/).length;
 
 const ORDEN = {
   destacado: ["ing-pista-ai", "franky", "gestor", "kepubli"],
@@ -82,12 +86,61 @@ describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
     }
   });
 
-  it("cada caso cuenta de dos a cuatro cosas hechas", () => {
+  it("el resumen sirve de meta descripción: máximo 160 caracteres", () => {
     for (const p of c.proyectos) {
-      expect(p.caso.hice.length, p.slug).toBeGreaterThanOrEqual(2);
-      expect(p.caso.hice.length, p.slug).toBeLessThanOrEqual(4);
+      expect(p.resumen.length, p.slug).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it("cada caso tiene entrada, porqué, estado de hoy y detalles", () => {
+    for (const p of c.proyectos) {
+      expect(p.caso.intro, p.slug).toBeTruthy();
+      expect(p.caso.porQue, p.slug).toBeTruthy();
+      expect(p.caso.hoy, p.slug).toBeTruthy();
+      expect(p.caso.detalles.length, p.slug).toBeGreaterThanOrEqual(2);
+      expect(p.caso.detalles.length, p.slug).toBeLessThanOrEqual(p.nivel === "lista" ? 2 : 4);
       expect(p.categorias.length, p.slug).toBeGreaterThan(0);
     }
+  });
+
+  it("solo Focused se queda sin reto ni aprendizaje", () => {
+    for (const p of c.proyectos) {
+      const falta = p.slug === "focused";
+      expect(p.caso.reto === undefined, p.slug).toBe(falta);
+      expect(p.caso.aprendi === undefined, p.slug).toBe(falta);
+    }
+  });
+
+  it("cada parte del caso respeta su límite", () => {
+    for (const p of c.proyectos) {
+      const { intro, porQue, reto, hoy, aprendi, detalles } = p.caso;
+      expect(oraciones(intro), p.slug).toBeLessThanOrEqual(2);
+      expect(palabras(porQue), p.slug).toBeLessThanOrEqual(35);
+      expect(palabras(reto?.texto ?? ""), p.slug).toBeLessThanOrEqual(70);
+      expect(palabras(hoy), p.slug).toBeLessThanOrEqual(25);
+      if (aprendi) expect(oraciones(aprendi), p.slug).toBe(1);
+      for (const d of detalles) expect(palabras(d), `${p.slug}: ${d}`).toBeLessThanOrEqual(20);
+    }
+  });
+
+  it("la cifra de pruebas va en «cómo está hoy» y en ninguna otra parte del caso", () => {
+    for (const p of c.proyectos) {
+      if (!p.cifra) continue;
+      const figura = `${p.cifra.valor} ${p.cifra.nota}`;
+      const { hoy, ...resto } = p.caso;
+      expect(hoy, p.slug).toContain(figura);
+      expect(JSON.stringify(resto), p.slug).not.toContain(figura);
+    }
+  });
+
+  it("ninguna cifra de pruebas está escrita a mano", () => {
+    const fuente = readFileSync(new URL(`../../src/data/${idioma}.ts`, import.meta.url), "utf8");
+    expect(fuente).not.toMatch(/\d[\d,]*\s+(?:automated |unit |vitest )?(?:unit )?(?:pruebas|tests)/i);
+  });
+
+  it("el caso de Gestor no nombra la mensajería que usa", () => {
+    const gestor = c.proyectos.find((p) => p.slug === "gestor")!;
+    expect(JSON.stringify(gestor)).not.toMatch(/whatsapp/i);
   });
 
   it("no repite ningún idioma", () => {
@@ -160,16 +213,6 @@ describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
     expect(gestor.lineaCv).toMatch(negocio);
   });
 
-  it("los casos no repiten bloques ni el estado", () => {
-    const de = (slug: string) => c.proyectos.find((p) => p.slug === slug)!;
-    expect(de("focused").caso.verifique).toBeUndefined();
-    expect(de("facturacion").caso.resultado).toBeUndefined();
-    for (const p of c.proyectos) {
-      if (!p.estado || !p.caso.resultado) continue;
-      expect(p.caso.resultado.toLowerCase(), p.slug).not.toContain(p.estado.toLowerCase());
-    }
-  });
-
   it("dice en la portada que está abierto a cualquier puesto, una sola vez", () => {
     const abierto = idioma === "es" ? /cualquier puesto/i : /any software engineering/i;
     expect(c.disponibilidad).toMatch(abierto);
@@ -219,6 +262,12 @@ describe("los dos idiomas van a la par", () => {
 
   it("tienen los mismos campos y la misma cantidad de entradas", () => {
     expect(forma(en)).toEqual(forma(es));
+  });
+
+  it("cada caso tiene las mismas partes en los dos idiomas", () => {
+    const partes = (c: typeof es) =>
+      c.proyectos.map((p) => [p.slug, Object.keys(p.caso).sort(), p.caso.detalles?.length]);
+    expect(partes(en)).toEqual(partes(es));
   });
 
   it("comparten slugs, niveles, categorías, enlaces, cifras e imágenes", () => {

@@ -1465,7 +1465,7 @@ body {
     line-height: 0.9;
   }
 
-  .caso-resumen {
+  .caso-intro {
     max-width: 58ch;
     margin-top: 24px;
     font-size: 1.3125rem;
@@ -1531,18 +1531,48 @@ body {
   }
 
   .bloque {
-    padding: 20px 0 32px;
-    border-top: 4px solid var(--tinta);
+    padding-block: 0 40px;
   }
 
   .bloque h2 {
-    margin-bottom: 14px;
-    font-size: clamp(2.25rem, 3.5vw, 3rem);
+    margin-bottom: 12px;
+    font-size: 2rem;
   }
 
   .bloque :is(p, ul) {
     max-width: 62ch;
     font-size: 1.1875rem;
+  }
+
+  /* El reto es el centro de la página: más grande que todo lo que lo rodea. */
+  .reto {
+    padding-block: 32px 40px;
+    margin-bottom: 40px;
+    border-block: 4px solid var(--tinta);
+  }
+
+  .bloque.reto h2 {
+    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    font-weight: 900;
+  }
+
+  .bloque.reto p {
+    max-width: 44ch;
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    line-height: 1.4;
+  }
+
+  .bloque.detalles {
+    padding-bottom: 0;
+  }
+
+  .bloque.detalles h2 {
+    font-size: 1.5rem;
+  }
+
+  .bloque.detalles ul {
+    font-size: 1rem;
   }
 
   .caso aside {
@@ -1559,13 +1589,6 @@ body {
     margin-bottom: 12px;
   }
 
-  .cifra {
-    font-family: var(--fuente-display), ui-sans-serif, sans-serif;
-    font-size: 2.25rem;
-    font-weight: 800;
-    line-height: 1;
-  }
-
   @media (min-width: 900px) {
     .caso-cuerpo {
       grid-template-columns: 8fr 4fr;
@@ -1573,7 +1596,7 @@ body {
     }
 
     .caso aside {
-      padding-top: 24px;
+      padding-top: 6px;
     }
   }
 

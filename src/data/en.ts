@@ -210,23 +210,28 @@ export const en: Contenido = {
       frase: "A voice race engineer for simulators",
       lineaCv: "Python voice assistant: local speech recognition, recorded telemetry and numbers computed by code",
       resumen:
-        "An assistant that listens to questions while you drive in the simulator and answers out loud, using data taken from the game. Speech is recognized on the computer itself and the project is still in development.",
+        "A voice assistant that answers questions while you drive in the simulator, using game data. It recognizes speech on the computer and is in development.",
       rol: "Author",
       nivel: "destacado",
       categorias: ["escritorio", "ia", "qa"],
       caso: {
-        problema:
-          "While driving you cannot read tables or type. You have to ask out loud and get a short, correct answer.",
-        hice: [
-          "Speech is recognized on the computer itself with ONNX models, and a controller button triggers it, so it only listens when I ask.",
-          "I record telemetry as fixed-length binary records, because in JSON each hour would take about eight times as much space.",
-          "The language model interprets what I say, but the code validates the command and computes the numbers, because in a test the models reversed a fuel figure.",
-          "I split recording, voice and answers into processes with a supervisor, because an audio or recognition fault can crash a whole process without the code being able to catch it.",
+        intro:
+          "A voice assistant you can ask questions while you drive in the simulator. It answers with data from the game.",
+        porQue:
+          "I wanted a race engineer I could talk to in real time during my sim racing sessions.",
+        reto: {
+          titulo: "never calling a cancelled lap valid",
+          texto:
+            "The game cancelled one of my laps for cutting the track, and the assistant told me four times that it was valid. The only field it read never changed. It now reads the game's cut warning, and when it has no data it says it doesn't know. I confirmed this in the simulator on my PC.",
+        },
+        hoy: "In development. I test it in the simulator and don't use it in real races yet.",
+        aprendi: "When the source says nothing, the right answer is “I don't know”.",
+        detalles: [
+          "Speech is recognized on the computer itself with ONNX models, triggered by a controller button.",
+          "The language model interprets the sentence; code validates the command and computes the numbers.",
+          "Recording, voice and answers run as separate processes under a supervisor.",
+          "Telemetry is stored as fixed-length binary records.",
         ],
-        verifique:
-          "With pytest I test the calculations, the adapters and the processes, using fake parts and recorded laps instead of a running game. The tests protect that recording continues even if another part fails and that a number I did not say is not accepted without confirmation. An independent verification found that restarting with a full disk split the recorded session, and I fixed it.",
-        resultado:
-          "I do not use it in real races yet. I test it with recorded laps and with the simulator.",
       },
       tags: ["Python", "ONNX", "Anthropic API", "pytest", "Voice"],
       estado: "In development",
@@ -259,18 +264,23 @@ export const en: Contenido = {
       nivel: "destacado",
       categorias: ["infraestructura", "ia", "web", "movil", "qa"],
       caso: {
-        problema:
-          "I wanted my own assistant and a place to run my services, with control over what each part is allowed to do.",
-        hice: [
-          "A voice assistant for the web, the iPhone and the Apple Watch. Code handles simple commands without a model, so it answers faster, and a local model answers when the quota runs out.",
-          "Anything arriving by email, audio or screenshot is treated as data and never as a command, and an email stays pending until I approve it, so someone else's text cannot act in my name.",
-          "A web panel with typed actions instead of free-form commands, two-step confirmation and a record of every run, so a misheard phrase cannot execute anything by itself.",
-          "I designed, directed and validated the infrastructure, built with AI help: Proxmox, Linux, systemd and Docker, with backups and monitoring.",
+        intro:
+          "My lab at home and the voice assistant that runs on it, for the web, iPhone and Apple Watch.",
+        porQue:
+          "I wanted to replace my Alexa with an assistant I could talk to naturally, without handing it one order at a time.",
+        reto: {
+          titulo: "not keeping me waiting",
+          texto:
+            "It took too long to answer: a compound order took 21 to 30 seconds. Code now handles simple orders without a model, in 0.8 seconds. I changed how it detects that I have finished speaking, and audio plays as it is generated. The model's median response fell from 8.6 to 5.3 seconds. There is still room to improve.",
+        },
+        hoy: `I use it every day. It has ${cifraDe("Franky", "Panel")} automated tests.`,
+        aprendi: "Measure on real conversations, because my estimates were wrong.",
+        detalles: [
+          "Anything arriving by email, audio or screenshot is treated as data, never as a command.",
+          "The web panel uses typed actions, two-step confirmation and a log of every run.",
+          "I designed, directed and validated the infrastructure, built with AI help: Proxmox, Linux, systemd and Docker.",
+          "When the quota runs out, a local model answers.",
         ],
-        verifique:
-          "The pytest tests use real files and SQLite databases in temporary folders, and only mock external calls. They protect rules that must not break: one fails if a secret appears in the repository and others require confirmation before an email is sent.",
-        resultado:
-          "I use it daily to set reminders, check my to-dos and ask questions by voice.",
       },
       tags: ["Python", "Proxmox", "Linux", "Docker", "systemd", "pytest"],
       estado: "In use",
@@ -299,18 +309,22 @@ export const en: Contenido = {
       nivel: "destacado",
       categorias: ["web", "qa"],
       caso: {
-        problema:
-          "I needed to know who to write to, who replied, which job is in progress and who owes money.",
-        hice: [
-          "The path of each prospect until it becomes a client, with pending follow-ups in view so it does not depend on my memory.",
-          "Charges are never deleted: they are voided with a reason or corrected with a new entry, a person confirms each payment and every change records its author, so the accounts can be rebuilt.",
-          "Amounts stored as whole cents and the exchange rate saved with each payment in pesos, so a past payment does not change when the dollar does.",
-          "Server-rendered pages with FastAPI and SQLite, and numbered migrations that are never edited once published, so the database always upgrades the same way.",
+        intro:
+          "The system where I keep the prospects, clients, jobs and payments of my website business.",
+        porQue:
+          "I wanted a single place for everything in my website business.",
+        reto: {
+          titulo: "not counting an automatic greeting as a customer",
+          texto:
+            "Some businesses reply with an automatic greeting, and the system counted it as an interested customer. It now discards a reply only if the whole message matches a known greeting. When in doubt, it counts it as written by a person, because losing a real customer is worse.",
+        },
+        hoy: "In production since November 2026.",
+        aprendi: "When in doubt, pick the mistake that costs less.",
+        detalles: [
+          "Charges are never deleted: they are voided with a reason or corrected with a new entry.",
+          "Amounts are stored as whole cents, and each payment in pesos keeps its exchange rate.",
+          "Every change is recorded with its author.",
         ],
-        verifique:
-          "With pytest I cover the pages, the collections, the migrations and the deployment. Among other things, they check that a maintenance fee is not billed twice, that the application keeps responding while the database is busy and that a phone number does not end up in the server logs.",
-        resultado:
-          "It is where I keep the business's prospects, ongoing jobs and collections.",
       },
       tags: ["Python", "FastAPI", "SQLite", "Jinja2", "systemd", "pytest"],
       estado: "In production",
@@ -343,18 +357,23 @@ export const en: Contenido = {
       nivel: "destacado",
       categorias: ["web", "infraestructura", "qa"],
       caso: {
-        problema:
-          "It started from a personal problem: preparing every read for an e-ink reader by hand.",
-        hice: [
-          "A separate library, devices and notifications for each person, so everyone gets only their own series on their Kobo or Kindle.",
-          "A process that downloads, converts and delivers, with one module per source, so fixing one site does not change how the others behave.",
-          "If a source fails, the bot says so instead of answering that there is nothing new, and an unpublished chapter is skipped and retried so it does not stall the series.",
-          "I check every address a user sends before downloading it, so it cannot point to the server's internal network. It is deployed with Docker.",
+        intro:
+          "A Telegram bot that follows your series and puts every new chapter on your Kobo or Kindle.",
+        porQue:
+          "I used to prepare every read for my e-reader by hand: download, convert and copy the file. I automated it for myself, and today other people use it.",
+        reto: {
+          titulo: "never failing silently",
+          texto:
+            "When a source website broke, the bot answered that there were no new chapters. It looked up to date and it wasn't. I gave each source its own module, made the bot speak up when one fails and added a test so it can't happen again.",
+        },
+        hoy: `In production, with real users and ${cifraDe("Kepubli")} automated tests.`,
+        aprendi: "An error you can see is better than a calm, false answer.",
+        detalles: [
+          "Each person has their own library, devices and notifications.",
+          "Every address a user sends is checked so it can't reach the server's internal network.",
+          "An unpublished chapter is skipped and retried later.",
+          "Deployed with Docker.",
         ],
-        verifique:
-          "With pytest I cover the bot commands, the sources, the conversion and the subscriptions. Several tests pin failures that already happened, such as a broken source that looked up to date or a device type that made the conversion fail.",
-        resultado:
-          "Real users get the new chapters of their series on their reader.",
       },
       tags: ["Python", "Telegram Bot API", "Docker", "pytest"],
       estado: "In production",
@@ -383,15 +402,22 @@ export const en: Contenido = {
       nivel: "secundario",
       categorias: ["web", "qa"],
       caso: {
-        problema:
-          "The site had to show the cars, results and products of the team and the workshop, with content published without touching code.",
-        hice: [
-          "The public site and the admin panel, separated by route.",
-          "Database permission rules so the public can only read what is published.",
-          "An ISTQB audit of the site itself, with the defects fixed and closed with their regression tests.",
+        intro:
+          "The public website and admin panel of a racing team and its workshop.",
+        porQue:
+          "So the team and the workshop can publish their cars, results and products without touching code.",
+        reto: {
+          titulo: "tests that could not fail",
+          texto:
+            "The carousel's browser tests stayed green while the carousel was broken. An independent review rejected them four times. Rather than fixing only that test, I fixed the whole family of tests that had the same problem.",
+        },
+        hoy: `I still look after the site, which has ${cifraDe("La Infantería")} unit tests.`,
+        aprendi: "A passing test proves nothing until you have seen it fail.",
+        detalles: [
+          "Database permission rules: the public can only read what is published.",
+          "Security tests check that forbidden actions fail and the data stays intact.",
+          "An ISTQB audit of the site itself, with each defect closed with its regression test.",
         ],
-        verifique:
-          "Unit, smoke and security tests in vitest. The security ones check that forbidden actions fail and the data stays intact.",
       },
       tags: ["Next.js", "Supabase", "PostgreSQL", "vitest"],
       cifra: { valor: cifraDe("La Infantería"), nota: "unit tests" },
@@ -406,17 +432,26 @@ export const en: Contenido = {
       nivel: "secundario",
       categorias: ["web", "ia", "qa"],
       caso: {
-        hice: [
+        intro:
+          "A web platform that analyzes the telemetry of a simulator session and compares laps.",
+        porQue:
+          "To find which part of a lap is losing time.",
+        reto: {
+          titulo: "wrong results with no error in sight",
+          texto:
+            "When a sector's data was missing, the entire lap time showed up as time to gain, and nothing warned about it. I fixed it so missing data is not treated as a result.",
+        },
+        hoy: `The code is public on GitHub, with ${cifraDe("Delta")} automated tests.`,
+        aprendi: "In analysis, the worst errors are the ones that don't look like errors.",
+        detalles: [
           "A FastAPI API with PostgreSQL and asynchronous processing on Celery and Redis.",
           "Custom parsers for telemetry and car setup files.",
-          "Lap comparison, with the Anthropic API to interpret the results.",
-          "A Next.js interface with accounts and driver, engineer and administrator roles.",
+          "The Anthropic API helps interpret the lap comparison.",
+          "A Next.js interface with driver, engineer and administrator roles.",
         ],
-        verifique:
-          "Automated pytest tests over the parsers and the analysis engine.",
       },
       tags: ["FastAPI", "PostgreSQL", "Celery", "Next.js", "Docker", "pytest"],
-      estado: "In development",
+      estado: "Public code",
       enlace: "https://github.com/Inf015/Delta",
       figuras: [
         {
@@ -437,10 +472,15 @@ export const en: Contenido = {
       nivel: "secundario",
       categorias: ["movil", "web", "qa"],
       caso: {
-        hice: [
-          "The mobile app in Flutter.",
-          "The functional test cases for the patient and clinical staff flows.",
-          "Regression suites before each release, with defect tracking in Azure DevOps.",
+        intro:
+          "A mobile and web system that connects ADHD patients with psychologists and psychiatrists.",
+        porQue:
+          "It was the final project of my Software Engineering degree.",
+        hoy: "Submitted as my final degree project at INTEC.",
+        detalles: [
+          "I built the mobile app in Flutter.",
+          "I wrote the functional test cases for the patient and clinical staff flows.",
+          "I ran regression suites before each release, tracking defects in Azure DevOps.",
         ],
       },
       tags: ["Flutter", "Dart", "Manual QA", "Azure DevOps"],
@@ -456,14 +496,22 @@ export const en: Contenido = {
       nivel: "secundario",
       categorias: ["web", "movil", "ia"],
       caso: {
-        problema:
-          "The business invoices without keeping inventory, charges in cash or on credit with partial payments, and its prices move with the market.",
-        hice: [
+        intro:
+          "A web app for invoicing from a phone in a small business.",
+        porQue:
+          "The business needed to invoice without keeping inventory, with prices that change, and to read prescriptions from a photo.",
+        reto: {
+          titulo: "reading handwriting without making things up",
+          texto:
+            "In a small test with six prescriptions, the app read all eight quantities correctly. It filled in the name on four and left it blank on two, inventing none. A person confirms the data before saving.",
+        },
+        hoy: `In use since November 2026, with ${cifraDe("Facturación")} automated tests.`,
+        aprendi: "A blank field is better than a guess.",
+        detalles: [
           "Cash and credit invoices, with full and partial payments.",
-          "Editable prices with history, and reports.",
-          "Prescription reading from a photo with Claude Haiku; the photo is not stored.",
+          "Editable prices, with history and reports.",
+          "Prescriptions are read with Claude Haiku and the photo is not stored.",
         ],
-        verifique: "Automated vitest tests.",
       },
       tags: ["Next.js", "PostgreSQL", "Anthropic API", "vitest"],
       estado: "In use",
@@ -479,14 +527,21 @@ export const en: Contenido = {
       nivel: "lista",
       categorias: ["ia", "qa"],
       caso: {
-        problema:
-          "Testing a conversational bot by hand does not scale, and exact text matching does not work because the right answer is never identical.",
-        hice: [
-          "Scenarios in JSON files with a persona, a goal and a checklist.",
-          "Runs on local models in Ollama, so conversations never leave the machine.",
-          "An HTML report per run with each criterion, its evidence and the full conversation.",
+        intro:
+          "A tool that chats with your WhatsApp bot as if it were a customer and then grades the conversation.",
+        porQue:
+          "Testing a chat bot by hand doesn't scale, and comparing exact text doesn't work: the right answer is never worded the same.",
+        reto: {
+          titulo: "a judge that made up its evidence",
+          texto:
+            "If the simulated customer left at the start, the transcript was empty and the model graded a conversation that never happened. Now the conversation has to actually open, and if the bot doesn't reply, the result is “not evaluable”.",
+        },
+        hoy: `It is open source and has ${cifraDe("botqa")} automated tests.`,
+        aprendi: "A testing tool needs tests of its own.",
+        detalles: [
+          "Models run locally on Ollama; the messages do travel through WhatsApp.",
+          "Each run leaves an HTML report with the criteria, the evidence and the conversation.",
         ],
-        verifique: "Automated tests for the engine itself.",
       },
       tags: ["Node.js", "Ollama", "E2E testing", "Open source"],
       enlace: "https://github.com/Inf015/botqa",
@@ -509,12 +564,21 @@ export const en: Contenido = {
       nivel: "lista",
       categorias: ["web", "qa"],
       caso: {
-        hice: [
+        intro:
+          "A demo for an invented bookshop that you enter through a 3D lobby.",
+        porQue:
+          "I wanted an eye-catching demo for a bookshop that doesn't exist.",
+        reto: {
+          titulo: "3D that stuttered",
+          texto:
+            "On my laptop the scene ran at 48 to 66 frames per second. I computed the lighting in advance, lightened the effects and let the resolution adapt. It now reaches 120.",
+        },
+        hoy: `The demo is online and has ${cifraDe("Tinta de Luna")} automated tests.`,
+        aprendi: "Measure before and after on the real device.",
+        detalles: [
           "HTML, CSS and JavaScript with no build step, with WebGL scenes in three.js.",
-          "A usable version on mobile and with reduced motion, so 3D is never required.",
+          "It works on phones and with reduced motion, so the 3D is optional.",
         ],
-        verifique:
-          "node:test tests over the shop logic, and smoke tests on desktop and mobile.",
       },
       tags: ["JavaScript", "three.js", "WebGL", "node:test", "Playwright"],
       estado: "Demonstration project",
@@ -538,11 +602,20 @@ export const en: Contenido = {
       nivel: "lista",
       categorias: ["web"],
       caso: {
-        problema:
-          "It is easier to decide on a page you can click through than on a description.",
-        hice: [
-          "A store with a catalog, checkout with a test card, and a panel for products and orders.",
-          "Prototypes in three styles and three levels of complexity.",
+        intro:
+          "A sample online store and website prototypes for about twenty kinds of business.",
+        porQue:
+          "It is easier to decide on a page you can walk through than on a description.",
+        reto: {
+          titulo: "making “Back” stop looking like a failed payment",
+          texto:
+            "After paying, pressing “Back” made it look as if the payment had failed. The buyer now returns to their order confirmation.",
+        },
+        hoy: "The demos are public and everything in them is invented.",
+        aprendi: "Walking through the whole purchase as a customer finds what testing each piece misses.",
+        detalles: [
+          "A store with a catalog, test-card checkout and a panel for products and orders.",
+          "Prototypes with real photos, one for each kind of business.",
         ],
       },
       tags: ["Next.js", "Vendure", "HTML", "Vercel"],
@@ -630,10 +703,11 @@ export const en: Contenido = {
     },
     caso: {
       verCaso: "View case",
-      problema: "Problem",
-      hice: "What I did",
-      verifique: "How I verified it",
-      resultado: "Outcome",
+      porQue: "Why I built it",
+      reto: "The challenge",
+      hoy: "Where it stands today",
+      aprendi: "What I learned",
+      detalles: "Technical details",
       rol: "Role",
       tecnologias: "Technologies",
       verProyecto: "View project",

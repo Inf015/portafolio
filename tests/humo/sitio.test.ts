@@ -202,6 +202,21 @@ describe.each(IDIOMAS)("los casos de proyecto en %s", (idioma) => {
     },
   );
 
+  it("cada caso cuenta sus partes en orden y la cifra una sola vez", async () => {
+    const t = contenido[idioma].ui.caso;
+    for (const p of proyectosDe(idioma)) {
+      const html = await (await pedir(`/${idioma}/proyectos/${p.slug}`)).text();
+      const articulo = html.match(/<article[\s\S]*?<\/article>/)![0].replace(/<!-- -->/g, "");
+      const titulos = [...articulo.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => m[1]);
+      expect(titulos, p.slug).toEqual(
+        [t.porQue, p.caso.reto && `${t.reto}: ${p.caso.reto.titulo}`, t.hoy, p.caso.aprendi && t.aprendi, t.detalles]
+          .filter((x): x is string => Boolean(x))
+          .map(escapar),
+      );
+      if (p.cifra) expect(articulo.split(`${p.cifra.valor} ${p.cifra.nota}`), p.slug).toHaveLength(2);
+    }
+  }, 60_000);
+
   it("un slug que no existe responde 404", async () => {
     const r = await pedir(`/${idioma}/proyectos/no-existe`);
     expect(r.status).toBe(404);

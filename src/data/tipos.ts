@@ -50,12 +50,19 @@ export type Proyecto = {
   rol: string;
   nivel: Nivel;
   categorias: Categoria[];
+  /** El caso, en el orden en que se lee. */
   caso: {
-    problema?: string;
-    /** De dos a cuatro. */
-    hice: string[];
-    verifique?: string;
-    resultado?: string;
+    /** Qué es, en una o dos oraciones. */
+    intro: string;
+    porQue: string;
+    /** Un solo problema real. `titulo` nombra el problema, sin el rótulo. */
+    reto?: { titulo: string; texto: string };
+    /** Estado y, si la hay, la cifra de pruebas: el único sitio de la página que las dice. */
+    hoy: string;
+    /** Una oración. */
+    aprendi?: string;
+    /** De dos a cuatro; dos como mucho en los de nivel `lista`. */
+    detalles: string[];
   };
   tags: string[];
   estado?: string;
@@ -193,10 +200,11 @@ export type Contenido = {
     /** La página de cada caso y los enlaces que llevan a ella. */
     caso: {
       verCaso: string;
-      problema: string;
-      hice: string;
-      verifique: string;
-      resultado: string;
+      porQue: string;
+      reto: string;
+      hoy: string;
+      aprendi: string;
+      detalles: string;
       rol: string;
       tecnologias: string;
       verProyecto: string;

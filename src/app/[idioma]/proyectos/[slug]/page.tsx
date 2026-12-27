@@ -85,19 +85,7 @@ export default async function Caso({ params }: Props) {
   const tema = temas[p.slug];
   const [principal, ...resto] = p.figuras ?? [];
 
-  const bloques = [
-    [t.problema, p.caso.problema && <p>{p.caso.problema}</p>],
-    [
-      t.hice,
-      <ul className="vinetas" key="hice">
-        {p.caso.hice.map((x) => (
-          <li key={x}>{x}</li>
-        ))}
-      </ul>,
-    ],
-    [t.verifique, p.caso.verifique && <p>{p.caso.verifique}</p>],
-    [t.resultado, p.caso.resultado && <p>{p.caso.resultado}</p>],
-  ] as const;
+  const { intro, porQue, reto, hoy, aprendi, detalles } = p.caso;
 
   return (
     <div className="sitio" style={{ "--cab-tinta": tema.tinta } as React.CSSProperties}>
@@ -114,30 +102,43 @@ export default async function Caso({ params }: Props) {
               <div>
                 <h1>{p.nombre}</h1>
                 <p className="frase">{p.frase}</p>
-                <p className="caso-resumen">{p.resumen}</p>
+                <p className="caso-intro">{intro}</p>
               </div>
               {principal && <Captura figura={principal} principal />}
             </div>
 
-            {resto.length > 0 && (
-              <div className="galeria">
-                {resto.map((f) => (
-                  <Captura key={f.recurso} figura={f} />
-                ))}
-              </div>
-            )}
-
             <div className="caso-cuerpo">
               <div>
-                {bloques.map(
-                  ([titulo, cuerpo]) =>
-                    cuerpo && (
-                      <section key={titulo} className="bloque">
-                        <h2>{titulo}</h2>
-                        {cuerpo}
-                      </section>
-                    ),
+                <section className="bloque">
+                  <h2>{t.porQue}</h2>
+                  <p>{porQue}</p>
+                </section>
+                {reto && (
+                  <section className="bloque reto">
+                    <h2>
+                      {t.reto}: {reto.titulo}
+                    </h2>
+                    <p>{reto.texto}</p>
+                  </section>
                 )}
+                <section className="bloque">
+                  <h2>{t.hoy}</h2>
+                  <p>{hoy}</p>
+                </section>
+                {aprendi && (
+                  <section className="bloque">
+                    <h2>{t.aprendi}</h2>
+                    <p>{aprendi}</p>
+                  </section>
+                )}
+                <section className="bloque detalles">
+                  <h2>{t.detalles}</h2>
+                  <ul className="vinetas">
+                    {detalles.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </section>
               </div>
               <aside>
                 <dl>
@@ -146,12 +147,6 @@ export default async function Caso({ params }: Props) {
                   <dt>{t.tecnologias}</dt>
                   <dd>{p.tags.join(", ")}.</dd>
                 </dl>
-                {p.estado && <p>{p.estado}.</p>}
-                {p.cifra && (
-                  <p className="cifra">
-                    {p.cifra.valor} {p.cifra.nota}.
-                  </p>
-                )}
                 {p.enlace && (
                   <p>
                     <a href={p.enlace} className="boton boton-lleno" target="_blank" rel="noopener noreferrer">
@@ -161,6 +156,14 @@ export default async function Caso({ params }: Props) {
                 )}
               </aside>
             </div>
+
+            {resto.length > 0 && (
+              <div className="galeria">
+                {resto.map((f) => (
+                  <Captura key={f.recurso} figura={f} />
+                ))}
+              </div>
+            )}
           </div>
         </article>
 
