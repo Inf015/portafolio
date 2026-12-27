@@ -26,7 +26,7 @@ export function ComoTrabajo({ idioma }: { idioma: Idioma }) {
   const t = c.ui.detalles;
 
   return (
-    <section id="como-trabajo" className="seccion" style={variables(paleta.oro)}>
+    <section id="como-trabajo" className="seccion" style={variables(paleta.hielo)}>
       <div className="contenedor">
         <h2 className="titulo-seccion">{c.secciones.comoTrabajo.titulo}</h2>
         <p className="bajada">{c.secciones.comoTrabajo.descripcion}</p>

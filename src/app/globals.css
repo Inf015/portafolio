@@ -74,6 +74,17 @@ body {
     position: fixed;
   }
 
+  /*
+   * Al pasar de la escena a las secciones el fondo se funde y la tinta cambia a mitad del
+   * fundido, cuando ya hay contraste para el blanco.
+   */
+  .cab {
+    background-color: transparent;
+    transition:
+      background-color 0.35s ease,
+      color 0s 0.09s;
+  }
+
   .cab[data-solida] {
     background: var(--color-tinta);
     color: #fff;
@@ -227,19 +238,26 @@ body {
   }
 
   /* ---------- Escenario ---------- */
+  /*
+   * El cambio de escena: el fondo se mezcla en OKLab (un color de `color-mix` se
+   * interpola en su espacio) y el contenido termina de salir justo cuando
+   * empieza a entrar el siguiente, así no se leen dos textos a la vez.
+   */
   .escenario {
+    --fundido: 0.6s cubic-bezier(0.45, 0, 0.25, 1);
+    --lienzo: color-mix(in oklab, var(--fondo), var(--fondo));
     --tira: 156px;
     --margen: clamp(20px, 3.9vw, 56px);
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: max(100svh, 600px);
-    background: var(--fondo);
+    background-color: var(--lienzo);
     color: var(--tinta);
     touch-action: pan-y pinch-zoom;
     transition:
-      background-color 0.3s,
-      color 0.3s;
+      background-color var(--fundido),
+      color var(--fundido);
   }
 
   .escenas {
@@ -262,10 +280,19 @@ body {
     min-height: 0;
     background: transparent;
     visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.12s ease-out,
+      visibility 0s 0.12s;
   }
 
+  /* Visible desde el primer instante, para que se pueda usar y enfocar ya. */
   .js .escena[data-activa] {
     visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.4s cubic-bezier(0.25, 0.6, 0.35, 1) 0.12s;
   }
 
   .portada,
@@ -512,8 +539,8 @@ body {
     align-items: center;
     justify-content: center;
     height: 84px;
-    background: var(--fondo);
-    transition: background-color 0.3s;
+    background-color: var(--lienzo);
+    transition: background-color var(--fundido);
   }
 
   .tira ul {
@@ -652,6 +679,7 @@ body {
       height: var(--tira);
       padding: 0 var(--margen) 22px;
       background: none;
+      transition: none;
     }
 
     .tira ul {
@@ -707,9 +735,12 @@ body {
       place-items: center;
       border: 3px solid var(--tinta);
       border-radius: 8px;
-      background: var(--fondo);
+      background-color: var(--lienzo);
       color: var(--tinta);
       cursor: pointer;
+      transition:
+        background-color var(--fundido),
+        border-color var(--fundido);
     }
 
     /* Sobre la foto, la flecha se ve como una tecla maciza. */
@@ -808,6 +839,23 @@ body {
     .capturas {
       flex: 1;
       margin: calc(var(--cab) * 0 + 8px) var(--margen) 16px 40px;
+    }
+  }
+
+  /* Escritorio estrecho: miniaturas algo menores para que la tira no pise a la persona. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .tira ul {
+      gap: 12px;
+    }
+
+    .mini-marco {
+      width: 80px;
+      height: 56px;
+    }
+
+    .mini[aria-current] .mini-marco {
+      width: 112px;
+      height: 76px;
     }
   }
 
@@ -1326,24 +1374,53 @@ body {
     font-size: 1.3125rem;
   }
 
+  .caso-cabeza figure {
+    margin-top: 48px;
+  }
+
+  .caso figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+
+  .caso figcaption {
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* Con pantalla ancha, la captura principal va al lado del título, como en la portada. */
+  @media (min-width: 1100px) {
+    .caso-cabeza:has(figure) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: 56px;
+      margin-top: 8px;
+    }
+
+    .caso-cabeza:has(figure) h1 {
+      margin-top: 0;
+    }
+
+    .caso-cabeza:has(figure) .frase {
+      font-size: clamp(3.5rem, 6.2vw, 6rem);
+    }
+
+    .caso-cabeza figure {
+      justify-self: center;
+      width: 100%;
+      margin: 0;
+    }
+  }
+
   .galeria {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 40px 24px;
     margin-top: 48px;
-  }
-
-  .galeria img {
-    width: 100%;
-    height: auto;
-    border-radius: 14px;
-  }
-
-  .galeria figcaption {
-    margin-top: 10px;
-    font-size: 1rem;
-    font-weight: 500;
   }
 
   .caso-cuerpo {

@@ -8,7 +8,7 @@ export function Formacion({ idioma }: { idioma: Idioma }) {
   const t = c.ui.formacion;
 
   return (
-    <section id="formacion" className="seccion" style={variables(paleta.hielo)}>
+    <section id="formacion" className="seccion" style={variables(paleta.escarcha)}>
       <div className="contenedor">
         <h2 className="titulo-seccion">{c.secciones.formacion.titulo}</h2>
         <div className="formacion">

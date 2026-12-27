@@ -21,7 +21,7 @@ export function Contacto({ idioma }: { idioma: Idioma }) {
   }
 
   return (
-    <section id="contacto" className="seccion" style={variables(paleta.coral)}>
+    <section id="contacto" className="seccion" style={variables(paleta.lila)}>
       <div className="contenedor">
         <h2 className="titulo-contacto">{c.secciones.contacto.titulo}</h2>
         <p className="destacada">{perfil.disponible ? t.disponible : t.noDisponible}</p>

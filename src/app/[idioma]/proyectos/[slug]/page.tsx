@@ -7,6 +7,7 @@ import { Pie } from "@/components/Contacto";
 import { imagenes, perfil } from "@/data/comun";
 import { contenido, esIdioma, IDIOMAS, proyectoConVecinos, rutas } from "@/data/contenido";
 import { temas, variables } from "@/data/temas";
+import type { Figura } from "@/data/tipos";
 
 type Props = { params: Promise<{ idioma: string; slug: string }> };
 
@@ -46,6 +47,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Una captura del caso, nunca más grande que su archivo ni más alta que la pantalla. */
+function Captura({ figura: f, principal = false }: { figura: Figura; principal?: boolean }) {
+  const img = imagenes[f.recurso];
+  const a = img.ancho / img.alto;
+  return (
+    <figure
+      style={{
+        flex: `${a} 1 ${Math.round(a * 300)}px`,
+        maxWidth: `min(100%, ${img.ancho}px, calc(80svh * ${a}))`,
+      }}
+    >
+      <CapturaSegunPantalla
+        recurso={f.recurso}
+        alt={f.alt}
+        sizes={principal ? "(min-width: 1100px) 55vw, 100vw" : "(min-width: 1024px) 70vw, 100vw"}
+        prioritaria={principal}
+        className={img.src.endsWith(".png") ? "sin-marco" : undefined}
+      />
+      <figcaption>{f.pie}</figcaption>
+    </figure>
+  );
+}
+
 export default async function Caso({ params }: Props) {
   const { idioma, slug } = await params;
   if (!esIdioma(idioma)) notFound();
@@ -56,6 +80,7 @@ export default async function Caso({ params }: Props) {
   const c = contenido[idioma];
   const t = c.ui.caso;
   const tema = temas[p.slug];
+  const [principal, ...resto] = p.figuras ?? [];
 
   const bloques = [
     [t.problema, p.caso.problema && <p>{p.caso.problema}</p>],
@@ -82,34 +107,20 @@ export default async function Caso({ params }: Props) {
                 {t.volver}
               </Link>
             </p>
-            <h1>{p.nombre}</h1>
-            <p className="frase">{p.frase}</p>
-            <p className="caso-resumen">{p.resumen}</p>
+            <div className="caso-cabeza">
+              <div>
+                <h1>{p.nombre}</h1>
+                <p className="frase">{p.frase}</p>
+                <p className="caso-resumen">{p.resumen}</p>
+              </div>
+              {principal && <Captura figura={principal} principal />}
+            </div>
 
-            {p.figuras && (
+            {resto.length > 0 && (
               <div className="galeria">
-                {p.figuras.map((f, i) => {
-                  const img = imagenes[f.recurso];
-                  const a = img.ancho / img.alto;
-                  return (
-                    <figure
-                      key={f.recurso}
-                      style={{
-                        flex: `${a} 1 ${Math.round(a * 300)}px`,
-                        maxWidth: `min(100%, ${img.ancho}px, calc(80svh * ${a}))`,
-                      }}
-                    >
-                      <CapturaSegunPantalla
-                        recurso={f.recurso}
-                        alt={f.alt}
-                        sizes="(min-width: 1024px) 70vw, 100vw"
-                        prioritaria={i === 0}
-                        className={img.src.endsWith(".png") ? "sin-marco" : undefined}
-                      />
-                      <figcaption>{f.pie}</figcaption>
-                    </figure>
-                  );
-                })}
+                {resto.map((f) => (
+                  <Captura key={f.recurso} figura={f} />
+                ))}
               </div>
             )}
 

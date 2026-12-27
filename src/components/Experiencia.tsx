@@ -5,7 +5,7 @@ export function Experiencia({ idioma }: { idioma: Idioma }) {
   const c = contenido[idioma];
 
   return (
-    <section id="experiencia" className="seccion" style={variables(paleta.hielo)}>
+    <section id="experiencia" className="seccion" style={variables(paleta.marino)}>
       <div className="contenedor dos-columnas">
         <div>
           <h2 className="titulo-seccion">{c.secciones.experiencia.titulo}</h2>
