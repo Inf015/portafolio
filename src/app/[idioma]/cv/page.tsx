@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DocumentoCV } from "@/components/DocumentoCV";
 import { contenido, esIdioma, rutas } from "@/data/contenido";
+import "./cv.css";
 
 export async function generateMetadata({
   params,

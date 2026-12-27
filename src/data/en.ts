@@ -3,179 +3,88 @@
  *
  * Es traducción escrita a mano, no derivada: al cambiar contenido en `es.ts` hay que
  * reflejarlo aquí. El tipo `Contenido` garantiza que no falte ningún campo, pero no
- * puede avisar de que un texto se quedó desactualizado — eso queda en la disciplina.
+ * puede avisar de que un texto se quedó desactualizado.
  */
 
+import { cifraDe } from "./comun";
 import type { Contenido } from "./tipos";
 
 export const en: Contenido = {
   lang: "en",
   nombreIdioma: "English",
 
-  titulo: "QA Engineer",
-  subtitulo: "Quality, automation and applied AI",
+  titulo: "Software Engineer",
+  titular: "Software engineer. I build with AI and test that it works.",
+  descripcion:
+    "Oliver Infante, software engineer in Santo Domingo. Web, mobile and desktop development, with a focus on QA and applied artificial intelligence.",
   ubicacion: "Santo Domingo, Dominican Republic",
 
-  pitch:
-    "Software Engineer specialized in QA. I design test cases, run regression suites and chase defects down to their root cause — and anything that can be automated, I automate. I come from development, so I understand the code I'm testing.",
-
-  lema: "What doesn't get measured doesn't get better.",
-
   sobreMi: [
-    "I'm a Software Engineer, Magna Cum Laude from INTEC, and my work moves between two worlds that complement each other: development and quality assurance.",
-    "At Focused — a cross-platform support system for ADHD patients, psychologists and psychiatrists — I held both roles: I built the Flutter mobile app and was also responsible for QA. I wrote and ran the functional test cases, put together the regression suites for the patient and clinical staff modules, and tracked defects in Azure DevOps through to closure.",
-    "That double perspective is what I bring to a quality team: I can read a stack trace, I understand why a defect happens and not just that it happens, and I write reports a developer can act on without a round trip.",
-    "At La Infantería Motorsport I run the team's systems and web platform: a Next.js and Supabase site with an admin panel, backed by 288 automated tests. The suite I care most about is the security one, because it doesn't check that things work — it checks that the things that shouldn't work don't: that the public key cannot write to any table or upload files, and that the data is left intact after the attempt.",
-    "Outside formal work, my obsession is making technology work for me. I build bots and agents with language models to automate repetitive tasks, I run Franky, a home server self-hosting my own services, and I build my PCs with the same attention to detail I put into a test plan.",
-    "Right now I'm building Delta, a telemetry analysis platform for sim racing. It's the project where my two worlds meet completely: software that measures, compares and explains where a tenth of a second goes.",
+    "I am a software engineer and graduated Magna Cum Laude from INTEC. I work at Carga Fácil GHH as a junior developer and in IT support.",
+    "My emphasis is on QA and applied artificial intelligence: I look for what breaks in software, and I use AI where it solves something concrete.",
   ],
+  disponibilidad: "Open to any software engineering role.",
 
   secciones: {
-    perfil: { titulo: "Profile" },
-    habilidades: {
-      titulo: "Build sheet",
-      descripcion:
-        "People who build cars publish a list of what each one runs. This is mine: what I use daily, grouped by the job it does.",
-    },
+    proyectos: { titulo: "Projects" },
+    experiencia: { titulo: "Experience" },
+    habilidades: { titulo: "Skills" },
     comoTrabajo: {
       titulo: "How I work",
       descripcion:
-        "A QA portfolio that only lists tools says nothing. This is what I produce: the process, and two real samples of my documentation.",
+        "The process I follow when testing, and two samples of my documentation.",
     },
-    experiencia: { titulo: "Experience" },
-    proyectos: {
-      titulo: "Cases",
-      descripcion: "Work where I applied QA and development end to end.",
-    },
-    formacion: { titulo: "Credentials" },
-    intereses: {
-      titulo: "Outside the code",
-      descripcion:
-        "This is where the habit of measuring everything comes from. It isn't filler: it's the same method applied to other things.",
-    },
+    formacion: { titulo: "Education and certificates" },
     contacto: { titulo: "Contact" },
   },
-
-  paralelo: {
-    etiqueta: "Method",
-    titulo: "Two lanes, one method",
-    texto:
-      "In drag racing everything is decided in under eleven seconds, and every tenth comes from a number: reaction time, 60-foot, trap speed. You measure, you adjust the setup, you run again. You never guess. Testing software works exactly the same way — the difference is that on the track a defect costs you the race, and in production it costs you the user.",
-    columnaPista: "On the track",
-    columnaSoftware: "In software",
-    ciclo: [
-      {
-        paso: "Measure",
-        pista: "Run telemetry",
-        pistaDetalle: "Reaction time, 60-foot, trap speed.",
-        software: "Test case run",
-        softwareDetalle: "I keep evidence of every step, so the report never depends on my memory.",
-      },
-      {
-        paso: "Diagnose",
-        pista: "Where the tenth was lost",
-        pistaDetalle: "You measure, you don't guess.",
-        software: "Root cause of the defect",
-        softwareDetalle: "Reproducible steps and, where I can, the probable cause.",
-      },
-      {
-        paso: "Adjust",
-        pista: "Setup and launch control",
-        pistaDetalle: "HP Tuners and bootmod3 on a 2018 Mustang and a BMW M4.",
-        software: "Fix and regression",
-        softwareDetalle: "A fix can break what already worked, so I check around it.",
-      },
-      {
-        paso: "Repeat",
-        pista: "Next pass",
-        pistaDetalle: "Data decides the next adjustment, not intuition.",
-        software: "Next release",
-        softwareDetalle: "What can be automated, I automate.",
-      },
-    ],
-  },
-
-  traza: {
-    etiqueta: "Cumulative tests",
-    contexto: "six suites run on {fecha}",
-    aprobadas: "passed",
-    fallidas: "failed",
-    omitidas: "skipped",
-    omitidasNota: "only run on Linux",
-    aria: "Cumulative tests by suite: {detalle}.",
-  },
-
-  metricas: [
-    {
-      valor: "1,719",
-      etiqueta: "automated tests",
-      nota: "Across six repositories, run and green: pytest and vitest",
-    },
-    {
-      valor: "5",
-      etiqueta: "simulators supported",
-      nota: "Custom telemetry parsers",
-    },
-    {
-      valor: "10",
-      etiqueta: "automated E2E scenarios",
-      nota: "Conversational suite graded by an LLM",
-    },
-    {
-      valor: "2+",
-      etiqueta: "years in QA and development",
-      nota: "Since February 2024",
-    },
-  ],
 
   flujoTrabajo: [
     {
       paso: "Analyze",
       detalle:
-        "I read the requirement looking for what it doesn't say: what happens with empty data, with different permissions, with the connection down.",
+        "I read the requirement looking for what it leaves out: what happens with empty data, with different permissions, with the connection down.",
     },
     {
       paso: "Design",
       detalle:
-        "I write the cases prioritized by risk. First the flows that, if they break, stop the user.",
+        "I write the cases in order of risk. First the flows that would stop the user if they failed.",
     },
     {
       paso: "Execute",
       detalle:
-        "I run the suite leaving evidence of every step, so the report doesn't depend on my memory.",
+        "I run the suite and keep evidence of every step, so the report does not depend on my memory.",
     },
     {
       paso: "Report",
       detalle:
-        "I document the defect with reproducible steps and evidence. Where I can, I point at the likely cause.",
+        "I document the defect with reproducible steps and evidence. When I can, I point to the likely cause.",
     },
     {
       paso: "Verify",
       detalle:
-        "I check the fix and run the regression around it: a repair can break what already worked.",
+        "I check the fix and run regression around it: a fix can break what already worked.",
     },
   ],
 
   casoDePrueba: {
-    id: "TC-042",
-    titulo:
-      "Assign a psychologist to a patient already assigned to another professional",
+    id: "CP-042",
+    titulo: "Assign a psychologist to a patient already assigned to another professional",
     modulo: "Patient management",
     prioridad: "High",
     tipo: "Functional · Edge case",
     precondiciones: [
-      "An active patient exists with a psychologist already assigned.",
-      "The session is signed in with an administrative role holding assignment permission.",
+      "There is an active patient with a psychologist already assigned.",
+      "The session is signed in with an administrative role that can assign professionals.",
     ],
     pasos: [
       "Open the patient list and select one with an assigned professional.",
-      "Go to “Assign professional”.",
-      "Pick a psychologist different from the current one and confirm.",
+      "Open “Assign professional”.",
+      "Choose a psychologist other than the current one and confirm.",
     ],
     esperado:
-      "The system warns that the patient already has an assigned professional and requires explicit confirmation before reassigning. The clinical history stays tied to the patient, not to the previous professional.",
+      "The system warns that the patient already has an assigned professional and requires explicit confirmation before reassigning. The clinical history stays linked to the patient, not to the previous professional.",
     obtenido:
-      "The reassignment goes through with no warning, and the history stops showing on the patient's record.",
+      "The reassignment goes through with no warning and the history stops showing on the patient record.",
     estado: "Failed",
     defecto: "DEF-118",
   },
@@ -190,114 +99,95 @@ export const en: Contenido = {
     entorno: "Android 13 · build 1.4.2 · QA environment",
     pasos: [
       "Sign in as an administrator.",
-      "Open a patient with a history of at least two recorded sessions.",
+      "Open a patient with at least two recorded sessions.",
       "Reassign the patient to another psychologist and confirm.",
-      "Return to the patient's record and open the history tab.",
+      "Go back to the patient record and open the history tab.",
     ],
     esperado:
-      "The history belongs to the patient and stays visible after the reassignment.",
+      "The history belongs to the patient and remains visible after the reassignment.",
     obtenido:
-      "The tab comes up empty. The records are still in the database, but the query filters them by the current professional instead of by the patient.",
+      "The tab is empty. The records are still in the database, but the query filters them by the current professional instead of by the patient.",
     impacto:
-      "The incoming professional treats the patient with no clinical background. In a mental health context that is risk to the patient, not an interface annoyance.",
+      "The incoming professional sees the patient with no clinical background. In mental health that is a risk to the patient, not an interface annoyance.",
     evidencia:
-      "Screen recording of the reproduction, a capture of the empty record, and a SQL query showing the rows are still there.",
+      "Video of the reproduction, screenshot of the empty record and an SQL query showing the records are there.",
   },
 
   habilidades: [
     {
-      categoria: "QA and Testing",
-      descripcion: "The core of my day-to-day work.",
-      items: [
-        "Manual testing",
-        "Functional test cases",
-        "Regression testing",
-        "Automated E2E testing",
-        "pytest",
-        "Defect reporting and tracking",
-        "Root cause analysis",
-        "QA sign-off",
-      ],
-    },
-    {
-      categoria: "Automation and AI",
-      descripcion:
-        "I build tools to avoid repeating work, including tests where a model grades the result.",
-      items: [
-        "Agentic systems",
-        "Anthropic API",
-        "Local models (Ollama)",
-        "LLM as a judge",
-        "Telegram bots",
-        "Process automation",
-      ],
-    },
-    {
-      categoria: "Tracking and Management",
-      descripcion: "Where the defect lifecycle lives.",
-      items: ["Azure DevOps", "Jira", "Trello"],
-    },
-    {
-      categoria: "Languages and Frameworks",
-      descripcion: "The development that backs my technical judgment as a tester.",
+      categoria: "Languages and frameworks",
       items: [
         "Python",
         "FastAPI",
         "C#",
         ".NET",
         "TypeScript",
+        "JavaScript",
         "Next.js",
+        "Node.js",
         "Dart",
         "Flutter",
       ],
     },
     {
+      categoria: "Applied AI",
+      items: [
+        "Anthropic API",
+        "Local models (Ollama)",
+        "Local speech recognition (ONNX)",
+        "Image reading with vision models",
+        "Agentic systems",
+        "LLM as a judge",
+        "Telegram bots",
+      ],
+    },
+    {
+      categoria: "QA and testing",
+      items: [
+        "Manual testing",
+        "Functional test cases",
+        "Regression testing",
+        "Automated E2E testing",
+        "pytest",
+        "vitest",
+        "Defect reporting and tracking",
+        "Root cause analysis",
+      ],
+    },
+    {
       categoria: "Databases",
-      descripcion:
-        "To validate data at the source, not only through the interface.",
       items: ["PostgreSQL", "SQL Server", "MySQL", "SQLAlchemy", "Redis"],
     },
     {
-      categoria: "Infrastructure and Systems",
-      descripcion:
-        "I self-host and administer my own environments: hardware, network and services.",
+      categoria: "Infrastructure",
       items: [
-        "Docker / Compose",
-        "Linux (DietPi)",
+        "Linux",
+        "Proxmox",
+        "Docker",
+        "systemd",
         "nginx",
-        "Celery",
-        "SSH",
-        "Tailscale",
-        "Git / GitHub",
+        "Backups",
+        "Monitoring",
       ],
+    },
+    {
+      categoria: "Tools",
+      items: ["Git", "GitHub", "Azure DevOps", "Jira", "Trello"],
     },
   ],
 
   experiencia: [
     {
-      puesto: "Junior Developer and IT Support",
+      puesto: "Junior Developer & IT Support",
       empresa: "Carga Fácil GHH",
-      periodo: "Feb 2024 — Present",
+      periodo: "Feb 2024 – Present",
       actual: true,
       logros: [
-        "Developing and maintaining web applications with .NET and C#.",
-        "Leading the SEO structure and the design of the company website.",
-        "Providing IT support and resolving hardware and software incidents for internal teams.",
+        "I build and maintain web applications with .NET and C#.",
+        "I lead the SEO structure and design of the company website.",
+        "I provide IT support and solve hardware and software issues for internal teams.",
       ],
       tags: [".NET", "C#", "SEO", "Web design", "IT support"],
-    },
-    {
-      puesto: "QA Engineer and Mobile Developer",
-      empresa: "Focused Project",
-      periodo: "Apr 2024 — Jan 2025",
-      actual: false,
-      logros: [
-        "Contributing to a cross-platform support system for ADHD patients, psychologists and psychiatrists (Flutter mobile + web).",
-        "Writing and executing functional test cases and regression suites for the patient and clinical staff modules.",
-        "Reporting and tracking defects end to end in Azure DevOps.",
-        "Taking part in sprint planning and in QA sign-off before each release.",
-      ],
-      tags: ["Manual QA", "Azure DevOps", "Flutter", "Regression"],
     },
     {
       puesto: "Systems, Web and Brand Lead",
@@ -305,355 +195,626 @@ export const en: Contenido = {
       periodo: "Ongoing",
       actual: true,
       logros: [
-        "Building and maintaining the team's web platform on Next.js and Supabase: public site plus an authenticated admin panel.",
-        "Backing the site with 288 automated vitest tests across three suites: unit, smoke against a running instance, and security.",
-        "Testing the permission model negatively: that the public key cannot write to any table or upload to Storage, and that the data is left intact after the attempt.",
-        "Administering the shop's systems and directing brand identity, online presence and results documentation.",
-        "Providing technical support for the setup of the shop's Mustang chassis.",
+        "I build and maintain the team's web platform in Next.js and Supabase: a public site and an authenticated admin panel.",
+        `I back the site with ${cifraDe("La Infantería")} vitest unit tests, plus smoke and security suites.`,
+        "I run the workshop's systems and lead brand identity, online presence and results documentation.",
       ],
-      tags: [
-        "Next.js",
-        "Supabase",
-        "vitest",
-        "Security testing",
-        "RLS",
-        "Brand",
-      ],
+      tags: ["Next.js", "Supabase", "vitest", "Security testing", "Brand"],
     },
   ],
 
   proyectos: [
     {
-      nombre: "botqa",
+      slug: "ing-pista-ai",
+      nombre: "Ing Pista AI",
+      frase: "A voice race engineer for simulators",
+      lineaCv: "Python voice assistant: local speech recognition, recorded telemetry and numbers computed by code",
       resumen:
-        "End-to-end testing engine for WhatsApp customer-service bots. A local model talks to the bot posing as a real customer, and a second model then grades the conversation against a checklist. It started as a way to test the bot at the company I work for, and I released it as a generic tool.",
-      rol: "Author — open source",
-      detalles: [
-        "Testing a conversational bot by hand doesn't scale, and automating it with text assertions doesn't work either: the correct answer is never literally the same. The way out was to have one model play the customer and another the grader.",
-        "Scenarios are JSON files with a persona, a goal and a checklist, so adding a test case doesn't require touching code.",
-        "The business context is parameterized: the same engine works for a pizzeria, a clinic or a shop.",
-        "Everything runs on local models in Ollama, so no conversation ever leaves the machine.",
-        "It produces an HTML report per run with each criterion met or missed, its evidence, and the full transcript. It includes a load-testing mode with photos and voice notes.",
+        "A voice assistant that answers questions while you drive in the simulator, using game data. It recognizes speech on the computer and is in development.",
+      rol: "Author",
+      nivel: "destacado",
+      categorias: ["escritorio", "ia", "qa"],
+      caso: {
+        intro:
+          "A voice assistant you can ask questions while you drive in the simulator. It answers with data from the game.",
+        porQue:
+          "I wanted a race engineer I could talk to in real time during my sim racing sessions.",
+        reto: {
+          titulo: "never calling a cancelled lap valid",
+          texto:
+            "The game cancelled one of my laps for cutting the track, and the assistant told me four times that it was valid. The only field it read never changed. It now reads the game's cut warning, and when it has no data it says it doesn't know. I confirmed this in the simulator on my PC.",
+        },
+        hoy: "In development. I test it in the simulator and don't use it in real races yet.",
+        aprendi: "When the source says nothing, the right answer is “I don't know”.",
+        detalles: [
+          "Speech is recognized on the computer itself with ONNX models, triggered by a controller button.",
+          "The language model interprets the sentence; code validates the command and computes the numbers.",
+          "Recording, voice and answers run as separate processes under a supervisor.",
+          "Telemetry is stored as fixed-length binary records.",
+        ],
+      },
+      tags: ["Python", "ONNX", "Anthropic API", "pytest", "Voice"],
+      estado: "In development",
+      figuras: [
+        {
+          recurso: "ing-pista-panel",
+          alt: "On-screen widgets with lap times, temperatures, gap to the best lap and current gear.",
+          pie: "Widgets over the game: lap times, temperatures and the gap to your best lap.",
+        },
+        {
+          recurso: "ing-pista-posiciones",
+          alt: "On-screen widgets with the start flag, fuel level and the positions of five cars.",
+          pie: "A race start: fuel and positions.",
+        },
+        {
+          recurso: "ing-pista-trazado",
+          alt: "Widget with the track map, the next corner highlighted and the current gear.",
+          pie: "Next corner call on the track map.",
+        },
       ],
-      tags: [
-        "Node.js",
-        "Ollama",
-        "E2E Testing",
-        "LLM as a judge",
-        "WhatsApp",
-        "Open Source",
+    },
+    {
+      slug: "franky",
+      nombre: "Franky",
+      frase: "Home lab and AI assistant",
+      lineaCv: "Voice assistant, a web panel with typed actions and the Linux infrastructure that hosts them",
+      resumen:
+        "My lab at home: a voice assistant, automations and the services I use every day. It can also be run from a web panel and an iPhone and Apple Watch app.",
+      rol: "Author and administrator",
+      nivel: "destacado",
+      categorias: ["infraestructura", "ia", "web", "movil", "qa"],
+      caso: {
+        intro:
+          "My lab at home and the voice assistant that runs on it, for the web, iPhone and Apple Watch.",
+        porQue:
+          "I wanted to replace my Alexa with an assistant I could talk to naturally, without handing it one order at a time.",
+        reto: {
+          titulo: "not keeping me waiting",
+          texto:
+            "It took too long to answer: a compound order took 21 to 30 seconds. Code now handles simple orders without a model, in 0.8 seconds. I changed how it detects that I have finished speaking, and audio plays as it is generated. The model's median response fell from 8.6 to 5.3 seconds. There is still room to improve.",
+        },
+        hoy: `I use it every day. It has ${cifraDe("Franky", "Panel")} automated tests.`,
+        aprendi: "Measure on real conversations, because my estimates were wrong.",
+        detalles: [
+          "Anything arriving by email, audio or screenshot is treated as data, never as a command.",
+          "The web panel uses typed actions, two-step confirmation and a log of every run.",
+          "I designed, directed and validated the infrastructure, built with AI help: Proxmox, Linux, systemd and Docker.",
+          "When the quota runs out, a local model answers.",
+        ],
+      },
+      tags: ["Python", "Proxmox", "Linux", "Docker", "systemd", "pytest"],
+      estado: "In use",
+      figuras: [
+        {
+          recurso: "franky-panel",
+          alt: "Franky web dashboard with a system summary and seven running services.",
+          pie: "Control dashboard, with sample data.",
+        },
+        {
+          recurso: "franky-registro",
+          alt: "Window with the last log lines of a backup job.",
+          pie: "Backup log, with sample data.",
+        },
       ],
-      destacado: true,
-      cifra: { valor: "75", nota: "tests · open source" },
+      cifra: { valor: cifraDe("Franky", "Panel"), nota: "automated tests" },
+    },
+    {
+      slug: "gestor",
+      nombre: "Gestor",
+      frase: "Clients, collections and follow-up for my website business",
+      lineaCv: "FastAPI and SQLite system for the prospects, clients, jobs and collections of my website business",
+      resumen:
+        "My own system for finding website clients and looking after them. It brings together prospects, clients, collections, ongoing jobs and follow-up.",
+      rol: "Author",
+      nivel: "destacado",
+      categorias: ["web", "qa"],
+      caso: {
+        intro:
+          "The system where I keep the prospects, clients, jobs and payments of my website business.",
+        porQue:
+          "I wanted a single place for everything in my website business.",
+        reto: {
+          titulo: "not counting an automatic greeting as a customer",
+          texto:
+            "Some businesses reply with an automatic greeting, and the system counted it as an interested customer. It now discards a reply only if the whole message matches a known greeting. When in doubt, it counts it as written by a person, because losing a real customer is worse.",
+        },
+        hoy: "In production since November 2026.",
+        aprendi: "When in doubt, pick the mistake that costs less.",
+        detalles: [
+          "Charges are never deleted: they are voided with a reason or corrected with a new entry.",
+          "Amounts are stored as whole cents, and each payment in pesos keeps its exchange rate.",
+          "Every change is recorded with its author.",
+        ],
+      },
+      tags: ["Python", "FastAPI", "SQLite", "Jinja2", "systemd", "pytest"],
+      estado: "In production",
+      figuras: [
+        {
+          recurso: "gestor-cobros",
+          alt: "Payments screen grouped into overdue, due soon and up to date.",
+          pie: "Payments by status, with sample data.",
+        },
+        {
+          recurso: "gestor-movil",
+          alt: "A client record on a phone with a payment reminder already written.",
+          pie: "A reminder ready to send, with sample data.",
+        },
+        {
+          recurso: "gestor-ficha",
+          alt: "A client record with maintenance plan, next due date, reminder and payments.",
+          pie: "A client record, with sample data.",
+        },
+      ],
+    },
+    {
+      slug: "kepubli",
+      nombre: "Kepubli",
+      frase: "Your series, converted and sent to your e-ink reader",
+      lineaCv: "Python Telegram bot that downloads series, converts them for e-ink and delivers them, on Docker",
+      resumen:
+        "A multi-user Telegram bot in production with real users. It tracks each person's series, converts them to KEPUB and delivers them to the reader.",
+      rol: "Author and maintainer",
+      nivel: "destacado",
+      categorias: ["web", "infraestructura", "qa"],
+      caso: {
+        intro:
+          "A Telegram bot that follows your series and puts every new chapter on your Kobo or Kindle.",
+        porQue:
+          "I used to prepare every read for my e-reader by hand: download, convert and copy the file. I automated it for myself, and today other people use it.",
+        reto: {
+          titulo: "never failing silently",
+          texto:
+            "When a source website broke, the bot answered that there were no new chapters. It looked up to date and it wasn't. I gave each source its own module, made the bot speak up when one fails and added a test so it can't happen again.",
+        },
+        hoy: `In production, with real users and ${cifraDe("Kepubli")} automated tests.`,
+        aprendi: "An error you can see is better than a calm, false answer.",
+        detalles: [
+          "Each person has their own library, devices and notifications.",
+          "Every address a user sends is checked so it can't reach the server's internal network.",
+          "An unpublished chapter is skipped and retried later.",
+          "Deployed with Docker.",
+        ],
+      },
+      tags: ["Python", "Telegram Bot API", "Docker", "pytest"],
+      estado: "In production",
+      enlace: "https://kepubli.com",
+      figuras: [
+        {
+          recurso: "kepubli-web",
+          alt: "Kepubli public page, in Spanish, offering manga delivery to Kobo or Kindle.",
+          pie: "The public page at kepubli.com.",
+        },
+        {
+          recurso: "kepubli-movil",
+          alt: "The Kepubli page on a phone, with the button to start for free.",
+          pie: "The same page on a phone.",
+        },
+      ],
+      cifra: { valor: cifraDe("Kepubli"), nota: "automated tests" },
+    },
+    {
+      slug: "la-infanteria",
+      nombre: "La Infantería Motorsport",
+      frase: "A racing team's site and admin panel, with tested permissions",
+      resumen:
+        "Web platform for the team and its workshop, built on Next.js and Supabase. It has a public site and an authenticated admin panel.",
+      rol: "Development, QA and administration",
+      nivel: "secundario",
+      categorias: ["web", "qa"],
+      caso: {
+        intro:
+          "The public website and admin panel of a racing team and its workshop.",
+        porQue:
+          "So the team and the workshop can publish their cars, results and products without touching code.",
+        reto: {
+          titulo: "tests that could not fail",
+          texto:
+            "The carousel's browser tests stayed green while the carousel was broken. An independent review rejected them four times. Rather than fixing only that test, I fixed the whole family of tests that had the same problem.",
+        },
+        hoy: `I still look after the site, which has ${cifraDe("La Infantería")} unit tests.`,
+        aprendi: "A passing test proves nothing until you have seen it fail.",
+        detalles: [
+          "Database permission rules: the public can only read what is published.",
+          "Security tests check that forbidden actions fail and the data stays intact.",
+          "An ISTQB audit of the site itself, with each defect closed with its regression test.",
+        ],
+      },
+      tags: ["Next.js", "Supabase", "PostgreSQL", "vitest"],
+      figuras: [
+        {
+          recurso: "infanteria-inicio",
+          alt: "Workshop page with a photo of tools, a headline about speed and precision, and four team figures.",
+          pie: "How the public site introduces the workshop.",
+        },
+        {
+          recurso: "infanteria-servicios",
+          alt: "Services page with cards such as diagnostics, general mechanics and track preparation.",
+          pie: "The workshop's services.",
+        },
+        {
+          recurso: "infanteria-movil",
+          alt: "The workshop introduction on a phone screen.",
+          pie: "The same site on a phone.",
+        },
+      ],
+      cifra: { valor: cifraDe("La Infantería"), nota: "unit tests" },
+    },
+    {
+      slug: "delta",
+      nombre: "Delta",
+      frase: "Sim racing telemetry: where you lose time and why",
+      resumen:
+        "A platform that analyzes the data from a simulator session. It compares laps and points to the setup change that can win time back.",
+      rol: "Developer",
+      nivel: "secundario",
+      categorias: ["web", "ia", "qa"],
+      caso: {
+        intro:
+          "A web platform that analyzes the telemetry of a simulator session and compares laps.",
+        porQue:
+          "To find which part of a lap is losing time.",
+        reto: {
+          titulo: "wrong results with no error in sight",
+          texto:
+            "When a sector's data was missing, the entire lap time showed up as time to gain, and nothing warned about it. I fixed it so missing data is not treated as a result.",
+        },
+        hoy: `The code is public on GitHub, with ${cifraDe("Delta")} automated tests.`,
+        aprendi: "In analysis, the worst errors are the ones that don't look like errors.",
+        detalles: [
+          "A FastAPI API with PostgreSQL and asynchronous processing on Celery and Redis.",
+          "Custom parsers for telemetry and car setup files.",
+          "The Anthropic API helps interpret the lap comparison.",
+          "A Next.js interface with driver, engineer and administrator roles.",
+        ],
+      },
+      tags: ["FastAPI", "PostgreSQL", "Celery", "Next.js", "Docker", "pytest"],
+      estado: "Public code",
+      enlace: "https://github.com/Inf015/Delta",
+      figuras: [
+        {
+          recurso: "delta-mapa",
+          alt: "Track map in Delta, colored by which session is faster in each stretch, with both lap times and the gap.",
+          pie: "Where each session gains, with sample data.",
+        },
+        {
+          recurso: "delta-telemetria",
+          alt: "Telemetry traces of a lap in Delta: speed curve with throttle and brake channels along the circuit.",
+          pie: "Traces of one lap: speed on top, throttle and brake below.",
+        },
+      ],
+      cifra: { valor: cifraDe("Delta"), nota: "automated tests" },
+    },
+    {
+      slug: "focused",
+      nombre: "Focused",
+      frase: "ADHD support that connects patients and professionals",
+      resumen:
+        "A mobile and web system for ADHD patients, psychologists and psychiatrists. It was my final degree project.",
+      rol: "Mobile developer and QA",
+      nivel: "secundario",
+      categorias: ["movil", "web", "qa"],
+      caso: {
+        intro:
+          "A mobile and web system that connects ADHD patients with psychologists and psychiatrists.",
+        porQue:
+          "It was the final project of my Software Engineering degree.",
+        hoy: "Submitted as my final degree project at INTEC.",
+        detalles: [
+          "I built the mobile app in Flutter.",
+          "I wrote the functional test cases for the patient and clinical staff flows.",
+          "I ran regression suites before each release, tracking defects in Azure DevOps.",
+        ],
+      },
+      tags: ["Flutter", "Dart", "Manual QA", "Azure DevOps"],
+      estado: "Final degree project",
+    },
+    {
+      slug: "facturacion",
+      nombre: "Invoicing",
+      frase: "Invoices, payments and prescriptions read from a photo",
+      resumen:
+        "An installable web app for invoicing in a small business. It reads photographed prescriptions with a vision model, and a person confirms the data before saving.",
+      rol: "Author",
+      nivel: "secundario",
+      categorias: ["web", "movil", "ia"],
+      caso: {
+        intro:
+          "A web app for invoicing from a phone in a small business.",
+        porQue:
+          "The business needed to invoice without keeping inventory, with prices that change, and to read prescriptions from a photo.",
+        reto: {
+          titulo: "reading handwriting without making things up",
+          texto:
+            "In a small test with six prescriptions, the app read all eight quantities correctly. It filled in the name on four and left it blank on two, inventing none. A person confirms the data before saving.",
+        },
+        hoy: `In use since November 2026, with ${cifraDe("Facturación")} automated tests.`,
+        aprendi: "A blank field is better than a guess.",
+        detalles: [
+          "Cash and credit invoices, with full and partial payments.",
+          "Editable prices, with history and reports.",
+          "Prescriptions are read with Claude Haiku and the photo is not stored.",
+        ],
+      },
+      tags: ["Next.js", "PostgreSQL", "Anthropic API", "vitest"],
+      estado: "In use",
+      figuras: [
+        {
+          recurso: "facturacion-lista",
+          alt: "Invoice list with a customer search box and each invoice's amount and payment status.",
+          pie: "Invoice list, with sample data.",
+        },
+        {
+          recurso: "facturacion-detalle",
+          alt: "An invoice on a phone with its line items, shipping, total and balance due.",
+          pie: "A single invoice, with sample data.",
+        },
+        {
+          recurso: "facturacion-reportes",
+          alt: "A period report on a phone with income, net profit and total billed.",
+          pie: "Report for a period, with sample data.",
+        },
+      ],
+      cifra: { valor: cifraDe("Facturación"), nota: "automated tests" },
+    },
+    {
+      slug: "botqa",
+      nombre: "botqa",
+      frase: "End-to-end testing for WhatsApp bots",
+      resumen:
+        "A local model talks to the bot as if it were a customer and another one grades the conversation against a checklist. It is open source.",
+      rol: "Author",
+      nivel: "lista",
+      categorias: ["ia", "qa"],
+      caso: {
+        intro:
+          "A tool that chats with your WhatsApp bot as if it were a customer and then grades the conversation.",
+        porQue:
+          "Testing a chat bot by hand doesn't scale, and comparing exact text doesn't work: the right answer is never worded the same.",
+        reto: {
+          titulo: "a judge that made up its evidence",
+          texto:
+            "If the simulated customer left at the start, the transcript was empty and the model graded a conversation that never happened. Now the conversation has to actually open, and if the bot doesn't reply, the result is “not evaluable”.",
+        },
+        hoy: `It is open source and has ${cifraDe("botqa")} automated tests.`,
+        aprendi: "A testing tool needs tests of its own.",
+        detalles: [
+          "Models run locally on Ollama; the messages do travel through WhatsApp.",
+          "Each run leaves an HTML report with the criteria, the evidence and the conversation.",
+        ],
+      },
+      tags: ["Node.js", "Ollama", "E2E testing", "Open source"],
       enlace: "https://github.com/Inf015/botqa",
       figuras: [
         {
           recurso: "botqa-reporte",
-          alt: "A botqa report showing a test scenario with six graded criteria, three met and three missed, each with its evidence.",
-          pie: "Report from a run against a sample business: the incomplete-data scenario exposes three real bot failures, each with the evidence behind it.",
-          numero: 3,
+          alt: "A botqa report with a six-criteria scenario, three met and three missed, each with its evidence.",
+          pie: "Report of a run against a sample business.",
         },
       ],
+      cifra: { valor: cifraDe("botqa"), nota: "automated tests" },
     },
     {
-      nombre: "Delta",
+      slug: "tinta-de-luna",
+      nombre: "Tinta de Luna",
+      frase: "A fictional bookshop you enter in 3D",
       resumen:
-        "Telemetry analysis platform for sim racing: it turns a session's raw data into concrete answers about where time is lost and which setup change wins it back.",
-      rol: "Developer — personal project",
-      detalles: [
-        "FastAPI backend with PostgreSQL and asynchronous processing on Celery and Redis, all orchestrated with Docker Compose.",
-        "Custom parsers for telemetry and setup files, normalizing track names against an internal database.",
-        "Session analysis and lap-to-lap comparison, supported by the Anthropic API to interpret the results.",
-        "Next.js frontend with user accounts and separate roles for driver, engineer and administrator.",
-        "Backed by a suite of 100 automated pytest tests over the parsers and the analysis engine.",
-      ],
-      tags: [
-        "FastAPI",
-        "PostgreSQL",
-        "Celery",
-        "Next.js",
-        "Docker",
-        "pytest",
-        "Telemetry",
-      ],
-      destacado: true,
-      cifra: { valor: "100", nota: "tests · in development" },
-      estado: "In development",
-      enlace: "https://github.com/Inf015/Delta",
+        "A prototype with a 3D lobby that leads to three site concepts. It is a demonstration project.",
+      rol: "Design, development and QA",
+      nivel: "lista",
+      categorias: ["web", "qa"],
+      caso: {
+        intro:
+          "A demo for an invented bookshop that you enter through a 3D lobby.",
+        porQue:
+          "I wanted an eye-catching demo for a bookshop that doesn't exist.",
+        reto: {
+          titulo: "3D that stuttered",
+          texto:
+            "On my laptop the scene ran at 48 to 66 frames per second. I computed the lighting in advance, lightened the effects and let the resolution adapt. It now reaches 120.",
+        },
+        hoy: `The demo is online and has ${cifraDe("Tinta de Luna")} automated tests.`,
+        aprendi: "Measure before and after on the real device.",
+        detalles: [
+          "HTML, CSS and JavaScript with no build step, with WebGL scenes in three.js.",
+          "It works on phones and with reduced motion, so the 3D is optional.",
+        ],
+      },
+      tags: ["JavaScript", "three.js", "WebGL", "node:test", "Playwright"],
+      estado: "Demonstration project",
+      enlace: "https://libreria-encantada.vercel.app",
       figuras: [
         {
-          recurso: "delta-telemetria",
-          alt: "Telemetry traces of a lap in Delta: speed curve with throttle and brake channels along the circuit.",
-          pie: "Traces of a lap at Suzuka: speed on top, throttle and brake below. Every late or early braking point shows at the same place on the track.",
-          numero: 4,
+          recurso: "tinta-biblioteca",
+          alt: "3D library with bookshelves on both sides, floating candles and a line of text about books that wait.",
+          pie: "The library, one of the takes on the bookshop.",
         },
         {
-          recurso: "delta-reporte",
-          alt: "Telemetry report generated by Delta, with session data, best lap, circuit information and sector analysis.",
-          pie: "Session report: car and track data, best lap, reference record, and the sector analysis that interprets the numbers.",
-          numero: 5,
+          recurso: "tinta-vestibulo",
+          alt: "3D lobby with three doors leading to three takes on the bookshop.",
+          pie: "The lobby, where you pick one of the three takes.",
         },
       ],
+      cifra: { valor: cifraDe("Tinta de Luna"), nota: "automated tests" },
     },
     {
-      nombre: "Focused",
+      slug: "tienda-y-demos",
+      nombre: "Store and demos",
+      frase: "A sample store and prototypes by business type",
       resumen:
-        "ADHD support platform connecting patients, psychologists and psychiatrists in a single mobile and web experience. Final degree project.",
-      rol: "Mobile Developer and QA",
-      detalles: [
-        "Cross-platform system built with Flutter for mobile, with a web counterpart.",
-        "Writing functional test cases for the patient and clinical staff flows.",
-        "Running regression suites before each release, tracking defects in Azure DevOps.",
-        "Being also the developer of the mobile module, I closed the loop between finding a defect and understanding its root cause.",
+        "A demo online store with an admin panel, and website prototypes for different types of business. All businesses, products and payments are samples.",
+      rol: "Design and development",
+      nivel: "lista",
+      categorias: ["web"],
+      caso: {
+        intro:
+          "A sample online store and website prototypes for about twenty kinds of business.",
+        porQue:
+          "It is easier to decide on a page you can walk through than on a description.",
+        reto: {
+          titulo: "making “Back” stop looking like a failed payment",
+          texto:
+            "After paying, pressing “Back” made it look as if the payment had failed. The buyer now returns to their order confirmation.",
+        },
+        hoy: "The demos are public and everything in them is invented.",
+        aprendi: "Walking through the whole purchase as a customer finds what testing each piece misses.",
+        detalles: [
+          "A store with a catalog, test-card checkout and a panel for products and orders.",
+          "Prototypes with real photos, one for each kind of business.",
+        ],
+      },
+      tags: ["Next.js", "Vendure", "HTML", "Vercel"],
+      estado: "Demonstration project",
+      figuras: [
+        {
+          recurso: "demo-junco",
+          alt: "Website prototype for an invented physiotherapy clinic, with buttons to choose where it hurts.",
+          pie: "Prototype for an invented business: visitors choose where it hurts.",
+        },
       ],
-      tags: ["Flutter", "Dart", "Manual QA", "Azure DevOps", "Healthcare"],
-      destacado: true,
-    },
-    {
-      nombre: "Kepubli",
-      resumen:
-        "Multi-user Telegram bot running in production with real users. It automates the full e-ink reading pipeline: per-user series tracking, conversion to optimized KEPUB and direct delivery to the reader.",
-      rol: "Author and maintainer",
-      detalles: [
-        "Multi-user architecture: each person keeps their own library and their own notifications.",
-        "Conversion and image-optimization pipeline designed around the limits of electronic paper.",
-        "Deployed with Docker on Franky, my own server, and backed by 1013 automated pytest tests over the engine that downloads and converts.",
-        "It started from a personal problem and ended up a public product with its own landing page.",
-      ],
-      tags: ["Python", "Telegram Bot API", "Docker", "pytest", "Automation"],
-      destacado: false,
-      cifra: { valor: "1,013", nota: "tests · in production" },
-      estado: "In production",
-      enlace: "https://kepubli.com",
-    },
-    {
-      nombre: "La Infantería Motorsport",
-      resumen:
-        "Web platform for the team and the shop: public site plus an authenticated admin panel on Next.js and Supabase. It's the project where my QA work shows best, because the permission model isn't documented — it's verified by tests.",
-      rol: "Development, QA and administration",
-      detalles: [
-        "Public site and admin panel separated by route, with authenticated access and the panel excluded from search engines.",
-        "Nine PostgreSQL tables with RLS enabled on all of them: the public key only reads what is published.",
-        "288 automated vitest tests across three suites: 206 unit, 33 smoke against a running instance, and 49 security.",
-        "An ISTQB audit of the site itself produced nine defects, fixed and closed with their regression tests.",
-        "The security suite tests negatively: that the public key cannot write to any table, cannot upload to or list Storage, and that the data is left intact after the attempt.",
-        "Content-Security-Policy with a nonce, asserted by a test instead of trusting it stays in place.",
-      ],
-      tags: [
-        "Next.js",
-        "Supabase",
-        "PostgreSQL",
-        "vitest",
-        "Security testing",
-        "RLS",
-        "CSP",
-      ],
-      destacado: true,
-      cifra: { valor: "288", nota: "tests · RLS on 9 tables" },
-    },
-    {
-      nombre: "Franky",
-      resumen:
-        "My home server, running in production the services I use every day: the Kepubli bot, Home Assistant, a personal voice assistant and a web panel to administer it all. I treat it as a system with real users, even if the only user is me.",
-      rol: "Author and administrator",
-      detalles: [
-        "A Dell OptiPlex running Debian, with five Docker containers and the remaining services under systemd. It is protected with fail2ban, and the admin panel is only reachable over Tailscale.",
-        "Tara, a personal assistant on Hermes: reminders by time and by place, email alerts, local transcription of voice notes and home automations. It is backed by 205 pytest tests.",
-        "A web panel to administer the server, designed with security as a requirement: typed actions instead of a free shell, two-step confirmation with an expiring token, and an audit log of every action.",
-        "The panel accepts natural-language commands, but the model only proposes an action from the catalog; it never runs free text. Its 38 tests cover that contract.",
-        "Secrets don't live in the repositories: they sit in restricted-permission files outside version control.",
-      ],
-      tags: [
-        "Python",
-        "Docker",
-        "systemd",
-        "Home Assistant",
-        "pytest",
-        "Security",
-        "Self-hosting",
-      ],
-      destacado: false,
-      cifra: { valor: "243", nota: "tests · in production" },
-      estado: "In production",
-    },
-    {
-      nombre: "Franky",
-      resumen:
-        "My home server, running in production the services I use every day: the Kepubli bot, Home Assistant, a personal voice assistant and a web panel to administer it all. I treat it as a system with real users, even if the only user is me.",
-      rol: "Author and administrator",
-      detalles: [
-        "A Dell OptiPlex running Debian, with five Docker containers and the remaining services under systemd. It is protected with fail2ban, and the admin panel is only reachable over Tailscale.",
-        "Tara, a personal assistant on Hermes: reminders by time and by place, email alerts, local transcription of voice notes and home automations. It is backed by 205 pytest tests.",
-        "A web panel to administer the server, designed with security as a requirement: typed actions instead of a free shell, two-step confirmation with an expiring token, and an audit log of every action.",
-        "The panel accepts natural-language commands, but the model only proposes an action from the catalog; it never runs free text. Its 38 tests cover that contract.",
-        "Secrets don't live in the repositories: they sit in restricted-permission files outside version control.",
-      ],
-      tags: [
-        "Python",
-        "Docker",
-        "systemd",
-        "Home Assistant",
-        "pytest",
-        "Security",
-        "Self-hosting",
-      ],
-      destacado: false,
-      estado: "In production",
     },
   ],
 
   educacion: {
     titulo: "B.Sc. in Software Engineering",
-    institucion: "INTEC — Instituto Tecnológico de Santo Domingo",
-    periodo: "2020 — 2025",
+    institucion: "INTEC (Instituto Tecnológico de Santo Domingo)",
+    siglas: "INTEC",
+    periodo: "2020 – 2025",
     distincion: "Magna Cum Laude",
+    proyectoFinal: {
+      nombre: "Focused",
+      slug: "focused",
+      detalle:
+        "Mobile and web support system for ADHD patients, psychologists and psychiatrists.",
+    },
   },
 
   certificaciones: [
-    { nombre: "ISTQB Foundation Level", estado: "In progress", anio: "2026" },
+    {
+      nombre: "ISTQB Foundation Level",
+      emisor: "ISTQB",
+      estado: "In progress",
+    },
+    { nombre: "Git and GitHub", emisor: "Ademass" },
+    { nombre: "Python", emisor: "Ademass" },
+    { nombre: "C#", emisor: "Ademass" },
+    { nombre: "HTML5", emisor: "Ademass" },
+    {
+      nombre: "Internet Security",
+      emisor: "Internet Society",
+    },
   ],
 
   idiomas: [
     { idioma: "Spanish", nivel: "Native" },
-    { idioma: "English", nivel: "B1/B2 — Professional written communication" },
+    { idioma: "English", nivel: "B1/B2, professional written communication" },
   ],
 
   intereses: [
-    {
-      titulo: "Drag racing",
-      detalle:
-        "Quarter mile with telemetry and advanced mechanical setups. I work with HP Tuners and bootmod3 on a 2018 Ford Mustang and a BMW M4 G82.",
-      datos: ["HP Tuners", "bootmod3", "Telemetry", "Launch control"],
-    },
-    {
-      titulo: "Sim racing",
-      detalle:
-        "Home simulator with Moza R9 direct-drive hardware and custom wheels. I compete in iRacing, Assetto Corsa and RaceRoom.",
-      datos: ["iRacing", "Assetto Corsa", "RaceRoom", "Moza R9"],
-    },
-    {
-      titulo: "Hardware and homelab",
-      detalle:
-        "Building PCs with liquid cooling and inverted cases, and Franky, my home server, running my own services.",
-      datos: ["Custom loop", "Linux", "Docker", "Self-hosting"],
-    },
-    {
-      titulo: "Reading and music",
-      detalle:
-        "Manga on Kindle and Kobo. In the background, heavy rock, metal and J-rock — and reggaeton when the moment calls for it.",
-      datos: ["Manga", "E-ink", "Metal", "J-rock"],
-    },
+    "Drag racing and sim racing",
+    "PC building",
+    "Manga",
+    "Metal and J-rock",
   ],
 
-  figuras: {
-    retrato: {
-      recurso: "retrato",
-      alt: "Portrait of Oliver Infante, QA Engineer.",
-      pie: "Oliver Infante — QA Engineer, Santo Domingo.",
-      numero: 1,
-    },
-    telemetria: {
-      recurso: "telemetria",
-      alt: "Oliver Infante reviewing telemetry data on a laptop, sitting inside the race car in the paddock.",
-      pie: "Reading telemetry between passes: the data decides the next adjustment, not intuition.",
-      numero: 2,
-    },
-    piloto: {
-      recurso: "piloto",
-      alt: "Oliver Infante in a racing suit, holding his helmet in front of a Corvette on the circuit.",
-      pie: "Track day with the team.",
-      numero: 6,
-    },
-    pista: {
-      recurso: "pista",
-      alt: "Black Ford Mustang doing the burnout before a quarter-mile pass, with a wet track and tire smoke.",
-      pie: "Burnout before the pass: heating the tire is part of the procedure, not showmanship.",
-      numero: 7,
-    },
-  },
-
   ui: {
-    heroLinea: "measures what gets built.",
-    verDetalle: "Show details and evidence",
+    retrato: "Portrait of Oliver Infante",
     saltarAlContenido: "Skip to content",
     navegacionPrincipal: "Main navigation",
     abrirMenu: "Open menu",
     cerrarMenu: "Close menu",
-    verCV: "View résumé",
-    cv: "Résumé",
     cambiarIdioma: "Change language",
+    verCV: "View résumé",
+    hablemos: "Let's talk",
 
-    encabezadoDocumento: "Professional portfolio",
-    revision: "Rev. {rev} · Document 1 of 1",
-    contactar: "Get in touch",
-    verCasos: "View cases",
-    disponible: "Available",
-    documentoVerificado: "Document verified and maintained by its author.",
-    fichaRol: "Role",
-    fichaUbicacion: "Location",
-    fichaCertificacion: "Certification",
-    fichaCertificacionValor: "ISTQB Foundation · in progress",
-    fichaFormacion: "Education",
-    fichaFormacionValor: "B.Sc. Software Engineering · INTEC",
-
-    figura: "Fig.",
-    foto: "Photo",
-    comillas: { abre: "\u201C", cierra: "\u201D" },
-
-    elCicloPasoAPaso: "The cycle, step by step",
-    casoDePrueba: "Test case",
-    reporteDefecto: "Defect report",
-    severidad: "Severity",
-    modulo: "Module",
-    prioridad: "Priority",
-    precondiciones: "Preconditions",
-    pasos: "Steps",
-    resultadoEsperado: "Expected result",
-    resultadoObtenido: "Actual result",
-    esperado: "Expected",
-    obtenido: "Actual",
-    entorno: "Environment",
-    pasosParaReproducir: "Steps to reproduce",
-    impacto: "Impact",
-    evidenciaAdjunta: "Attached evidence",
-    derivoEn: "Led to",
-
-    enCurso: "Ongoing",
-    caso: "Case",
-    destacado: "Featured",
-    personal: "Personal",
-    rol: "Role",
-    detalle: "Detail",
-    verProyecto: "View project",
-
-    educacion: "Education",
-    certificaciones: "Certifications",
-    idiomasEtiqueta: "Languages",
-
-    noEncontradoTitulo: "Page not found",
-    noEncontradoTexto:
-      "This address doesn't match any section of the document. The link may be mistyped, or the section may no longer exist.",
-    volverAlInicio: "Back to the start",
-
-    contactoDisponible:
-      "I'm open to opportunities in QA, testing and automation. If you have a role or a project in mind, write to me.",
-    contactoNoDisponible:
-      "If you'd like to talk about QA, testing or automation, write to me.",
-    escribirme: "Write to me",
-    email: "Email",
-    telefono: "Phone",
-    finDelDocumento: "Santo Domingo, DR · Rev. {rev} · End of document",
+    selector: {
+      etiqueta: "Featured projects",
+      anterior: "Previous project",
+      siguiente: "Next project",
+      verTodos: "View all",
+    },
+    filtros: {
+      etiqueta: "Filter projects",
+      todos: "All",
+      mostrando: "Projects shown",
+      categorias: {
+        web: "Web",
+        movil: "Mobile",
+        escritorio: "Desktop",
+        infraestructura: "Infrastructure",
+        ia: "AI",
+        qa: "QA",
+      },
+    },
+    caso: {
+      verCaso: "View case",
+      porQue: "Why I built it",
+      reto: "The challenge",
+      hoy: "Where it stands today",
+      aprendi: "What I learned",
+      detalles: "Technical details",
+      rol: "Role",
+      tecnologias: "Technologies",
+      verProyecto: "View project",
+      volver: "Back to projects",
+      anterior: "Previous",
+      siguiente: "Next",
+    },
+    detalles: {
+      casoDePrueba: "Sample test case",
+      reporteDefecto: "Sample defect report",
+      modulo: "Module",
+      prioridad: "Priority",
+      severidad: "Severity",
+      entorno: "Environment",
+      precondiciones: "Preconditions",
+      pasos: "Steps",
+      pasosParaReproducir: "Steps to reproduce",
+      resultadoEsperado: "Expected result",
+      resultadoObtenido: "Actual result",
+      impacto: "Impact",
+      evidencia: "Attached evidence",
+      derivoEn: "Led to",
+    },
+    formacion: {
+      educacion: "Education",
+      certificaciones: "Certificates",
+      idiomas: "Languages",
+      intereses: "Interests",
+      proyectoFinal: "Final degree project",
+    },
+    contacto: {
+      disponible:
+        "I am open to software engineering roles and projects. If you have one in mind, write to me.",
+      noDisponible: "If you would like to talk about software, write to me.",
+      escribirme: "Write to me",
+      email: "Email",
+      telefono: "Phone",
+    },
+    noEncontrado: {
+      codigo: "Error 404",
+      titulo: "Page not found",
+      texto:
+        "This address does not exist. The link may be mistyped, or the page may be gone.",
+      volver: "Back to home",
+    },
   },
 
   cv: {
     tituloPagina: "Résumé",
-    descripcionPagina: "Résumé of Oliver Infante, QA Engineer.",
-    perfil: "Profile",
-    competencias: "Skills",
-    experiencia: "Experience",
-    proyectos: "Projects",
-    educacion: "Education",
-    certificaciones: "Certifications and languages",
+    descripcionPagina: "Résumé of Oliver Infante, software engineer.",
+    titular: "Software Engineer · QA & Applied AI",
+    resumen:
+      "Software engineer, Magna Cum Laude from INTEC. I build web, mobile and desktop applications, test them, and use artificial intelligence where it solves something concrete. Open to any software engineering role.",
+    etiquetas: {
+      resumen: "Summary",
+      experiencia: "Experience",
+      proyectos: "Projects",
+      habilidades: "Skills",
+      educacion: "Education",
+      proyectoFinal: "Final project",
+      certificaciones: "Certificates",
+      idiomas: "Languages",
+    },
     descargarPdf: "Download PDF",
     volver: "← Portfolio",
     archivoPdf: "Oliver_Infante_CV_EN.pdf",

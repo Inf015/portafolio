@@ -32,26 +32,38 @@ export const perfil = {
  */
 export const imagenes = {
   retrato: { src: "/fotos/retrato.jpg", ancho: 933, alto: 1400 },
-  telemetria: {
-    src: "/fotos/telemetria.jpg",
-    ancho: 1600,
-    alto: 1066,
-    credito: "Davide Morillo",
-  },
-  piloto: { src: "/fotos/piloto.jpg", ancho: 933, alto: 1400 },
-  pista: {
-    src: "/fotos/pista.jpg",
-    ancho: 1600,
-    alto: 1066,
-    credito: "Davide Morillo",
-  },
   "botqa-reporte": { src: "/capturas/botqa-reporte.jpg", ancho: 1200, alto: 911 },
   "delta-telemetria": {
     src: "/capturas/delta-telemetria.jpg",
     ancho: 1400,
     alto: 687,
   },
-  "delta-reporte": { src: "/capturas/delta-reporte.jpg", ancho: 1400, alto: 880 },
+  "franky-panel": { src: "/capturas/franky-panel.jpg", ancho: 1600, alto: 970 },
+  "franky-registro": { src: "/capturas/franky-registro.jpg", ancho: 884, alto: 715 },
+  "gestor-cobros": { src: "/capturas/gestor-cobros.jpg", ancho: 1000, alto: 1250 },
+  "gestor-movil": { src: "/capturas/gestor-movil.jpg", ancho: 640, alto: 1385 },
+  "gestor-ficha": { src: "/capturas/gestor-ficha.jpg", ancho: 1000, alto: 1250 },
+  "kepubli-web": { src: "/capturas/kepubli-web.jpg", ancho: 1600, alto: 887 },
+  "kepubli-movil": { src: "/capturas/kepubli-movil.jpg", ancho: 640, alto: 1017 },
+  "ing-pista-panel": { src: "/capturas/ing-pista-panel.png", ancho: 802, alto: 572 },
+  "ing-pista-posiciones": { src: "/capturas/ing-pista-posiciones.png", ancho: 802, alto: 670 },
+  "ing-pista-trazado": { src: "/capturas/ing-pista-trazado.png", ancho: 802, alto: 440 },
+  "tinta-vestibulo": { src: "/capturas/tinta-de-luna.jpg", ancho: 1600, alto: 1000 },
+  "demo-junco": { src: "/capturas/demo-junco.jpg", ancho: 1600, alto: 1000 },
+  "infanteria-inicio": { src: "/capturas/infanteria-inicio.jpg", ancho: 1600, alto: 700 },
+  "infanteria-servicios": { src: "/capturas/infanteria-servicios.jpg", ancho: 1600, alto: 945 },
+  "infanteria-movil": { src: "/capturas/infanteria-movil.jpg", ancho: 640, alto: 1385 },
+  "facturacion-lista": { src: "/capturas/facturacion-lista.jpg", ancho: 1600, alto: 720 },
+  "facturacion-detalle": { src: "/capturas/facturacion-detalle.jpg", ancho: 640, alto: 1385 },
+  "facturacion-reportes": { src: "/capturas/facturacion-reportes.jpg", ancho: 640, alto: 1385 },
+  "delta-mapa": { src: "/capturas/delta-mapa.jpg", ancho: 976, alto: 743 },
+  "tinta-biblioteca": { src: "/capturas/tinta-biblioteca.jpg", ancho: 1600, alto: 1000 },
+  /* Recortes para el índice: lo que se reconoce a tamaño de miniatura. */
+  "infanteria-indice": { src: "/capturas/infanteria-indice.jpg", ancho: 1320, alto: 825 },
+  "facturacion-indice": { src: "/capturas/facturacion-indice.jpg", ancho: 944, alto: 590 },
+  "delta-indice": { src: "/capturas/delta-indice.jpg", ancho: 976, alto: 600 },
+  /* Recorte de Gestor para el índice: hasta el hueco después de la tercera tarjeta. */
+  "gestor-indice": { src: "/capturas/gestor-indice.jpg", ancho: 1866, alto: 1166 },
 } as const;
 
 export type ClaveImagen = keyof typeof imagenes;
@@ -62,34 +74,35 @@ export type ClaveImagen = keyof typeof imagenes;
  */
 export const SITIO = "https://www.oliver-infante.dev";
 
-/** Revisión del documento, que se muestra en el encabezado y en el pie. */
-export const revision = "2026.10";
-
 /**
  * Resultado de la última ejecución de las suites, medido de verdad (no contado en el
- * código). Es la fuente única de las cifras de la traza y del titular: los textos
- * traducidos no repiten estos números.
+ * código). Es la fuente única de las cifras de pruebas: los textos traducidos no repiten
+ * estos números, los piden con `cifraDe`.
  *
- * Al volver a ejecutar las suites, actualizar aquí `fecha` y los conteos. Están
- * ordenadas de mayor a menor, que es el orden en que se dibuja la traza acumulada.
+ * Al volver a ejecutar las suites, actualizar aquí las fechas y los conteos.
  */
 export const ejecucion = {
-  fecha: "2026-10-07",
+  /** Las suites no se miden todas el mismo día: van de `desde` a `fecha`. */
+  desde: "2026-10-07",
+  fecha: "2026-12-26",
   suites: [
+    { nombre: "Franky", pruebas: 3373 },
     { nombre: "Kepubli", pruebas: 1013 },
-    { nombre: "La Infantería", pruebas: 288 },
-    { nombre: "Tara", pruebas: 205 },
+    { nombre: "La Infantería", pruebas: 326 },
+    { nombre: "Facturación", pruebas: 121 },
     { nombre: "Delta", pruebas: 100 },
     { nombre: "botqa", pruebas: 75 },
-    { nombre: "Panel de control", pruebas: 38 },
+    { nombre: "Panel", pruebas: 38 },
+    { nombre: "Tinta de Luna", pruebas: 22 },
   ],
-  fallidas: 0,
-  /** Las cuatro del lanzador del panel, que usa /proc y solo corre en Linux. */
-  omitidas: 4,
 } as const;
 
-/** Total de pruebas aprobadas: la suma de las suites, nunca un número escrito a mano. */
-export const totalAprobadas = ejecucion.suites.reduce(
-  (suma, suite) => suma + suite.pruebas,
-  0,
-);
+type Suite = (typeof ejecucion.suites)[number]["nombre"];
+
+/** Las pruebas de una o varias suites, sumadas y con separador de millares. */
+export function cifraDe(...nombres: Suite[]) {
+  const total = ejecucion.suites
+    .filter((suite) => nombres.includes(suite.nombre))
+    .reduce((suma, suite) => suma + suite.pruebas, 0);
+  return new Intl.NumberFormat("en-US").format(total);
+}

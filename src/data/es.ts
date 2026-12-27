@@ -3,127 +3,37 @@
  * agregar un campo aquí rompe el build hasta que exista también allá.
  */
 
+import { cifraDe } from "./comun";
 import type { Contenido } from "./tipos";
 
 export const es: Contenido = {
   lang: "es",
   nombreIdioma: "Español",
 
-  titulo: "Ingeniero QA",
-  subtitulo: "Calidad, automatización e IA aplicada",
+  titulo: "Ingeniero de Software",
+  titular: "Ingeniero de software. Construyo con IA y pruebo que funcione.",
+  descripcion:
+    "Oliver Infante, ingeniero de software en Santo Domingo. Desarrollo web, móvil y de escritorio, con énfasis en QA e inteligencia artificial aplicada.",
   ubicacion: "Santo Domingo, República Dominicana",
 
-  pitch:
-    "Ingeniero de Software especializado en QA. Diseño casos de prueba, ejecuto suites de regresión y persigo defectos hasta su causa raíz — y todo lo que puede automatizarse, lo automatizo. Vengo del desarrollo, así que entiendo el código que estoy probando.",
-
-  lema: "Lo que no se mide, no se mejora.",
-
   sobreMi: [
-    "Soy Ingeniero de Software egresado Magna Cum Laude del INTEC, y mi trabajo se mueve entre dos mundos que se complementan: el desarrollo y el aseguramiento de calidad.",
-    "En Focused, un sistema multiplataforma de apoyo para pacientes con TDAH, psicólogos y psiquiatras, ocupé ambos roles: desarrollé la app móvil en Flutter y a la vez fui responsable del QA. Redacté y ejecuté los casos de prueba funcionales, armé las suites de regresión de los módulos de pacientes y de personal clínico, y di seguimiento a los defectos en Azure DevOps hasta su cierre.",
-    "Esa doble perspectiva es lo que traigo a un equipo de calidad: sé leer un stack trace, entiendo por qué ocurre un defecto y no solo que ocurre, y escribo reportes que un desarrollador puede accionar sin ida y vuelta.",
-    "En La Infantería Motorsport llevo los sistemas y la plataforma web del equipo: un sitio en Next.js y Supabase con panel de administración, respaldado por 288 pruebas automatizadas. La suite que más me interesa es la de seguridad, porque no comprueba que las cosas funcionen, sino que no funcionen las que no deben: que la clave pública no pueda escribir en ninguna tabla ni subir archivos, y que los datos sigan intactos después del intento.",
-    "Fuera del trabajo formal, mi obsesión es hacer que la tecnología trabaje por mí. Construyo bots y agentes con modelos de lenguaje para automatizar tareas repetitivas, mantengo Franky, un servidor casero donde autoalojo mis propios servicios, y armo mis PCs prestando la misma atención al detalle que le pongo a un plan de pruebas.",
-    "Ahora mismo desarrollo Delta, una plataforma de análisis de telemetría para sim racing. Es el proyecto donde mis dos mundos se cruzan por completo: software que mide, compara y explica dónde se pierde una décima.",
+    "Soy ingeniero de software, egresado Magna Cum Laude del INTEC. Trabajo en Carga Fácil GHH como desarrollador junior y en soporte TI.",
+    "Mi énfasis está en QA y en inteligencia artificial aplicada: busco lo que falla en el software y uso IA donde resuelve algo concreto.",
   ],
+  disponibilidad: "Abierto a cualquier puesto de ingeniería de software.",
 
   secciones: {
-    perfil: { titulo: "Perfil" },
-    habilidades: {
-      titulo: "Ficha de modificaciones",
-      descripcion:
-        "Entre quienes preparan autos se publica la lista de lo que lleva cada uno. Esta es la mía: lo que uso a diario, agrupado por la función que cumple.",
-    },
+    proyectos: { titulo: "Proyectos" },
+    experiencia: { titulo: "Experiencia" },
+    habilidades: { titulo: "Habilidades" },
     comoTrabajo: {
       titulo: "Cómo trabajo",
       descripcion:
-        "Un portafolio de QA que solo lista herramientas no dice nada. Esto es lo que produzco: el proceso y dos muestras reales de mi documentación.",
+        "El proceso que sigo para probar y dos ejemplos de mi documentación.",
     },
-    experiencia: { titulo: "Trayectoria" },
-    proyectos: {
-      titulo: "Casos",
-      descripcion: "Trabajo donde apliqué QA y desarrollo de punta a punta.",
-    },
-    formacion: { titulo: "Credenciales" },
-    intereses: {
-      titulo: "Fuera del código",
-      descripcion:
-        "De acá viene la mentalidad de medir todo. No es relleno: es el mismo método aplicado a otras cosas.",
-    },
+    formacion: { titulo: "Educación y certificados" },
     contacto: { titulo: "Contacto" },
   },
-
-  paralelo: {
-    etiqueta: "Método",
-    titulo: "Dos carriles, un mismo método",
-    texto:
-      "En drag racing todo se decide en menos de once segundos, y cada décima sale de un dato: tiempo de reacción, 60 pies, velocidad de trampa. Se mide, se ajusta la configuración, se vuelve a correr. Nunca se adivina. Probar software funciona exactamente igual — la diferencia es que en la pista el defecto te cuesta la carrera, y en producción te cuesta el usuario.",
-    columnaPista: "En la pista",
-    columnaSoftware: "En el software",
-    ciclo: [
-      {
-        paso: "Medir",
-        pista: "Telemetría de la corrida",
-        pistaDetalle: "Tiempo de reacción, 60 pies, velocidad de trampa.",
-        software: "Ejecución del caso de prueba",
-        softwareDetalle: "Dejo evidencia de cada paso para que el reporte no dependa de mi memoria.",
-      },
-      {
-        paso: "Diagnosticar",
-        pista: "Dónde se perdió la décima",
-        pistaDetalle: "Se mide, no se adivina.",
-        software: "Causa raíz del defecto",
-        softwareDetalle: "Pasos reproducibles y, si puedo, la causa probable.",
-      },
-      {
-        paso: "Ajustar",
-        pista: "Configuración y lanzamiento",
-        pistaDetalle: "HP Tuners y bootmod3 sobre un Mustang 2018 y un BMW M4.",
-        software: "Corrección y regresión",
-        softwareDetalle: "Un arreglo puede romper lo que ya funcionaba: verifico alrededor.",
-      },
-      {
-        paso: "Repetir",
-        pista: "Siguiente pasada",
-        pistaDetalle: "Los datos deciden el próximo ajuste, no la intuición.",
-        software: "Siguiente entrega",
-        softwareDetalle: "Lo que puede automatizarse, lo automatizo.",
-      },
-    ],
-  },
-
-  traza: {
-    etiqueta: "Pruebas acumuladas",
-    contexto: "seis suites ejecutadas el {fecha}",
-    aprobadas: "aprobadas",
-    fallidas: "fallidas",
-    omitidas: "omitidas",
-    omitidasNota: "solo corren en Linux",
-    aria: "Traza de pruebas acumuladas por suite: {detalle}.",
-  },
-
-  metricas: [
-    {
-      valor: "1,719",
-      etiqueta: "pruebas automatizadas",
-      nota: "En seis repositorios, ejecutadas y en verde: pytest y vitest",
-    },
-    {
-      valor: "5",
-      etiqueta: "simuladores soportados",
-      nota: "Parsers propios de telemetría",
-    },
-    {
-      valor: "10",
-      etiqueta: "escenarios E2E automatizados",
-      nota: "Suite conversacional con evaluación por LLM",
-    },
-    {
-      valor: "2+",
-      etiqueta: "años en QA y desarrollo",
-      nota: "Desde febrero de 2024",
-    },
-  ],
 
   flujoTrabajo: [
     {
@@ -202,70 +112,64 @@ export const es: Contenido = {
 
   habilidades: [
     {
-      categoria: "QA y Pruebas",
-      descripcion: "El núcleo de mi trabajo diario.",
-      items: [
-        "Pruebas manuales",
-        "Casos de prueba funcionales",
-        "Pruebas de regresión",
-        "Pruebas E2E automatizadas",
-        "pytest",
-        "Reporte y seguimiento de defectos",
-        "Análisis de causa raíz",
-        "Aprobación de QA",
-      ],
-    },
-    {
-      categoria: "Automatización e IA",
-      descripcion:
-        "Construyo herramientas para no repetir trabajo, incluyendo pruebas donde un modelo evalúa el resultado.",
-      items: [
-        "Sistemas agénticos",
-        "API de Anthropic",
-        "Modelos locales (Ollama)",
-        "LLM como evaluador",
-        "Bots de Telegram",
-        "Automatización de procesos",
-      ],
-    },
-    {
-      categoria: "Gestión y Seguimiento",
-      descripcion: "Donde vive el ciclo de vida del defecto.",
-      items: ["Azure DevOps", "Jira", "Trello"],
-    },
-    {
-      categoria: "Lenguajes y Frameworks",
-      descripcion: "Desarrollo que respalda mi criterio técnico al probar.",
+      categoria: "Lenguajes y frameworks",
       items: [
         "Python",
         "FastAPI",
         "C#",
         ".NET",
         "TypeScript",
+        "JavaScript",
         "Next.js",
+        "Node.js",
         "Dart",
         "Flutter",
       ],
     },
     {
-      categoria: "Bases de Datos",
-      descripcion:
-        "Para validar los datos en el origen, no solo en la interfaz.",
+      categoria: "IA aplicada",
+      items: [
+        "API de Anthropic",
+        "Modelos locales (Ollama)",
+        "Reconocimiento de voz local (ONNX)",
+        "Lectura de imágenes con modelos de visión",
+        "Sistemas agénticos",
+        "LLM como evaluador",
+        "Bots de Telegram",
+      ],
+    },
+    {
+      categoria: "QA y pruebas",
+      items: [
+        "Pruebas manuales",
+        "Casos de prueba funcionales",
+        "Pruebas de regresión",
+        "Pruebas E2E automatizadas",
+        "pytest",
+        "vitest",
+        "Reporte y seguimiento de defectos",
+        "Análisis de causa raíz",
+      ],
+    },
+    {
+      categoria: "Bases de datos",
       items: ["PostgreSQL", "SQL Server", "MySQL", "SQLAlchemy", "Redis"],
     },
     {
-      categoria: "Infraestructura y Sistemas",
-      descripcion:
-        "Autoalojo y administro mis propios entornos: hardware, red y servicios.",
+      categoria: "Infraestructura",
       items: [
-        "Docker / Compose",
-        "Linux (DietPi)",
+        "Linux",
+        "Proxmox",
+        "Docker",
+        "systemd",
         "nginx",
-        "Celery",
-        "SSH",
-        "Tailscale",
-        "Git / GitHub",
+        "Copias de seguridad",
+        "Monitoreo",
       ],
+    },
+    {
+      categoria: "Herramientas",
+      items: ["Git", "GitHub", "Azure DevOps", "Jira", "Trello"],
     },
   ],
 
@@ -273,27 +177,14 @@ export const es: Contenido = {
     {
       puesto: "Desarrollador Junior y Soporte TI",
       empresa: "Carga Fácil GHH",
-      periodo: "Feb 2024 — Presente",
+      periodo: "Feb 2024 – Presente",
       actual: true,
       logros: [
-        "Desarrollando y manteniendo aplicaciones web con .NET y C#.",
-        "Liderando la estructura SEO y el diseño del sitio web de la empresa.",
-        "Brindando soporte TI y resolviendo incidencias de hardware y software para equipos internos.",
+        "Desarrollo y mantengo aplicaciones web con .NET y C#.",
+        "Lidero la estructura SEO y el diseño del sitio web de la empresa.",
+        "Doy soporte TI y resuelvo incidencias de hardware y software de los equipos internos.",
       ],
       tags: [".NET", "C#", "SEO", "Diseño web", "Soporte TI"],
-    },
-    {
-      puesto: "Ingeniero QA y Desarrollador Móvil",
-      empresa: "Focused Project",
-      periodo: "Abr 2024 — Ene 2025",
-      actual: false,
-      logros: [
-        "Contribuyendo a un sistema de apoyo multiplataforma para pacientes con TDAH, psicólogos y psiquiatras (Flutter móvil + web).",
-        "Redactando y ejecutando casos de prueba funcionales y suites de pruebas de regresión para los módulos de pacientes y de personal clínico.",
-        "Reportando y dando seguimiento a defectos de extremo a extremo en Azure DevOps.",
-        "Participando en la planificación de sprints y en la aprobación de QA previa a cada entrega.",
-      ],
-      tags: ["QA Manual", "Azure DevOps", "Flutter", "Regresión"],
     },
     {
       puesto: "Responsable de Sistemas, Web y Marca",
@@ -301,379 +192,626 @@ export const es: Contenido = {
       periodo: "En curso",
       actual: true,
       logros: [
-        "Desarrollando y manteniendo la plataforma web del equipo en Next.js y Supabase: sitio público y panel de administración con acceso autenticado.",
-        "Respaldando el sitio con 288 pruebas automatizadas en vitest, repartidas en tres suites: unitarias, de humo contra el sitio levantado y de seguridad.",
-        "Probando en negativo el modelo de permisos: que la clave pública no pueda escribir en ninguna tabla ni subir al Storage, y que los datos queden intactos tras el intento.",
-        "Administrando los sistemas del taller y dirigiendo la identidad de marca, la presencia en línea y la documentación de resultados.",
-        "Acompañando técnicamente la puesta a punto de los chasis Mustang del taller.",
+        "Desarrollo y mantengo la plataforma web del equipo en Next.js y Supabase: sitio público y panel de administración con acceso autenticado.",
+        `Respaldo el sitio con ${cifraDe("La Infantería")} pruebas unitarias en vitest, además de suites de humo y de seguridad.`,
+        "Administro los sistemas del taller y dirijo la identidad de marca, la presencia en línea y la documentación de resultados.",
       ],
-      tags: [
-        "Next.js",
-        "Supabase",
-        "vitest",
-        "Pruebas de seguridad",
-        "RLS",
-        "Marca",
-      ],
+      tags: ["Next.js", "Supabase", "vitest", "Pruebas de seguridad", "Marca"],
     },
   ],
 
   proyectos: [
     {
-      nombre: "botqa",
+      slug: "ing-pista-ai",
+      nombre: "Ing Pista AI",
+      frase: "Un ingeniero de pista por voz para simuladores",
+      lineaCv: "Asistente de voz en Python: reconocimiento local, telemetría grabada y números calculados por el código",
       resumen:
-        "Motor de pruebas end-to-end para bots de atención por WhatsApp. Un modelo local conversa con el bot haciéndose pasar por un cliente real, y otro evalúa después la conversación contra un checklist. Nació para probar el bot de la empresa donde trabajo y lo publiqué como herramienta genérica.",
-      rol: "Autor — código abierto",
-      detalles: [
-        "Probar un bot conversacional a mano no escala, y automatizarlo con aserciones de texto tampoco funciona: la respuesta correcta nunca es literalmente la misma. La salida fue que un modelo haga de cliente y otro de evaluador.",
-        "Los escenarios son archivos JSON con una persona, un objetivo y un checklist, así que agregar un caso de prueba no requiere tocar código.",
-        "El contexto del negocio está parametrizado: el mismo motor sirve para una pizzería, una clínica o una tienda.",
-        "Todo corre con modelos locales en Ollama, así que ninguna conversación sale de la máquina.",
-        "Genera un reporte HTML por corrida con cada criterio cumplido o incumplido, su evidencia y el transcript completo. Incluye un modo de prueba de carga con fotos y notas de voz.",
+        "Asistente de voz que responde preguntas mientras manejas en el simulador, con datos del juego. Reconoce la voz en la computadora y sigue en desarrollo.",
+      rol: "Autor",
+      nivel: "destacado",
+      categorias: ["escritorio", "ia", "qa"],
+      caso: {
+        intro:
+          "Un asistente de voz al que le preguntas mientras manejas en el simulador y te responde con datos del juego.",
+        porQue:
+          "Quería un ingeniero de pista con quien hablar en tiempo real durante mis sesiones de sim racing.",
+        reto: {
+          titulo: "que no diera por válida una vuelta anulada",
+          texto:
+            "El juego me anuló una vuelta por cortar la pista y el asistente dijo cuatro veces que era válida: el único dato que leía nunca cambiaba. Ahora lee el aviso de corte del juego y, cuando no tiene el dato, dice que no lo sabe. Lo confirmé en el simulador, en mi computadora.",
+        },
+        hoy: "En desarrollo. Lo pruebo en el simulador y todavía no lo uso en carreras reales.",
+        aprendi: "Cuando la fuente no dice nada, la respuesta correcta es «no lo sé».",
+        detalles: [
+          "La voz se reconoce en la propia computadora con modelos ONNX, activados con un botón del mando.",
+          "El modelo de lenguaje interpreta la frase; el código valida la orden y calcula los números.",
+          "Grabación, voz y respuestas corren en procesos separados, con un supervisor.",
+          "La telemetría se guarda en registros binarios de largo fijo.",
+        ],
+      },
+      tags: ["Python", "ONNX", "API de Anthropic", "pytest", "Voz"],
+      estado: "En desarrollo",
+      figuras: [
+        {
+          recurso: "ing-pista-panel",
+          alt: "Recuadros en pantalla con tiempos de vuelta, temperaturas, diferencia contra la mejor vuelta y marcha actual.",
+          pie: "Recuadros sobre el juego: tiempos, temperaturas y diferencia contra tu mejor vuelta.",
+        },
+        {
+          recurso: "ing-pista-posiciones",
+          alt: "Recuadros en pantalla con la bandera de salida, el combustible y las posiciones de cinco autos.",
+          pie: "Salida de una carrera: combustible y posiciones.",
+        },
+        {
+          recurso: "ing-pista-trazado",
+          alt: "Recuadro con el trazado del circuito, la curva siguiente marcada y la marcha actual.",
+          pie: "Aviso de la curva siguiente sobre el trazado.",
+        },
       ],
-      tags: [
-        "Node.js",
-        "Ollama",
-        "Pruebas E2E",
-        "LLM como evaluador",
-        "WhatsApp",
-        "Open Source",
+    },
+    {
+      slug: "franky",
+      nombre: "Franky",
+      frase: "Home lab y asistente con IA",
+      lineaCv: "Asistente con voz, panel web con acciones tipadas y la infraestructura en Linux que los aloja",
+      resumen:
+        "Mi laboratorio en casa: asistente con voz, automatizaciones y los servicios que uso a diario, con panel web y app para iPhone y Apple Watch.",
+      rol: "Autor y administrador",
+      nivel: "destacado",
+      categorias: ["infraestructura", "ia", "web", "movil", "qa"],
+      caso: {
+        intro:
+          "Mi laboratorio en casa y el asistente con voz que corre en él, para la web, el iPhone y el Apple Watch.",
+        porQue:
+          "Quería reemplazar mi Alexa por un asistente con el que pudiera hablar con naturalidad, sin darle una sola orden a la vez.",
+        reto: {
+          titulo: "que no me hiciera esperar",
+          texto:
+            "Tardaba demasiado en contestar: una orden compuesta tomaba de 21 a 30 segundos. Ahora el código resuelve las órdenes simples sin modelo, en 0.8 segundos. Cambié cómo detecta que terminé de hablar y el audio suena mientras se genera. La respuesta del modelo bajó de 8.6 a 5.3 segundos de mediana. Todavía se puede mejorar.",
+        },
+        hoy: `Lo uso a diario. Tiene ${cifraDe("Franky", "Panel")} pruebas automatizadas.`,
+        aprendi: "Hay que medir con conversaciones reales, porque mis estimaciones estaban equivocadas.",
+        detalles: [
+          "Lo que llega por correo, audio o capturas se trata como dato, nunca como orden.",
+          "El panel web usa acciones tipadas, confirmación en dos pasos y registro de cada ejecución.",
+          "Diseñé, dirigí y validé la infraestructura, hecha con ayuda de IA: Proxmox, Linux, systemd y Docker.",
+          "Si se agota el cupo, responde un modelo local.",
+        ],
+      },
+      tags: ["Python", "Proxmox", "Linux", "Docker", "systemd", "pytest"],
+      estado: "En uso",
+      figuras: [
+        {
+          recurso: "franky-panel",
+          alt: "Panel web de Franky con el resumen del equipo y siete servicios en marcha.",
+          pie: "Panel de control, con datos de ejemplo.",
+        },
+        {
+          recurso: "franky-registro",
+          alt: "Ventana con las últimas líneas del registro de una copia de seguridad.",
+          pie: "Registro de una copia de seguridad, con datos de ejemplo.",
+        },
       ],
-      destacado: true,
-      cifra: { valor: "75", nota: "pruebas · código abierto" },
+      cifra: { valor: cifraDe("Franky", "Panel"), nota: "pruebas automatizadas" },
+    },
+    {
+      slug: "gestor",
+      nombre: "Gestor",
+      frase: "Clientes, cobros y seguimiento de mi negocio de páginas web",
+      lineaCv: "Sistema en FastAPI y SQLite para los prospectos, clientes, trabajos y cobros de mi negocio de páginas web",
+      resumen:
+        "Sistema propio para conseguir clientes de páginas web y atenderlos. Reúne prospectos, clientes, cobros, trabajos en curso y seguimiento.",
+      rol: "Autor",
+      nivel: "destacado",
+      categorias: ["web", "qa"],
+      caso: {
+        intro:
+          "El sistema donde llevo los prospectos, clientes, trabajos y cobros de mi negocio de páginas web.",
+        porQue:
+          "Quería un solo lugar para todo lo de mi negocio de páginas web.",
+        reto: {
+          titulo: "no contar un saludo automático como cliente",
+          texto:
+            "Algunos negocios contestan con un saludo automático, y el sistema lo contaba como un cliente interesado. Ahora solo descarta una respuesta si el mensaje completo coincide con un saludo conocido. Si hay duda, la cuenta como escrita por una persona, porque perder un cliente real es peor.",
+        },
+        hoy: "En producción desde noviembre de 2026.",
+        aprendi: "Cuando hay duda, conviene elegir el error que sale más barato.",
+        detalles: [
+          "Los cobros no se borran: se anulan con motivo o se corrigen con otro movimiento.",
+          "Los montos se guardan en centavos enteros y cada pago en pesos conserva su tasa de cambio.",
+          "Cada cambio queda registrado con su autor.",
+        ],
+      },
+      tags: ["Python", "FastAPI", "SQLite", "Jinja2", "systemd", "pytest"],
+      estado: "En producción",
+      figuras: [
+        {
+          recurso: "gestor-cobros",
+          alt: "Pantalla de cobros del Gestor, agrupados en atrasados, por vencer y al día.",
+          pie: "Cobros por estado, con datos de ejemplo.",
+        },
+        {
+          recurso: "gestor-movil",
+          alt: "Ficha de un cliente en el teléfono con un recordatorio de pago ya redactado.",
+          pie: "Recordatorio listo para enviar, con datos de ejemplo.",
+        },
+        {
+          recurso: "gestor-ficha",
+          alt: "Ficha de un cliente con su mantenimiento, próximo vencimiento, recordatorio y cobros.",
+          pie: "Ficha de un cliente, con datos de ejemplo.",
+        },
+      ],
+    },
+    {
+      slug: "kepubli",
+      nombre: "Kepubli",
+      frase: "Tus series, convertidas y enviadas a tu lector e-ink",
+      lineaCv: "Bot de Telegram en Python que descarga series, las convierte para e-ink y las entrega; con Docker",
+      resumen:
+        "Bot de Telegram multiusuario, en producción y con usuarios reales. Sigue las series de cada persona, las convierte a KEPUB y las entrega al lector.",
+      rol: "Autor y mantenedor",
+      nivel: "destacado",
+      categorias: ["web", "infraestructura", "qa"],
+      caso: {
+        intro:
+          "Un bot de Telegram que sigue tus series y te deja cada capítulo nuevo en el Kobo o el Kindle.",
+        porQue:
+          "Preparaba a mano cada lectura para mi lector: descargar, convertir y pasar el archivo. Lo automaticé para mí y hoy lo usan otras personas.",
+        reto: {
+          titulo: "que no fallara en silencio",
+          texto:
+            "Cuando una página de origen se rompía, el bot respondía que no había capítulos nuevos. Parecía estar al día y no lo estaba. Separé cada fuente en su propio módulo, hice que el bot avise cuando una falla y dejé una prueba para que no vuelva a pasar.",
+        },
+        hoy: `En producción, con usuarios reales y ${cifraDe("Kepubli")} pruebas automatizadas.`,
+        aprendi: "Un error que se ve es mejor que una respuesta tranquila y falsa.",
+        detalles: [
+          "Cada persona tiene su biblioteca, sus dispositivos y sus avisos.",
+          "Toda dirección que envía un usuario se revisa para que no alcance la red interna del servidor.",
+          "Un capítulo sin publicar se salta y se reintenta después.",
+          "Se despliega con Docker.",
+        ],
+      },
+      tags: ["Python", "Telegram Bot API", "Docker", "pytest"],
+      estado: "En producción",
+      enlace: "https://kepubli.com",
+      figuras: [
+        {
+          recurso: "kepubli-web",
+          alt: "Página pública de Kepubli: tu manga en tu Kobo o Kindle, automáticamente.",
+          pie: "La página pública de kepubli.com.",
+        },
+        {
+          recurso: "kepubli-movil",
+          alt: "La página de Kepubli en un teléfono, con el botón para empezar gratis.",
+          pie: "La misma página en el teléfono.",
+        },
+      ],
+      cifra: { valor: cifraDe("Kepubli"), nota: "pruebas automatizadas" },
+    },
+    {
+      slug: "la-infanteria",
+      nombre: "La Infantería Motorsport",
+      frase: "Sitio y panel de un equipo de carreras, con permisos probados",
+      resumen:
+        "Plataforma web del equipo y del taller sobre Next.js y Supabase. Tiene un sitio público y un panel de administración con acceso autenticado.",
+      rol: "Desarrollo, QA y administración",
+      nivel: "secundario",
+      categorias: ["web", "qa"],
+      caso: {
+        intro:
+          "El sitio público y el panel de administración de un equipo de carreras y su taller.",
+        porQue:
+          "Para que el equipo y el taller publiquen sus autos, resultados y productos sin tocar código.",
+        reto: {
+          titulo: "pruebas que no podían fallar",
+          texto:
+            "Las pruebas del carrusel en el navegador seguían en verde con el carrusel roto. Una revisión independiente las rechazó cuatro veces. En vez de arreglar solo esa prueba, corregí toda la familia de pruebas que tenía el mismo problema.",
+        },
+        hoy: `Sigo a cargo del sitio, que tiene ${cifraDe("La Infantería")} pruebas unitarias.`,
+        aprendi: "Una prueba en verde no demuestra nada hasta que la has visto fallar.",
+        detalles: [
+          "Reglas de permisos en la base de datos: el público solo lee lo publicado.",
+          "Las pruebas de seguridad comprueban que lo no permitido falle y los datos sigan intactos.",
+          "Auditoría ISTQB del propio sitio, con cada defecto cerrado con su prueba de regresión.",
+        ],
+      },
+      tags: ["Next.js", "Supabase", "PostgreSQL", "vitest"],
+      figuras: [
+        {
+          recurso: "infanteria-inicio",
+          alt: "Página del taller con una foto de herramientas, el título «Velocidad, precisión y dominio técnico» y cuatro cifras del equipo.",
+          pie: "La presentación del taller en el sitio público.",
+        },
+        {
+          recurso: "infanteria-servicios",
+          alt: "Página de servicios con tarjetas como diagnóstico, mecánica general y preparación para pista.",
+          pie: "Los servicios del taller.",
+        },
+        {
+          recurso: "infanteria-movil",
+          alt: "La presentación del taller en la pantalla de un teléfono.",
+          pie: "El mismo sitio en el teléfono.",
+        },
+      ],
+      cifra: { valor: cifraDe("La Infantería"), nota: "pruebas unitarias" },
+    },
+    {
+      slug: "delta",
+      nombre: "Delta",
+      frase: "Telemetría de sim racing: dónde pierdes tiempo y por qué",
+      resumen:
+        "Plataforma que analiza los datos de una sesión de simulador. Compara vueltas y señala qué ajuste puede recuperar tiempo.",
+      rol: "Desarrollador",
+      nivel: "secundario",
+      categorias: ["web", "ia", "qa"],
+      caso: {
+        intro:
+          "Una plataforma web que analiza la telemetría de una sesión de simulador y compara vueltas.",
+        porQue:
+          "Para encontrar en qué parte de una vuelta se pierde tiempo.",
+        reto: {
+          titulo: "resultados equivocados sin ningún error a la vista",
+          texto:
+            "Cuando faltaban los datos de un sector, el tiempo de la vuelta entera aparecía como tiempo por ganar, y nada avisaba. Lo corregí para que un dato ausente no se trate como un resultado.",
+        },
+        hoy: `El código es público en GitHub, con ${cifraDe("Delta")} pruebas automatizadas.`,
+        aprendi: "En un análisis, los peores errores son los que no parecen errores.",
+        detalles: [
+          "API en FastAPI con PostgreSQL y procesamiento asíncrono con Celery y Redis.",
+          "Lectores propios para archivos de telemetría y de configuración del auto.",
+          "La API de Anthropic ayuda a interpretar la comparación entre vueltas.",
+          "Interfaz en Next.js con roles de piloto, técnico y administrador.",
+        ],
+      },
+      tags: ["FastAPI", "PostgreSQL", "Celery", "Next.js", "Docker", "pytest"],
+      estado: "Código público",
+      enlace: "https://github.com/Inf015/Delta",
+      figuras: [
+        {
+          recurso: "delta-mapa",
+          alt: "Mapa de un circuito en Delta, coloreado según qué sesión es más rápida en cada tramo, con los dos tiempos y la diferencia.",
+          pie: "Dónde gana cada sesión, con datos de ejemplo.",
+        },
+        {
+          recurso: "delta-telemetria",
+          alt: "Trazas de telemetría de una vuelta en Delta: curva de velocidad y canales de acelerador y freno a lo largo del circuito.",
+          pie: "Trazas de una vuelta: velocidad arriba, acelerador y freno abajo.",
+        },
+      ],
+      cifra: { valor: cifraDe("Delta"), nota: "pruebas automatizadas" },
+    },
+    {
+      slug: "focused",
+      nombre: "Focused",
+      frase: "Apoyo para TDAH que conecta pacientes y profesionales",
+      resumen:
+        "Sistema móvil y web para pacientes con TDAH, psicólogos y psiquiatras. Fue mi proyecto final de carrera.",
+      rol: "Desarrollador móvil y QA",
+      nivel: "secundario",
+      categorias: ["movil", "web", "qa"],
+      caso: {
+        intro:
+          "Un sistema móvil y web que conecta a pacientes con TDAH con psicólogos y psiquiatras.",
+        porQue:
+          "Fue mi proyecto final de la carrera de Ingeniería de Software.",
+        hoy: "Quedó entregado como proyecto final en INTEC.",
+        detalles: [
+          "Desarrollé la app móvil en Flutter.",
+          "Escribí los casos de prueba funcionales de los flujos de pacientes y de personal clínico.",
+          "Corrí las suites de regresión antes de cada entrega, con los defectos en Azure DevOps.",
+        ],
+      },
+      tags: ["Flutter", "Dart", "QA manual", "Azure DevOps"],
+      estado: "Proyecto final de carrera",
+    },
+    {
+      slug: "facturacion",
+      nombre: "Facturación",
+      frase: "Facturas, cobros y recetas leídas desde una foto",
+      resumen:
+        "App web para facturar desde el teléfono en un negocio pequeño. Lee recetas fotografiadas y una persona confirma los datos antes de guardar.",
+      rol: "Autor",
+      nivel: "secundario",
+      categorias: ["web", "movil", "ia"],
+      caso: {
+        intro:
+          "Una app web para facturar desde el teléfono en un negocio pequeño.",
+        porQue:
+          "El negocio necesitaba facturar sin llevar inventario, con precios que cambian, y leer recetas desde una foto.",
+        reto: {
+          titulo: "leer letra a mano sin inventar",
+          texto:
+            "En una prueba pequeña, con seis recetas, la app leyó bien las ocho cantidades. Puso el nombre en cuatro y lo dejó en blanco en dos, sin inventar ninguno. Antes de guardar, una persona confirma los datos.",
+        },
+        hoy: `En uso desde noviembre de 2026, con ${cifraDe("Facturación")} pruebas automatizadas.`,
+        aprendi: "Es mejor un campo en blanco que una suposición.",
+        detalles: [
+          "Facturas al contado y a crédito, con pagos y abonos.",
+          "Precios editables, con historial y reportes.",
+          "Las recetas se leen con Claude Haiku y la foto no se guarda.",
+        ],
+      },
+      tags: ["Next.js", "PostgreSQL", "API de Anthropic", "vitest"],
+      estado: "En uso",
+      figuras: [
+        {
+          recurso: "facturacion-lista",
+          alt: "Lista de facturas con buscador por cliente, montos y estado de pago de cada una.",
+          pie: "Lista de facturas, con datos de ejemplo.",
+        },
+        {
+          recurso: "facturacion-detalle",
+          alt: "Factura en el teléfono con sus líneas, el envío, el total y el saldo pendiente.",
+          pie: "Una factura, con datos de ejemplo.",
+        },
+        {
+          recurso: "facturacion-reportes",
+          alt: "Reporte de un período en el teléfono con ingresos, ganancia neta y total facturado.",
+          pie: "Reporte del período, con datos de ejemplo.",
+        },
+      ],
+      cifra: { valor: cifraDe("Facturación"), nota: "pruebas automatizadas" },
+    },
+    {
+      slug: "botqa",
+      nombre: "botqa",
+      frase: "Pruebas de punta a punta para bots de WhatsApp",
+      resumen:
+        "Un modelo local conversa con el bot como si fuera un cliente y otro evalúa la conversación contra una lista de criterios. Es de código abierto.",
+      rol: "Autor",
+      nivel: "lista",
+      categorias: ["ia", "qa"],
+      caso: {
+        intro:
+          "Una herramienta que conversa con tu bot de WhatsApp como si fuera un cliente y luego califica la conversación.",
+        porQue:
+          "Probar a mano un bot que conversa toma demasiado tiempo, y comparar textos exactos no sirve: la respuesta correcta nunca es igual.",
+        reto: {
+          titulo: "un juez que inventaba la evidencia",
+          texto:
+            "Si el cliente simulado se iba al principio, la conversación quedaba vacía y el modelo calificaba una charla que nunca ocurrió. Ahora la conversación tiene que empezar de verdad, y si el bot no responde, el resultado es «no evaluable».",
+        },
+        hoy: `Es de código abierto y tiene ${cifraDe("botqa")} pruebas automatizadas.`,
+        aprendi: "Una herramienta para probar necesita sus propias pruebas.",
+        detalles: [
+          "Los modelos corren en local con Ollama; los mensajes sí viajan por WhatsApp.",
+          "Cada corrida deja un reporte HTML con los criterios, la evidencia y la conversación.",
+        ],
+      },
+      tags: ["Node.js", "Ollama", "Pruebas E2E", "Código abierto"],
       enlace: "https://github.com/Inf015/botqa",
       figuras: [
         {
           recurso: "botqa-reporte",
-          alt: "Reporte de botqa mostrando un escenario de prueba con seis criterios evaluados, tres cumplidos y tres no cumplidos, cada uno con su evidencia.",
-          pie: "Reporte de una corrida sobre un negocio de ejemplo: el escenario de datos incompletos expone tres fallos reales del bot, cada uno con la evidencia que lo respalda.",
-          numero: 3,
+          alt: "Reporte de botqa con un escenario de seis criterios, tres cumplidos y tres no, cada uno con su evidencia.",
+          pie: "Reporte de una corrida sobre un negocio de ejemplo.",
         },
       ],
+      cifra: { valor: cifraDe("botqa"), nota: "pruebas automatizadas" },
     },
     {
-      nombre: "Delta",
+      slug: "tinta-de-luna",
+      nombre: "Tinta de Luna",
+      frase: "Una librería ficticia a la que se entra en 3D",
       resumen:
-        "Plataforma de análisis de telemetría para sim racing: convierte los datos crudos de una sesión en respuestas concretas sobre dónde se pierde tiempo y qué ajuste de setup lo recupera.",
-      rol: "Desarrollador — proyecto propio",
-      detalles: [
-        "API en FastAPI con PostgreSQL y procesamiento asíncrono en Celery y Redis, todo orquestado con Docker Compose.",
-        "Parsers propios para archivos de telemetría y de setup, con normalización de pistas contra una base de datos interna.",
-        "Análisis de sesión y comparación entre vueltas, apoyado por la API de Anthropic para interpretar los resultados.",
-        "Frontend en Next.js con cuentas de usuario y roles diferenciados para piloto, técnico y administrador.",
-        "Respaldada por una suite de 100 pruebas automatizadas en pytest sobre los parsers y el motor de análisis.",
-      ],
-      tags: [
-        "FastAPI",
-        "PostgreSQL",
-        "Celery",
-        "Next.js",
-        "Docker",
-        "pytest",
-        "Telemetría",
-      ],
-      destacado: true,
-      cifra: { valor: "100", nota: "pruebas · en desarrollo" },
-      estado: "En desarrollo",
-      enlace: "https://github.com/Inf015/Delta",
+        "Prototipo con un vestíbulo en 3D desde el que se accede a tres propuestas de sitio. Es un proyecto demostrativo.",
+      rol: "Diseño, desarrollo y QA",
+      nivel: "lista",
+      categorias: ["web", "qa"],
+      caso: {
+        intro:
+          "La demo de una librería inventada, a la que se entra por un vestíbulo en 3D.",
+        porQue:
+          "Quería una demo llamativa para una librería que no existe.",
+        reto: {
+          titulo: "un 3D que daba tirones",
+          texto:
+            "En mi laptop, la escena iba entre 48 y 66 cuadros por segundo. Calculé la iluminación por adelantado, aligeré los efectos y dejé que la resolución se adapte. Ahora llega a 120.",
+        },
+        hoy: `La demo está en línea y tiene ${cifraDe("Tinta de Luna")} pruebas automatizadas.`,
+        aprendi: "Hay que medir antes y después en el aparato real.",
+        detalles: [
+          "HTML, CSS y JavaScript sin compilación, con escenas WebGL en three.js.",
+          "Funciona en el teléfono y con movimiento reducido, así que el 3D es opcional.",
+        ],
+      },
+      tags: ["JavaScript", "three.js", "WebGL", "node:test", "Playwright"],
+      estado: "Proyecto demostrativo",
+      enlace: "https://libreria-encantada.vercel.app",
       figuras: [
         {
-          recurso: "delta-telemetria",
-          alt: "Trazas de telemetría de una vuelta en Delta: curva de velocidad y canales de acelerador y freno a lo largo del circuito.",
-          pie: "Trazas de una vuelta en Suzuka: velocidad arriba, acelerador y freno abajo. Cada frenada tardía o temprana se ve en el mismo punto del recorrido.",
-          numero: 4,
+          recurso: "tinta-biblioteca",
+          alt: "Biblioteca en 3D con estanterías a los lados, velas flotantes y la frase «Hay libros que esperan».",
+          pie: "La biblioteca, una de las propuestas de la librería.",
         },
         {
-          recurso: "delta-reporte",
-          alt: "Reporte de telemetría generado por Delta, con datos de la sesión, mejor tiempo, información del circuito y análisis por sector.",
-          pie: "Reporte de sesión: datos del auto y la pista, mejor tiempo, récord de referencia y el análisis por sector que interpreta los números.",
-          numero: 5,
+          recurso: "tinta-vestibulo",
+          alt: "Vestíbulo en 3D con tres puertas que llevan a tres propuestas de la librería.",
+          pie: "El vestíbulo, desde el que se elige una de las tres propuestas.",
         },
       ],
+      cifra: { valor: cifraDe("Tinta de Luna"), nota: "pruebas automatizadas" },
     },
     {
-      nombre: "Focused",
+      slug: "tienda-y-demos",
+      nombre: "Tienda y demos",
+      frase: "Una tienda de muestra y prototipos según el tipo de negocio",
       resumen:
-        "Plataforma de apoyo para TDAH que conecta pacientes, psicólogos y psiquiatras en una sola experiencia móvil y web. Proyecto final de grado.",
-      rol: "Desarrollador Móvil y QA",
-      detalles: [
-        "Sistema multiplataforma construido con Flutter para móvil, con una contraparte web.",
-        "Redacción de casos de prueba funcionales para los flujos de pacientes y de personal clínico.",
-        "Ejecución de suites de regresión antes de cada entrega, con seguimiento de defectos en Azure DevOps.",
-        "Al ser también desarrollador del módulo móvil, cerré el ciclo entre detectar un defecto y entender su causa raíz.",
+        "Tienda de demostración con panel de administración y prototipos de sitios para distintos negocios. Todo lo que muestran es de ejemplo.",
+      rol: "Diseño y desarrollo",
+      nivel: "lista",
+      categorias: ["web"],
+      caso: {
+        intro:
+          "Una tienda en línea de muestra y prototipos de sitios para unos veinte tipos de negocio.",
+        porQue:
+          "Es más fácil decidir sobre una página que se puede recorrer que sobre una descripción.",
+        reto: {
+          titulo: "que volver atrás no pareciera un pago fallido",
+          texto:
+            "Después de pagar, tocar «Atrás» daba la impresión de que el pago había fallado. Ahora el comprador vuelve a la confirmación de su compra.",
+        },
+        hoy: "Las demos son públicas y todo lo que muestran es inventado.",
+        aprendi: "Recorrer la compra completa como cliente encuentra lo que no aparece al probar cada pieza.",
+        detalles: [
+          "Tienda con catálogo, pago con tarjeta de prueba y panel de productos y pedidos.",
+          "Prototipos con fotos reales, uno para cada tipo de negocio.",
+        ],
+      },
+      tags: ["Next.js", "Vendure", "HTML", "Vercel"],
+      estado: "Proyecto demostrativo",
+      figuras: [
+        {
+          recurso: "demo-junco",
+          alt: "Prototipo de sitio para una clínica de fisioterapia inventada, con botones para elegir la zona del dolor.",
+          pie: "Prototipo para un negocio inventado: el visitante elige dónde le duele.",
+        },
       ],
-      tags: ["Flutter", "Dart", "QA Manual", "Azure DevOps", "Salud"],
-      destacado: true,
-    },
-    {
-      nombre: "Kepubli",
-      resumen:
-        "Bot de Telegram multiusuario en producción, con usuarios reales. Automatiza el pipeline completo de lectura en dispositivos e-ink: seguimiento de series por usuario, conversión a KEPUB optimizado y entrega directa al lector.",
-      rol: "Autor y mantenedor",
-      detalles: [
-        "Arquitectura multiusuario: cada persona mantiene su propia biblioteca y sus notificaciones.",
-        "Pipeline de conversión y optimización de imágenes pensado para las limitaciones del papel electrónico.",
-        "Desplegado con Docker en Franky, mi servidor propio, y respaldado por 1013 pruebas automatizadas en pytest sobre el motor que descarga y convierte.",
-        "Nació de un problema personal y terminó siendo un producto público con su propia landing.",
-      ],
-      tags: [
-        "Python",
-        "Telegram Bot API",
-        "Docker",
-        "pytest",
-        "Automatización",
-      ],
-      destacado: false,
-      cifra: { valor: "1,013", nota: "pruebas · en producción" },
-      estado: "En producción",
-      enlace: "https://kepubli.com",
-    },
-    /*
-     * Ocupa el sitio que tenía el homelab. El homelab sigue contándose en «Fuera del
-     * código», que es donde encaja: como afición explica de dónde viene el criterio,
-     * pero como caso de QA no aporta nada — no hay nada que probar en él.
-     *
-     * Sin `enlace`: el repositorio es privado y mandar a un reclutador a un 404 es peor
-     * que no ofrecer enlace.
-     */
-    {
-      nombre: "La Infantería Motorsport",
-      resumen:
-        "Plataforma web del equipo y del taller: sitio público y panel de administración autenticado sobre Next.js y Supabase. Es el proyecto donde mejor se ve mi trabajo de QA, porque el modelo de permisos no está documentado, está verificado por pruebas.",
-      rol: "Desarrollo, QA y administración",
-      detalles: [
-        "Sitio público y panel de administración separados por rutas, con acceso autenticado y el panel excluido de los buscadores.",
-        "Nueve tablas en PostgreSQL con RLS activo en todas: la clave pública solo lee lo que está publicado.",
-        "288 pruebas automatizadas en vitest, repartidas en tres suites: 206 unitarias, 33 de humo contra el sitio levantado y 49 de seguridad.",
-        "Una auditoría ISTQB sobre el propio sitio dejó nueve defectos con corregidos y cerrados con su prueba de regresión.",
-        "La suite de seguridad prueba en negativo: que la clave pública no escriba en ninguna tabla, que no pueda subir ni listar el Storage, y que los datos queden intactos después del intento.",
-        "Content-Security-Policy con nonce, comprobada por prueba en lugar de confiar en que siga puesta.",
-      ],
-      tags: [
-        "Next.js",
-        "Supabase",
-        "PostgreSQL",
-        "vitest",
-        "Pruebas de seguridad",
-        "RLS",
-        "CSP",
-      ],
-      destacado: true,
-      cifra: { valor: "288", nota: "pruebas · RLS en 9 tablas" },
-    },
-    /*
-     * Franky es el servidor, pero lo que se cuenta como caso es lo que se puede probar:
-     * Tara y el panel de control, con 243 pruebas. La infraestructura en sí queda como
-     * contexto. Sin `enlace`: los repositorios son privados.
-     */
-    {
-      nombre: "Franky",
-      resumen:
-        "Mi servidor casero, que corre en producción los servicios que uso a diario: el bot de Kepubli, Home Assistant, un asistente personal con voz y un panel web para administrarlo todo. Lo trato como un sistema con usuarios reales, aunque el único usuario sea yo.",
-      rol: "Autor y administrador",
-      detalles: [
-        "Un Dell OptiPlex con Debian que ejecuta cinco contenedores Docker y los demás servicios bajo systemd. Está protegido con fail2ban y el panel de administración solo se alcanza por Tailscale.",
-        "Tara, un asistente personal sobre Hermes: recordatorios por hora y por lugar, alertas de correo, transcripción local de notas de voz y automatizaciones de la casa. Está respaldado por 205 pruebas en pytest.",
-        "Un panel web para administrar el servidor, diseñado con la seguridad como requisito: acciones tipadas en lugar de shell libre, confirmación en dos pasos con un token que caduca y auditoría de cada acción.",
-        "El panel acepta órdenes en lenguaje natural, pero el modelo solo propone una acción del catálogo; nunca ejecuta texto libre. Sus 38 pruebas cubren ese contrato.",
-        "Los secretos no viven en los repositorios: están en archivos con permisos restringidos fuera del control de versiones.",
-      ],
-      tags: [
-        "Python",
-        "Docker",
-        "systemd",
-        "Home Assistant",
-        "pytest",
-        "Seguridad",
-        "Self-hosting",
-      ],
-      destacado: false,
-      cifra: { valor: "243", nota: "pruebas · en producción" },
-      estado: "En producción",
-    },
-    /*
-     * Franky es el servidor, pero lo que se cuenta como caso es lo que se puede probar:
-     * Tara y el panel de control, con 243 pruebas. La infraestructura en sí queda como
-     * contexto. Sin `enlace`: los repositorios son privados.
-     */
-    {
-      nombre: "Franky",
-      resumen:
-        "Mi servidor casero, que corre en producción los servicios que uso a diario: el bot de Kepubli, Home Assistant, un asistente personal con voz y un panel web para administrarlo todo. Lo trato como un sistema con usuarios reales, aunque el único usuario sea yo.",
-      rol: "Autor y administrador",
-      detalles: [
-        "Un Dell OptiPlex con Debian que ejecuta cinco contenedores Docker y los demás servicios bajo systemd. Está protegido con fail2ban y el panel de administración solo se alcanza por Tailscale.",
-        "Tara, un asistente personal sobre Hermes: recordatorios por hora y por lugar, alertas de correo, transcripción local de notas de voz y automatizaciones de la casa. Está respaldado por 205 pruebas en pytest.",
-        "Un panel web para administrar el servidor, diseñado con la seguridad como requisito: acciones tipadas en lugar de shell libre, confirmación en dos pasos con un token que caduca y auditoría de cada acción.",
-        "El panel acepta órdenes en lenguaje natural, pero el modelo solo propone una acción del catálogo; nunca ejecuta texto libre. Sus 38 pruebas cubren ese contrato.",
-        "Los secretos no viven en los repositorios: están en archivos con permisos restringidos fuera del control de versiones.",
-      ],
-      tags: [
-        "Python",
-        "Docker",
-        "systemd",
-        "Home Assistant",
-        "pytest",
-        "Seguridad",
-        "Self-hosting",
-      ],
-      destacado: false,
-      estado: "En producción",
     },
   ],
 
   educacion: {
     titulo: "Ingeniería de Software",
-    institucion: "INTEC — Instituto Tecnológico de Santo Domingo",
-    periodo: "2020 — 2025",
+    institucion: "INTEC (Instituto Tecnológico de Santo Domingo)",
+    siglas: "INTEC",
+    periodo: "2020 – 2025",
     distincion: "Magna Cum Laude",
+    proyectoFinal: {
+      nombre: "Focused",
+      slug: "focused",
+      detalle:
+        "Sistema móvil y web de apoyo para pacientes con TDAH, psicólogos y psiquiatras.",
+    },
   },
 
   certificaciones: [
-    { nombre: "ISTQB Foundation Level", estado: "En progreso", anio: "2026" },
+    {
+      nombre: "ISTQB Foundation Level",
+      emisor: "ISTQB",
+      estado: "En progreso",
+    },
+    { nombre: "Git y GitHub", emisor: "Ademass" },
+    { nombre: "Python", emisor: "Ademass" },
+    { nombre: "C#", emisor: "Ademass" },
+    { nombre: "HTML5", emisor: "Ademass" },
+    {
+      nombre: "Internet Security",
+      emisor: "Internet Society",
+    },
   ],
 
   idiomas: [
     { idioma: "Español", nivel: "Nativo" },
-    { idioma: "Inglés", nivel: "B1/B2 — Comunicación escrita profesional" },
+    { idioma: "Inglés", nivel: "B1/B2, comunicación escrita profesional" },
   ],
 
   intereses: [
-    {
-      titulo: "Drag racing",
-      detalle:
-        "Cuarto de milla con telemetría y configuraciones mecánicas avanzadas. Trabajo con HP Tuners y bootmod3 sobre un Ford Mustang 2018 y un BMW M4 G82.",
-      datos: ["HP Tuners", "bootmod3", "Telemetría", "Sistemas de lanzamiento"],
-    },
-    {
-      titulo: "Sim racing",
-      detalle:
-        "Simulador en casa con hardware direct-drive Moza R9 y volantes personalizados. Compito en iRacing, Assetto Corsa y RaceRoom.",
-      datos: ["iRacing", "Assetto Corsa", "RaceRoom", "Moza R9"],
-    },
-    {
-      titulo: "Hardware y homelab",
-      detalle:
-        "Armado de PCs con enfriamiento líquido y chasis invertidos, y Franky, mi servidor casero, corriendo mis propios servicios.",
-      datos: ["Custom loop", "Linux", "Docker", "Self-hosting"],
-    },
-    {
-      titulo: "Lectura y música",
-      detalle:
-        "Manga en Kindle y Kobo. De fondo, heavy rock, metal y J-rock — y también urbano cuando toca.",
-      datos: ["Manga", "E-ink", "Metal", "J-rock"],
-    },
+    "Drag racing y sim racing",
+    "Armado de computadoras",
+    "Manga",
+    "Metal y J-rock",
   ],
 
-  figuras: {
-    retrato: {
-      recurso: "retrato",
-      alt: "Retrato de Oliver Infante, Ingeniero QA.",
-      pie: "Oliver Infante — Ingeniero QA, Santo Domingo.",
-      numero: 1,
-    },
-    telemetria: {
-      recurso: "telemetria",
-      alt: "Oliver Infante analizando datos de telemetría en una laptop, sentado dentro del auto de carreras en el paddock.",
-      pie: "Lectura de telemetría entre pasadas: los datos deciden el próximo ajuste, no la intuición.",
-      numero: 2,
-    },
-    piloto: {
-      recurso: "piloto",
-      alt: "Oliver Infante con traje de competencia, sosteniendo el casco frente a un Corvette en el circuito.",
-      pie: "Jornada de pista con el equipo.",
-      numero: 6,
-    },
-    pista: {
-      recurso: "pista",
-      alt: "Ford Mustang negro haciendo el burnout previo a una pasada de cuarto de milla, con la pista mojada y humo de neumáticos.",
-      pie: "Burnout previo a la pasada: calentar el neumático es parte del procedimiento, no espectáculo.",
-      numero: 7,
-    },
-  },
-
   ui: {
-    heroLinea: "mide lo que construye.",
-    verDetalle: "Ver detalle y evidencia",
+    retrato: "Retrato de Oliver Infante",
     saltarAlContenido: "Saltar al contenido",
     navegacionPrincipal: "Navegación principal",
     abrirMenu: "Abrir menú",
     cerrarMenu: "Cerrar menú",
-    verCV: "Ver CV",
-    cv: "CV",
     cambiarIdioma: "Cambiar idioma",
+    verCV: "Ver currículum",
+    hablemos: "Hablemos",
 
-    encabezadoDocumento: "Portafolio profesional",
-    revision: "Rev. {rev} · Documento 1 de 1",
-    contactar: "Contactar",
-    verCasos: "Ver casos",
-    disponible: "Disponible",
-    documentoVerificado: "Documento verificado y mantenido por su autor.",
-    fichaRol: "Rol",
-    fichaUbicacion: "Ubicación",
-    fichaCertificacion: "Certificación",
-    fichaCertificacionValor: "ISTQB Foundation · en curso",
-    fichaFormacion: "Formación",
-    fichaFormacionValor: "Ing. de Software · INTEC",
-
-    figura: "Fig.",
-    foto: "Foto",
-    comillas: { abre: "«", cierra: "»" },
-
-    elCicloPasoAPaso: "El ciclo, paso a paso",
-    casoDePrueba: "Caso de prueba",
-    reporteDefecto: "Reporte de defecto",
-    severidad: "Severidad",
-    modulo: "Módulo",
-    prioridad: "Prioridad",
-    precondiciones: "Precondiciones",
-    pasos: "Pasos",
-    resultadoEsperado: "Resultado esperado",
-    resultadoObtenido: "Resultado obtenido",
-    esperado: "Esperado",
-    obtenido: "Obtenido",
-    entorno: "Entorno",
-    pasosParaReproducir: "Pasos para reproducir",
-    impacto: "Impacto",
-    evidenciaAdjunta: "Evidencia adjunta",
-    derivoEn: "Derivó en",
-
-    enCurso: "En curso",
-    caso: "Caso",
-    destacado: "Destacado",
-    personal: "Personal",
-    rol: "Rol",
-    detalle: "Detalle",
-    verProyecto: "Ver proyecto",
-
-    educacion: "Educación",
-    certificaciones: "Certificaciones",
-    idiomasEtiqueta: "Idiomas",
-
-    noEncontradoTitulo: "Página no encontrada",
-    noEncontradoTexto:
-      "Esta dirección no corresponde a ninguna sección del documento. Puede que el enlace esté mal escrito o que la sección ya no exista.",
-    volverAlInicio: "Volver al inicio",
-
-    contactoDisponible:
-      "Estoy abierto a oportunidades en QA, testing y automatización. Si tienes una vacante o un proyecto en mente, escríbeme.",
-    contactoNoDisponible:
-      "Si quieres conversar sobre QA, testing o automatización, escríbeme.",
-    escribirme: "Escribirme",
-    email: "Email",
-    telefono: "Teléfono",
-    finDelDocumento: "Santo Domingo, RD · Rev. {rev} · Fin del documento",
+    selector: {
+      etiqueta: "Proyectos destacados",
+      anterior: "Proyecto anterior",
+      siguiente: "Proyecto siguiente",
+      verTodos: "Ver todos",
+    },
+    filtros: {
+      etiqueta: "Filtrar proyectos",
+      todos: "Todos",
+      mostrando: "Proyectos visibles",
+      categorias: {
+        web: "Web",
+        movil: "Móvil",
+        escritorio: "Escritorio",
+        infraestructura: "Infraestructura",
+        ia: "IA",
+        qa: "QA",
+      },
+    },
+    caso: {
+      verCaso: "Ver el caso",
+      porQue: "Por qué lo hice",
+      reto: "El reto",
+      hoy: "Cómo está hoy",
+      aprendi: "Qué aprendí",
+      detalles: "Detalles técnicos",
+      rol: "Rol",
+      tecnologias: "Tecnologías",
+      verProyecto: "Ver proyecto",
+      volver: "Volver a proyectos",
+      anterior: "Anterior",
+      siguiente: "Siguiente",
+    },
+    detalles: {
+      casoDePrueba: "Ejemplo de caso de prueba",
+      reporteDefecto: "Ejemplo de reporte de defecto",
+      modulo: "Módulo",
+      prioridad: "Prioridad",
+      severidad: "Severidad",
+      entorno: "Entorno",
+      precondiciones: "Precondiciones",
+      pasos: "Pasos",
+      pasosParaReproducir: "Pasos para reproducir",
+      resultadoEsperado: "Resultado esperado",
+      resultadoObtenido: "Resultado obtenido",
+      impacto: "Impacto",
+      evidencia: "Evidencia adjunta",
+      derivoEn: "Derivó en",
+    },
+    formacion: {
+      educacion: "Educación",
+      certificaciones: "Certificados",
+      idiomas: "Idiomas",
+      intereses: "Intereses",
+      proyectoFinal: "Proyecto final de carrera",
+    },
+    contacto: {
+      disponible:
+        "Estoy abierto a puestos y proyectos de ingeniería de software. Si tienes uno en mente, escríbeme.",
+      noDisponible: "Si quieres conversar sobre software, escríbeme.",
+      escribirme: "Escribirme",
+      email: "Correo",
+      telefono: "Teléfono",
+    },
+    noEncontrado: {
+      codigo: "Error 404",
+      titulo: "Página no encontrada",
+      texto:
+        "Esta dirección no existe. Puede que el enlace esté mal escrito o que la página ya no esté.",
+      volver: "Volver al inicio",
+    },
   },
 
   cv: {
     tituloPagina: "Currículum",
-    descripcionPagina: "Currículum de Oliver Infante, Ingeniero QA.",
-    perfil: "Perfil",
-    competencias: "Competencias",
-    experiencia: "Experiencia",
-    proyectos: "Proyectos",
-    educacion: "Educación",
-    certificaciones: "Certificaciones e idiomas",
+    descripcionPagina: "Currículum de Oliver Infante, ingeniero de software.",
+    titular: "Ingeniero de Software · QA e IA aplicada",
+    resumen:
+      "Ingeniero de software, Magna Cum Laude del INTEC. Desarrollo aplicaciones web, móviles y de escritorio, las pruebo y uso inteligencia artificial donde resuelve algo concreto. Abierto a cualquier puesto de ingeniería de software.",
+    etiquetas: {
+      resumen: "Resumen",
+      experiencia: "Experiencia",
+      proyectos: "Proyectos",
+      habilidades: "Habilidades",
+      educacion: "Educación",
+      proyectoFinal: "Proyecto final",
+      certificaciones: "Certificados",
+      idiomas: "Idiomas",
+    },
     descargarPdf: "Descargar PDF",
     volver: "← Portafolio",
     archivoPdf: "Oliver_Infante_CV_ES.pdf",

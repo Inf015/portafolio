@@ -7,8 +7,8 @@
  * desincronizarse de los datos por construcción.
  *
  * Y por qué un navegador y no una librería de PDF: así el documento sale exactamente
- * igual que la página, reutilizando el CSS de impresión —el `@page`, el papel a sangre,
- * la agrupación de títulos con su primera entrada—. Con una librería habría que mantener
+ * igual que la página, reutilizando el CSS de impresión de
+ * `cv.css` —el `@page`, la banda a sangre, los cortes de página—. Con una librería habría que mantener
  * el diseño dos veces.
  */
 
@@ -91,7 +91,7 @@ async function generarPdf(idioma: Idioma, origen: string) {
 
     return await pagina.pdf({
       printBackground: true,
-      // Respeta el `@page { size: A4; margin: 14mm 15mm }` de globals.css en vez de
+      // Respeta el `@page` de `cv.css` (A4 y márgenes) en vez de
       // imponer un tamaño desde aquí: el papel se define en un solo sitio.
       preferCSSPageSize: true,
     });

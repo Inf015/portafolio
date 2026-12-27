@@ -1,0 +1,219 @@
+/*
+ * El CV: la página web y, con las reglas de impresión del final, el PDF.
+ *
+ * Todo cuelga de `.cv`: Next puede dejar esta hoja cargada al navegar a otra página, y
+ * así no le cambia nada a las demás. Las medidas van en `em` sobre el tamaño de `.cv`,
+ * nunca por debajo de 1em: 16px en pantalla y 10pt en papel son el mínimo.
+ */
+
+.cv {
+  --margen: max(1.25rem, calc((100% - 50rem) / 2));
+  min-height: 100vh;
+  background: #fff;
+  color: var(--color-tinta);
+  font-family: var(--fuente-cuerpo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.cv a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.cv a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cv :focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Cabecera: una banda plana de lado a lado, con el texto alineado a la columna. */
+.cv-banda {
+  background: var(--color-hielo);
+  padding: 1.25rem var(--margen) 1.75rem;
+}
+
+.cv-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.cv-controles a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.cv-controles .cv-descargar {
+  margin-left: auto;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--color-tinta);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cv h1,
+.cv h2,
+.cv-titular {
+  font-family: var(--fuente-display), ui-sans-serif, system-ui, sans-serif;
+}
+
+.cv h1 {
+  font-size: clamp(3.25rem, 11vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.cv-titular {
+  margin-top: 0.3em;
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cv-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4em;
+  row-gap: 0.15em;
+  margin-top: 0.15em;
+  list-style: none;
+}
+
+.cv-titular + .cv-contacto {
+  margin-top: 0.7em;
+}
+
+.cv-cuerpo {
+  padding: 0.5rem var(--margen) 3rem;
+}
+
+.cv h2 {
+  margin: 1.1em 0 0.35em;
+  padding-bottom: 0.08em;
+  border-bottom: 1.5px solid var(--color-tinta);
+  font-size: 1.55em;
+  font-weight: 800;
+  line-height: 1.15;
+  break-after: avoid;
+}
+
+.cv h3 {
+  font-size: 1em;
+  font-weight: 800;
+  break-after: avoid;
+}
+
+.cv article + article {
+  margin-top: 0.55em;
+}
+
+.cv-logros {
+  margin-top: 0.15em;
+  padding-left: 1.15em;
+  list-style: disc;
+}
+
+/* Título y dato en la misma línea, seguidos: se leen y se extraen en ese orden. */
+.cv-entrada h3,
+.cv-entrada h3 + p {
+  display: inline;
+}
+
+@media print {
+  /*
+   * Página con nombre: el `@page` solo afecta a quien la pide, o sea al CV. Sin margen
+   * a los lados, para que la banda llegue a los bordes del papel; la primera hoja
+   * tampoco lo lleva arriba.
+   */
+  @page cv {
+    size: A4;
+    margin: 9mm 0;
+  }
+
+  @page cv:first {
+    margin-top: 0;
+  }
+
+  html:has(.cv) {
+    page: cv;
+  }
+
+  html:has(.cv),
+  html:has(.cv) body {
+    background: #fff;
+  }
+
+  .cv {
+    --margen: 13mm;
+    min-height: 0;
+    font-size: 10pt;
+    line-height: 1.32;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-banda {
+    padding-block: 7mm 4mm;
+  }
+
+  .cv-controles {
+    display: none;
+  }
+
+  .cv h1 {
+    font-size: 36pt;
+  }
+
+  .cv-cuerpo {
+    padding-block: 0;
+  }
+
+  .cv h2 {
+    margin: 0.7em 0 0.25em;
+    font-size: 1.4em;
+  }
+
+  .cv-titular {
+    margin-top: 0.15em;
+  }
+
+  .cv-contacto {
+    margin-top: 0;
+  }
+
+  .cv-titular + .cv-contacto {
+    margin-top: 0.35em;
+  }
+
+  .cv article + article {
+    margin-top: 0.3em;
+  }
+
+  .cv a {
+    text-decoration: none;
+  }
+
+  .cv article,
+  .cv li,
+  .cv-bloque {
+    break-inside: avoid;
+  }
+
+  .cv p {
+    orphans: 3;
+    widows: 3;
+  }
+}

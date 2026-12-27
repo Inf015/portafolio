@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/Inf015/portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Inf015/portafolio/actions/workflows/ci.yml)
 
-Personal portfolio of Oliver Infante, QA Engineer. Built with Next.js 16 (App Router),
-React 19 and Tailwind CSS v4. It is fully bilingual — Spanish and English — and uses no
-database: all the content lives in two files.
+Personal portfolio of Oliver Infante, software engineer with a focus on QA and applied AI.
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4. It is fully bilingual —
+Spanish and English — and uses no database: all the content lives in two files.
 
 The pages are static, except the route that generates the CV as a PDF, which needs to run
 on the server.
@@ -33,12 +33,17 @@ slash, or a block copied from `es.ts` and left untranslated.
 
 **Smoke** (`tests/humo/`) — against a running site, for what only exists once everything is
 assembled: language resolution from `Accept-Language` including quality factors, the legacy
-redirects, `hreflang`, the share image, the security headers, the custom 404, and the PDF
-actually coming back as a PDF and not as a 200 with an empty body.
+redirects, `hreflang`, the share image, the project pages and their 404, the sitemap, the
+security headers, the custom 404, and the PDF actually coming back as a PDF and not as a 200
+with an empty body.
 
 ```bash
-npm run build && npm start
+npm run build && npm start   # listens on port 3000 by default
 npm run test:humo
+
+# on another port, start the server there and point BASE at it
+npx next start -p 4310
+BASE=http://localhost:4310 npm run test:humo
 
 # or against production
 BASE=https://www.oliver-infante.dev npm run test:humo
@@ -48,7 +53,8 @@ Every failure these cover is one that actually happened while building this site
 
 ## The site is in two languages
 
-Spanish and English, both complete: the portfolio, the CV, down to the button labels.
+Spanish and English, both complete: the portfolio, the project pages, the CV, down to the
+button labels.
 
 Anyone landing on the root is sent to one or the other based on their browser's
 `Accept-Language`. If they pick a language by hand in the menu switcher, that choice is
@@ -57,8 +63,9 @@ stored in a cookie and overrides the browser setting on later visits.
 | Route | What it is |
 | --- | --- |
 | `/` | Redirects to `/es` or `/en` based on the browser |
-| `/es`, `/en` | Portfolio |
-| `/es/cv`, `/en/cv` | CV |
+| `/es`, `/en` | Portfolio: the featured projects, all projects, experience, skills, education, contact |
+| `/es/proyectos/[slug]`, `/en/proyectos/[slug]` | Case page for each project; unknown slugs return 404 |
+| `/es/cv`, `/en/cv` | CV (`noindex`, left out of the sitemap) |
 | `/es/cv/pdf`, `/en/cv/pdf` | The CV as a PDF, generated on demand |
 
 The detection logic lives in `src/proxy.ts`.
@@ -75,28 +82,54 @@ when you change content in one, mirror it in the other.
 
 | What you want to change | Where |
 | --- | --- |
-| Title, pitch, location | root of `es.ts` / `en.ts` |
+| Title, headline, location | root of `es.ts` / `en.ts` (`titulo`, `titular`, `ubicacion`) |
 | "Profile" paragraphs | `sobreMi` |
 | Section titles and standfirsts | `secciones` |
-| The dark block (track ↔ software) | `paralelo` and `lema` |
-| Front-page figures | `metricas` |
-| The work cycle | `flujoTrabajo` |
+| How I work | `flujoTrabajo` |
 | The documentation samples | `casoDePrueba` and `reporteDefecto` |
 | Skills by category | `habilidades` |
 | Jobs | `experiencia` |
-| Cases / projects | `proyectos` |
+| Projects | `proyectos` |
 | Education, certifications, languages | `educacion`, `certificaciones`, `idiomas` |
 | "Outside the code" section | `intereses` |
 | Button text, labels and captions | `ui` |
 | Labels specific to the CV | `cv` |
 
 **What doesn't get translated lives in `src/data/comun.ts`**: name, email, LinkedIn,
-GitHub, the "Available" badge and the image files with their dimensions. They're there so
-you don't have to change them in two places. The alt text and caption of each figure *are*
-translated, and live under `figuras` inside each language.
+GitHub, the "Available" badge, the image files with their dimensions (`imagenes`), the
+canonical domain, and the test figures (below). They're there so you don't have to change
+them in two places. The alt text and caption of each figure *are* translated, and live
+under `figuras` inside each language.
 
 > The codebase is written in Spanish — identifiers, comments and data keys. That's
 > deliberate and consistent; only the documentation is in English.
+
+### Adding a project
+
+1. **Image**: put the screenshot in `public/capturas/` and add an entry to `imagenes` in
+   `src/data/comun.ts` with its path, width and height. The dimensions drive the layout, so
+   they must match the file.
+2. **Colours**: add the slug to `temas` in `src/data/temas.ts`, choosing one of the palette
+   colours (`paleta`). `Record<Slug, Tema>` makes the build fail if one is missing.
+3. **Slug**: add it to the `Slug` union in `src/data/tipos.ts`.
+4. **Content**: add the same project to `proyectos` in both `es.ts` and `en.ts`, with the same
+   slug and in the same order. Set `nivel` (`destacado` shows in the front page switcher,
+   `secundario` and `lista` only in the index), `categorias`, and `caso` (`hice` with 2 to 4
+   items; `problema`, `verifique` and `resultado` are optional and omitted when there is no
+   fact to back them).
+5. **Check**: `npm test` verifies that the figures exist, that both languages match, and that
+   a project's `cifra` agrees with the measured test count. Then `npm run build` and
+   `npm run test:humo` (see above) cover the new pages and the sitemap.
+
+### Changing the test figures
+
+The number of automated tests per project is measured, not written by hand.
+
+1. Re-run the suites in each project and count the tests that actually run.
+2. Update `ejecucion` in `src/data/comun.ts`: the dates (`desde`, `fecha`) and each suite's
+   `pruebas` count.
+3. Nothing else. The texts ask for the figures with `cifraDe(...)`, and a project's `cifra`
+   must match the same source. The unit tests fail if they drift apart.
 
 ### The phone number
 
@@ -145,21 +178,29 @@ download it gets the new version.
 ```
 src/
 ├── app/
-│   ├── [idioma]/       # the language segment wraps the whole site
-│   │   ├── layout.tsx  # root layout: <html lang>, fonts, metadata, SEO
-│   │   ├── page.tsx    # the order of the portfolio sections
-│   │   ├── cv/page.tsx # the CV
-│   │   └── cv/pdf/     # route that returns the PDF
-│   ├── icon.tsx        # generated favicon
-│   └── globals.css     # theme (paper, ink, typography, animations)
-├── proxy.ts            # language detection and legacy routes
-├── components/         # one section per file
-├── lib/cv-pdf.ts       # PDF rendering with headless Chromium
+│   ├── [idioma]/             # the language segment wraps the whole site
+│   │   ├── layout.tsx        # root layout: <html lang>, fonts, metadata, SEO
+│   │   ├── page.tsx          # the order of the portfolio sections
+│   │   ├── proyectos/[slug]/ # case page for each project
+│   │   ├── cv/page.tsx       # the CV
+│   │   └── cv/pdf/           # route that returns the PDF
+│   ├── sitemap.ts            # portfolio and project URLs, with language alternates
+│   ├── robots.ts
+│   ├── icon.tsx              # generated favicon
+│   └── globals.css           # theme (colour per block, typography, animations)
+├── proxy.ts                  # language detection and legacy routes
+├── components/               # one section per file; Escenario is the front-page switcher
+├── lib/cv-pdf.ts             # PDF rendering with headless Chromium
 └── data/
-    ├── tipos.ts        # the shape of the content; forces both languages to line up
-    ├── es.ts, en.ts    # ← all the text
-    ├── comun.ts        # what doesn't get translated
-    └── contenido.ts    # entry point and languages
+    ├── tipos.ts              # the shape of the content; forces both languages to line up
+    ├── es.ts, en.ts          # ← all the text
+    ├── comun.ts              # what doesn't get translated, image sizes, test figures
+    ├── temas.ts              # the palette and the colour of each project
+    └── contenido.ts          # entry point, languages and routes
+
+tests/
+├── unidad/                   # content integrity (vitest, no server)
+└── humo/                     # smoke tests against a running site
 ```
 
 > The root layout lives at `app/[idioma]/layout.tsx` and **there is no `app/layout.tsx`**.
@@ -169,25 +210,19 @@ src/
 
 ## Design notes
 
-The site is a **night track**: deep blue-black, one blue for the telemetry trace, and the
-three colors of a drag-strip starting tree (amber, green, red) used as test status. Two
-worlds in one page — motorsport and software testing — held together by one method:
-measure, diagnose, adjust, repeat.
+"En uso" (in use): one solid colour per screen, with the colour of the screen chosen for
+each project. Real captures are shown large, and the projects are switched from a
+console-style selector at the bottom of the front page (click, arrow keys, buttons or swipe;
+the URL hash follows it, and without JavaScript every screen is stacked).
 
-- **Typography**: Chakra Petch (headings and data) and Inter Tight (running text). IBM Plex
-  stays loaded for the CV, which is still a printed document.
-- **Color**: tokens in `globals.css` (`noche`, `panel`, `texto`, `traza`, `carril`, `verde`,
-  `ambar`, `rojo`). They are separate from the old paper tokens on purpose: **the CV page
-  and its PDF stay light** and keep using the old ones.
-- **The memorable piece** is the trace (`Traza.tsx`): cumulative tests suite by suite,
-  ending at a checkered flag. Its numbers come from a single source, `ejecucion` in
-  `data/comun.ts` — update it when the suites are re-run. A unit test fails if the
-  per-project figures in the content stop adding up to that total.
-- **Two lanes** (`Carriles.tsx`): the same four checkpoints run in code and on the track.
-- **Accessibility**: skip-to-content link, visible focus, semantic HTML and respect for
-  `prefers-reduced-motion` (the start-tree animation and the trace drawing both stop).
-- **Mobile**: the trace swaps its in-chart labels for a list; lanes stack, each cell
-  labelled with its checkpoint.
+- **Typography**: Sofia Sans Extra Condensed for the display type and Sofia Sans for running
+  text, both loaded with `next/font` in `app/[idioma]/layout.tsx`.
+- **Colour**: the palette in `src/data/temas.ts`; each block sets its own background and
+  ink through CSS variables.
+- **Accessibility**: skip-to-content link, visible focus, semantic HTML, and respect for
+  `prefers-reduced-motion` (transitions are switched off).
+- **Mobile**: the Franky capture uses a phone crop under 1024px, loaded with `<picture>` so
+  only one of the two images is downloaded.
 - **The CV and the 404** are the only pages outside `.sitio`.
 
 ### A trap worth remembering

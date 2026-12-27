@@ -1,42 +1,33 @@
 import { notFound } from "next/navigation";
+import { CabeceraSitio } from "@/components/CabeceraSitio";
 import { ComoTrabajo } from "@/components/ComoTrabajo";
-import { Contacto, Footer } from "@/components/Contacto";
+import { Contacto, Pie } from "@/components/Contacto";
 import { Experiencia } from "@/components/Experiencia";
 import { Formacion } from "@/components/Formacion";
 import { Habilidades } from "@/components/Habilidades";
-import { Hero } from "@/components/Hero";
-import { Intereses } from "@/components/Intereses";
-import { Nav } from "@/components/Nav";
+import { Portada } from "@/components/Portada";
 import { Proyectos } from "@/components/Proyectos";
-import { SobreMi } from "@/components/SobreMi";
-import { Traza } from "@/components/Traza";
 import { esIdioma } from "@/data/contenido";
+import { jsonSeguro, persona } from "@/lib/persona";
 
-export default async function Inicio({
-  params,
-}: {
-  params: Promise<{ idioma: string }>;
-}) {
+export default async function Inicio({ params }: { params: Promise<{ idioma: string }> }) {
   const { idioma } = await params;
   if (!esIdioma(idioma)) notFound();
 
   return (
     <div className="sitio">
-      <Nav idioma={idioma} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonSeguro(persona(idioma)) }} />
+      <CabeceraSitio idioma={idioma} />
       <main id="contenido">
-        <Hero idioma={idioma} />
-        <Traza idioma={idioma} />
-        <SobreMi idioma={idioma} />
+        <Portada idioma={idioma} />
+        <Proyectos idioma={idioma} />
+        <Experiencia idioma={idioma} />
         <Habilidades idioma={idioma} />
         <ComoTrabajo idioma={idioma} />
-        <Experiencia idioma={idioma} />
-        <Proyectos idioma={idioma} />
         <Formacion idioma={idioma} />
-        <Intereses idioma={idioma} />
         <Contacto idioma={idioma} />
       </main>
-      <Footer idioma={idioma} />
+      <Pie idioma={idioma} />
     </div>
   );
-
 }
