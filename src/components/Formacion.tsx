@@ -1,75 +1,61 @@
-import { contenido, type Idioma } from "@/data/contenido";
-import { Revelar } from "./Revelar";
-import { Seccion } from "./Seccion";
-
-function Bloque({
-  titulo,
-  retraso,
-  children,
-}: {
-  titulo: string;
-  retraso: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <Revelar retraso={retraso} className="h-full">
-      <div className="h-full border border-borde-2 bg-panel p-6">
-        <h3 className="font-display text-[13.5px] font-semibold text-traza">{titulo}</h3>
-        <div className="mt-4">{children}</div>
-      </div>
-    </Revelar>
-  );
-}
+import Link from "next/link";
+import { contenido, rutas, type Idioma } from "@/data/contenido";
+import { paleta, variables } from "@/data/temas";
 
 export function Formacion({ idioma }: { idioma: Idioma }) {
   const c = contenido[idioma];
+  const e = c.educacion;
+  const t = c.ui.formacion;
 
   return (
-    <Seccion id="formacion" {...c.secciones.formacion}>
-      <div className="grid gap-5 lg:grid-cols-3">
-        <Bloque titulo={c.ui.educacion} retraso={0}>
-          <h4 className="font-display text-[1.3rem] font-bold leading-tight tracking-[-0.01em] text-texto">
-            {c.educacion.titulo}
-          </h4>
-          {c.educacion.distincion && (
-            <span className="mt-2 inline-block border border-verde px-2.5 py-0.5 font-display text-[13px] font-semibold text-verde">
-              {c.educacion.distincion}
-            </span>
-          )}
-          <p className="mt-3 text-[16px] text-[#c3cee0]">{c.educacion.institucion}</p>
-          <p className="mt-1 font-display text-[14.5px] tabular-nums text-tenue">
-            {c.educacion.periodo}
-          </p>
-        </Bloque>
-
-        <Bloque titulo={c.ui.certificaciones} retraso={70}>
-          <ul className="space-y-4">
-            {c.certificaciones.map((cert) => (
-              <li key={cert.nombre}>
-                <p className="font-display text-[1.15rem] font-bold leading-tight text-texto">
-                  {cert.nombre}
-                </p>
-                <span className="mt-1.5 inline-block border border-ambar px-2.5 py-0.5 font-display text-[13px] font-semibold text-ambar">
-                  {cert.estado} · {cert.anio}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Bloque>
-
-        <Bloque titulo={c.ui.idiomasEtiqueta} retraso={140}>
-          <ul className="space-y-3.5">
-            {c.idiomas.map((item) => (
-              <li key={item.idioma}>
-                <p className="font-display text-[1.15rem] font-bold leading-tight text-texto">
-                  {item.idioma}
-                </p>
-                <p className="mt-0.5 text-[15px] leading-relaxed text-tenue">{item.nivel}</p>
-              </li>
-            ))}
-          </ul>
-        </Bloque>
+    <section id="formacion" className="seccion" style={variables(paleta.hielo)}>
+      <div className="contenedor">
+        <h2 className="titulo-seccion">{c.secciones.formacion.titulo}</h2>
+        <div className="formacion">
+          <div>
+            <h3>{t.educacion}</h3>
+            <p className="destacada">{e.titulo}</p>
+            <p>
+              {e.institucion}, {e.periodo}.{e.distincion && ` ${e.distincion}.`}
+            </p>
+            <p>
+              {t.proyectoFinal}:{" "}
+              <Link href={rutas.proyecto(idioma, e.proyectoFinal.slug)}>{e.proyectoFinal.nombre}</Link>.{" "}
+              {e.proyectoFinal.detalle}
+            </p>
+          </div>
+          <div>
+            <h3>{t.certificaciones}</h3>
+            <ul>
+              {c.certificaciones.map((x) => (
+                <li key={x.nombre}>
+                  <strong>{x.nombre}</strong>
+                  <span>
+                    {[x.emisor, x.estado, x.anio].filter(Boolean).join(", ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>{t.idiomas}</h3>
+            <ul>
+              {c.idiomas.map((x) => (
+                <li key={x.idioma}>
+                  <strong>{x.idioma}</strong>
+                  <span>{x.nivel}</span>
+                </li>
+              ))}
+            </ul>
+            <h3>{t.intereses}</h3>
+            <ul>
+              {c.intereses.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-    </Seccion>
+    </section>
   );
 }

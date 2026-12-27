@@ -1,0 +1,171 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CabeceraSitio } from "@/components/CabeceraSitio";
+import { CapturaSegunPantalla } from "@/components/CapturaSegunPantalla";
+import { Pie } from "@/components/Contacto";
+import { imagenes, perfil } from "@/data/comun";
+import { contenido, esIdioma, IDIOMAS, proyectoConVecinos, rutas } from "@/data/contenido";
+import { temas, variables } from "@/data/temas";
+
+type Props = { params: Promise<{ idioma: string; slug: string }> };
+
+export function generateStaticParams() {
+  return IDIOMAS.flatMap((idioma) =>
+    contenido[idioma].proyectos.map((p) => ({ idioma, slug: p.slug })),
+  );
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { idioma, slug } = await params;
+  if (!esIdioma(idioma)) return {};
+  const encontrado = proyectoConVecinos(idioma, slug);
+  if (!encontrado) return {};
+
+  const p = encontrado.proyecto;
+  const url = rutas.proyecto(idioma, p.slug);
+  const titulo = `${p.nombre}: ${p.frase}`;
+  return {
+    title: p.nombre,
+    description: p.resumen,
+    alternates: {
+      canonical: url,
+      languages: { es: rutas.proyecto("es", p.slug), en: rutas.proyecto("en", p.slug) },
+    },
+    openGraph: {
+      type: "article",
+      locale: idioma === "es" ? "es_DO" : "en_US",
+      url,
+      title: titulo,
+      description: p.resumen,
+      siteName: perfil.nombre,
+      // Declarar `openGraph` aquí pisa la imagen heredada del segmento del idioma.
+      images: [{ url: `/${idioma}/opengraph-image`, width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image", title: titulo, description: p.resumen },
+  };
+}
+
+export default async function Caso({ params }: Props) {
+  const { idioma, slug } = await params;
+  if (!esIdioma(idioma)) notFound();
+  const encontrado = proyectoConVecinos(idioma, slug);
+  if (!encontrado) notFound();
+
+  const { proyecto: p, anterior, siguiente } = encontrado;
+  const c = contenido[idioma];
+  const t = c.ui.caso;
+  const tema = temas[p.slug];
+
+  const bloques = [
+    [t.problema, p.caso.problema && <p>{p.caso.problema}</p>],
+    [
+      t.hice,
+      <ul className="vinetas" key="hice">
+        {p.caso.hice.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>,
+    ],
+    [t.verifique, p.caso.verifique && <p>{p.caso.verifique}</p>],
+    [t.resultado, p.caso.resultado && <p>{p.caso.resultado}</p>],
+  ] as const;
+
+  return (
+    <div className="sitio" style={{ "--cab-tinta": tema.tinta } as React.CSSProperties}>
+      <CabeceraSitio idioma={idioma} />
+      <main id="contenido">
+        <article className="seccion caso" style={variables(tema)}>
+          <div className="contenedor">
+            <p>
+              <Link href={`${rutas.inicio(idioma)}#proyectos`} className="volver">
+                {t.volver}
+              </Link>
+            </p>
+            <h1>{p.nombre}</h1>
+            <p className="frase">{p.frase}</p>
+            <p className="caso-resumen">{p.resumen}</p>
+
+            {p.figuras && (
+              <div className="galeria">
+                {p.figuras.map((f, i) => {
+                  const img = imagenes[f.recurso];
+                  const a = img.ancho / img.alto;
+                  return (
+                    <figure
+                      key={f.recurso}
+                      style={{
+                        flex: `${a} 1 ${Math.round(a * 300)}px`,
+                        maxWidth: `min(100%, ${img.ancho}px, calc(80svh * ${a}))`,
+                      }}
+                    >
+                      <CapturaSegunPantalla
+                        recurso={f.recurso}
+                        alt={f.alt}
+                        sizes="(min-width: 1024px) 70vw, 100vw"
+                        prioritaria={i === 0}
+                        className={img.src.endsWith(".png") ? "sin-marco" : undefined}
+                      />
+                      <figcaption>{f.pie}</figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="caso-cuerpo">
+              <div>
+                {bloques.map(
+                  ([titulo, cuerpo]) =>
+                    cuerpo && (
+                      <section key={titulo} className="bloque">
+                        <h2>{titulo}</h2>
+                        {cuerpo}
+                      </section>
+                    ),
+                )}
+              </div>
+              <aside>
+                <dl>
+                  <dt>{t.rol}</dt>
+                  <dd>{p.rol}</dd>
+                  <dt>{t.tecnologias}</dt>
+                  <dd>{p.tags.join(", ")}.</dd>
+                </dl>
+                {p.estado && <p>{p.estado}.</p>}
+                {p.cifra && (
+                  <p className="cifra">
+                    {p.cifra.valor} {p.cifra.nota}.
+                  </p>
+                )}
+                {p.enlace && (
+                  <p>
+                    <a href={p.enlace} className="boton boton-lleno" target="_blank" rel="noopener noreferrer">
+                      {t.verProyecto}
+                    </a>
+                  </p>
+                )}
+              </aside>
+            </div>
+          </div>
+        </article>
+
+        <nav className="vecinos" aria-label={c.secciones.proyectos.titulo}>
+          {[
+            [t.anterior, anterior],
+            [t.siguiente, siguiente],
+          ].map(([rotulo, vecino]) => {
+            const v = vecino as typeof p;
+            return (
+              <Link key={rotulo as string} href={rutas.proyecto(idioma, v.slug)} style={variables(temas[v.slug])}>
+                <span>{rotulo as string}</span>
+                <strong>{v.nombre}</strong>
+              </Link>
+            );
+          })}
+        </nav>
+      </main>
+      <Pie idioma={idioma} />
+    </div>
+  );
+}

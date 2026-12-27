@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { ejecucion, imagenes, totalAprobadas } from "@/data/comun";
-import { contenido, IDIOMAS, type Idioma } from "@/data/contenido";
+import { ejecucion, imagenes } from "@/data/comun";
+import {
+  contenido,
+  IDIOMAS,
+  proyectoConVecinos,
+  rutas,
+  type Idioma,
+} from "@/data/contenido";
 
 /**
  * El contenido está duplicado en dos idiomas a propósito, y el tipo `Contenido` obliga a
@@ -23,123 +29,163 @@ function cadenas(valor: unknown, ruta = ""): [string, string][] {
   return [];
 }
 
+const ORDEN = {
+  destacado: ["ing-pista-ai", "franky", "gestor", "kepubli"],
+  secundario: ["la-infanteria", "delta", "focused", "facturacion"],
+  lista: ["botqa", "tinta-de-luna", "tienda-y-demos"],
+};
+
 describe.each(IDIOMAS)("contenido en %s", (idioma: Idioma) => {
   const c = contenido[idioma];
+  const textos = cadenas(c);
 
   it("no tiene ningún texto vacío ni en blanco", () => {
-    const vacias = cadenas(c)
+    const vacias = textos
       .filter(([, texto]) => texto.trim() === "")
       .map(([ruta]) => ruta);
     expect(vacias).toEqual([]);
   });
 
   it("no tiene marcadores de plantilla sin sustituir", () => {
-    // Son legítimos en las cadenas que el componente rellena; cualquier otro marcador
-    // es un olvido.
-    const permitidos = new Set([
-      "ui.revision",
-      "ui.finDelDocumento",
-      "traza.contexto",
-      "traza.aria",
-    ]);
-    const sospechosas = cadenas(c)
-      .filter(([ruta, texto]) => /\{\w+\}/.test(texto) && !permitidos.has(ruta))
+    const sospechosas = textos
+      .filter(([, texto]) => /\{\w+\}/.test(texto))
       .map(([ruta]) => ruta);
     expect(sospechosas).toEqual([]);
   });
 
-  it("cada figura apunta a una imagen que existe", () => {
-    const claves = new Set(Object.keys(imagenes));
-    const todas = [
-      ...Object.values(c.figuras),
-      ...c.proyectos.flatMap((p) => p.figuras ?? []),
-    ];
-    for (const figura of todas) {
-      expect(claves, `figura desconocida: ${figura.recurso}`).toContain(
-        figura.recurso,
-      );
+  it("ordena los proyectos por importancia, con su nivel", () => {
+    const esperado = Object.entries(ORDEN).flatMap(([nivel, slugs]) =>
+      slugs.map((slug) => `${nivel}:${slug}`),
+    );
+    expect(c.proyectos.map((p) => `${p.nivel}:${p.slug}`)).toEqual(esperado);
+  });
+
+  it("no repite slugs ni nombres", () => {
+    for (const clave of ["slug", "nombre"] as const) {
+      const valores = c.proyectos.map((p) => p[clave]);
+      expect(valores).toEqual([...new Set(valores)]);
     }
   });
 
-  it("no repite proyectos", () => {
-    const nombres = c.proyectos.map((p) => p.nombre);
+  it("la frase de cada proyecto cabe en 70 caracteres", () => {
+    for (const p of c.proyectos) {
+      expect(p.frase.length, p.slug).toBeLessThanOrEqual(70);
+    }
+  });
+
+  it("el resumen de cada proyecto tiene como mucho dos oraciones", () => {
+    for (const p of c.proyectos) {
+      const oraciones = p.resumen.split(/(?<=[.!?])\s+/);
+      expect(oraciones.length, p.slug).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it("cada caso cuenta de dos a cuatro cosas hechas", () => {
+    for (const p of c.proyectos) {
+      expect(p.caso.hice.length, p.slug).toBeGreaterThanOrEqual(2);
+      expect(p.caso.hice.length, p.slug).toBeLessThanOrEqual(4);
+      expect(p.categorias.length, p.slug).toBeGreaterThan(0);
+    }
+  });
+
+  it("no repite ningún idioma", () => {
+    const nombres = c.idiomas.map((i) => i.idioma);
     expect(nombres).toEqual([...new Set(nombres)]);
   });
 
-  it("no repite números de figura", () => {
-    const numeros = [
-      ...Object.values(c.figuras),
-      ...c.proyectos.flatMap((p) => p.figuras ?? []),
-    ].map((f) => f.numero);
-    expect(new Set(numeros).size).toBe(numeros.length);
+  it("los destacados dicen en el CV qué se construyó, en 115 caracteres", () => {
+    for (const p of c.proyectos.filter((x) => x.nivel === "destacado")) {
+      expect(p.lineaCv, p.slug).toBeDefined();
+      expect(p.lineaCv!.length, p.slug).toBeLessThanOrEqual(115);
+    }
+  });
+
+  it("Focused es proyecto final de carrera, no experiencia", () => {
+    expect(JSON.stringify(c.experiencia)).not.toMatch(/focused/i);
+    expect(c.educacion.proyectoFinal.slug).toBe("focused");
+  });
+
+  it("no menciona los proyectos retirados", () => {
+    const todo = JSON.stringify([c, ejecucion]);
+    expect(todo).not.toMatch(/colorado|gastos de la casa|household expenses/i);
+  });
+
+  it("no publica nada de la infraestructura privada", () => {
+    const prohibido =
+      /\b\d{1,3}(\.\d{1,3}){3}\b/i;
+    const fugas = textos
+      .filter(([, texto]) => prohibido.test(texto))
+      .map(([ruta]) => ruta);
+    expect(fugas).toEqual([]);
+  });
+
+  it("cada figura apunta a una imagen que existe", () => {
+    const claves = Object.keys(imagenes);
+    for (const figura of c.proyectos.flatMap((p) => p.figuras ?? [])) {
+      expect(claves).toContain(figura.recurso);
+    }
   });
 
   it("todos los enlaces de proyecto son https y sin barra final", () => {
-    for (const proyecto of c.proyectos) {
-      if (!proyecto.enlace) continue;
-      expect(proyecto.enlace, proyecto.nombre).toMatch(/^https:\/\//);
-      // El CV los muestra quitando el esquema; una barra final se vería como basura.
-      expect(proyecto.enlace.endsWith("/"), proyecto.nombre).toBe(false);
+    for (const p of c.proyectos) {
+      if (!p.enlace) continue;
+      expect(p.enlace, p.slug).toMatch(/^https:\/\//);
+      expect(p.enlace.endsWith("/"), p.slug).toBe(false);
     }
   });
 
   it("el CV cabe en el nombre de archivo que se descarga", () => {
     expect(c.cv.archivoPdf).toMatch(/^[A-Za-z0-9_.-]+\.pdf$/);
   });
+
+  it("los certificados no llevan año, salvo el ISTQB en progreso", () => {
+    const sinAnio = c.certificaciones.filter((x) => !x.nombre.startsWith("ISTQB"));
+    expect(sinAnio.map((x) => x.nombre)).toEqual([
+      "Git y GitHub",
+      "Python",
+      "C#",
+      "HTML5",
+      "Internet Security",
+    ].map((n) => (idioma === "en" && n === "Git y GitHub" ? "Git and GitHub" : n)));
+    expect(sinAnio.every((x) => x.anio === undefined)).toBe(true);
+    expect(c.certificaciones[0].nombre).toBe("ISTQB Foundation Level");
+  });
+
+  it("arma la ruta de cada caso y conoce a sus vecinos", () => {
+    expect(rutas.proyecto(idioma, "franky")).toBe(`/${idioma}/proyectos/franky`);
+    const primero = proyectoConVecinos(idioma, "ing-pista-ai");
+    expect(primero?.anterior.slug).toBe("tienda-y-demos");
+    expect(primero?.siguiente.slug).toBe("franky");
+    const ultimo = proyectoConVecinos(idioma, "tienda-y-demos");
+    expect(ultimo?.siguiente.slug).toBe("ing-pista-ai");
+    expect(proyectoConVecinos(idioma, "no-existe")).toBeUndefined();
+  });
 });
 
 describe("los dos idiomas van a la par", () => {
-  const [es, en] = [contenido.es, contenido.en];
+  const { es, en } = contenido;
 
-  it.each([
-    ["sobreMi", es.sobreMi.length, en.sobreMi.length],
-    ["metricas", es.metricas.length, en.metricas.length],
-    ["flujoTrabajo", es.flujoTrabajo.length, en.flujoTrabajo.length],
-    ["habilidades", es.habilidades.length, en.habilidades.length],
-    ["experiencia", es.experiencia.length, en.experiencia.length],
-    ["proyectos", es.proyectos.length, en.proyectos.length],
-    ["intereses", es.intereses.length, en.intereses.length],
-    ["idiomas", es.idiomas.length, en.idiomas.length],
-    ["certificaciones", es.certificaciones.length, en.certificaciones.length],
-  ])("%s tiene la misma cantidad de entradas", (_, cuantosEs, cuantosEn) => {
-    expect(cuantosEs).toBe(cuantosEn);
+  /** La forma: cada ruta del objeto, incluidos los índices de las listas. */
+  const forma = (valor: unknown) => cadenas(valor).map(([ruta]) => ruta);
+
+  it("tienen los mismos campos y la misma cantidad de entradas", () => {
+    expect(forma(en)).toEqual(forma(es));
   });
 
-  it("los proyectos van en el mismo orden y con el mismo nombre", () => {
-    expect(en.proyectos.map((p) => p.nombre)).toEqual(
-      es.proyectos.map((p) => p.nombre),
-    );
-  });
-
-  it("los puestos van en el mismo orden y con la misma empresa", () => {
+  it("comparten slugs, niveles, categorías, enlaces, cifras e imágenes", () => {
+    const datos = (c: typeof es) =>
+      c.proyectos.map((p) => ({
+        slug: p.slug,
+        nivel: p.nivel,
+        categorias: p.categorias,
+        enlace: p.enlace,
+        cifra: p.cifra?.valor,
+        figuras: p.figuras?.map((f) => f.recurso),
+      }));
+    expect(datos(en)).toEqual(datos(es));
     expect(en.experiencia.map((p) => p.empresa)).toEqual(
       es.experiencia.map((p) => p.empresa),
     );
-  });
-
-  it("cada puesto lista los mismos logros en ambos idiomas", () => {
-    for (const [i, puesto] of es.experiencia.entries()) {
-      expect(en.experiencia[i].logros.length, puesto.empresa).toBe(
-        puesto.logros.length,
-      );
-    }
-  });
-
-  it("los enlaces de cada proyecto coinciden: son el mismo destino", () => {
-    for (const [i, proyecto] of es.proyectos.entries()) {
-      expect(en.proyectos[i].enlace, proyecto.nombre).toBe(proyecto.enlace);
-    }
-  });
-
-  it("comparten las mismas claves de imagen", () => {
-    const recursos = (c: typeof es) =>
-      [
-        ...Object.values(c.figuras),
-        ...c.proyectos.flatMap((p) => p.figuras ?? []),
-      ]
-        .map((f) => f.recurso)
-        .sort();
-    expect(recursos(en)).toEqual(recursos(es));
   });
 });
 
@@ -167,7 +213,8 @@ describe("la versión en inglés está realmente traducida", () => {
     "Tinta de Luna",
   ];
 
-  const RUTAS_EXENTAS = [/^lang$/, /^nombreIdioma$/, /^ui\.comillas\./];
+  // Los slugs son los mismos en los dos idiomas, aunque vengan del español.
+  const RUTAS_EXENTAS = [/^lang$/, /^nombreIdioma$/, /\.slug$/];
 
   it("no quedan frases en español", () => {
     const palabras =
@@ -186,36 +233,31 @@ describe("la versión en inglés está realmente traducida", () => {
 
     expect(sinTraducir).toEqual([]);
   });
-
-  it("usa comillas inglesas, no las españolas", () => {
-    expect(en.ui.comillas.abre).not.toBe("«");
-    expect(en.ui.comillas.cierra).not.toBe("»");
-  });
 });
 
+
 describe("las cifras de pruebas", () => {
-  const sumaDeProyectos = (idioma: Idioma) =>
-    contenido[idioma].proyectos.reduce(
-      (suma, p) => suma + Number(p.cifra?.valor.replace(/,/g, "") ?? 0),
-      0,
-    );
+  /** Qué suites respaldan la cifra de cada proyecto. */
+  const SUITES: Record<string, string[]> = {
+    franky: ["Franky", "Panel"],
+    kepubli: ["Kepubli"],
+    "la-infanteria": ["La Infantería"],
+    delta: ["Delta"],
+    facturacion: ["Facturación"],
+    botqa: ["botqa"],
+    "tinta-de-luna": ["Tinta de Luna"],
+  };
 
-  it("el total es la suma de las suites, no un número escrito a mano", () => {
-    const suma = ejecucion.suites.reduce((acc, s) => acc + s.pruebas, 0);
-    expect(totalAprobadas).toBe(suma);
-  });
-
-  it.each(IDIOMAS)(
-    "las cifras por caso suman el total de la ejecución (%s)",
-    (idioma: Idioma) => {
-      expect(sumaDeProyectos(idioma)).toBe(totalAprobadas);
-    },
-  );
-
-  it("ambos idiomas muestran la misma cifra en cada caso", () => {
-    const valores = (idioma: Idioma) =>
-      contenido[idioma].proyectos.map((p) => p.cifra?.valor ?? null);
-    expect(valores("en")).toEqual(valores("es"));
+  it.each(IDIOMAS)("cada cifra sale de la ejecución (%s)", (idioma: Idioma) => {
+    for (const p of contenido[idioma].proyectos) {
+      const nombres = SUITES[p.slug];
+      const suma = ejecucion.suites
+        .filter((s) => nombres?.includes(s.nombre))
+        .reduce((acc, s) => acc + s.pruebas, 0);
+      expect(p.cifra?.valor, p.slug).toBe(
+        nombres ? new Intl.NumberFormat("en-US").format(suma) : undefined,
+      );
+    }
   });
 
   it("no hay suites repetidas ni con conteo no positivo", () => {
@@ -225,12 +267,4 @@ describe("las cifras de pruebas", () => {
       expect(suite.pruebas, suite.nombre).toBeGreaterThan(0);
     }
   });
-
-  it.each(IDIOMAS)(
-    "la primera métrica del sitio es el total de la ejecución (%s)",
-    (idioma: Idioma) => {
-      const total = new Intl.NumberFormat("en-US").format(totalAprobadas);
-      expect(contenido[idioma].metricas[0].valor).toBe(total);
-    },
-  );
 });

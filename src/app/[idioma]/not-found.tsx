@@ -1,34 +1,25 @@
 import Link from "next/link";
 import { contenido, IDIOMA_POR_DEFECTO, rutas } from "@/data/contenido";
+import { paleta, variables } from "@/data/temas";
 
 /*
- * La 404 no recibe los parámetros de la ruta —Next la renderiza fuera del segmento que
- * falló—, así que no puede saber el idioma. Se sirve en el idioma por defecto, con el
- * enlace de vuelta al inicio, donde el proxy vuelve a decidir según el navegador.
+ * La 404 no recibe los parámetros de la ruta, así que no puede saber el idioma. Se sirve
+ * en el idioma por defecto; al volver al inicio el proxy decide otra vez.
  */
 export default function NoEncontrado() {
-  const c = contenido[IDIOMA_POR_DEFECTO];
+  const t = contenido[IDIOMA_POR_DEFECTO].ui.noEncontrado;
 
   return (
     <div className="sitio">
-      <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-24 lg:px-10">
-        <p className="font-display text-[clamp(3.4rem,12vw,8.5rem)] font-bold leading-[0.85] tracking-[-0.05em] text-traza">
-          Error 404
-        </p>
-        <div className="mt-8 max-w-xl">
-          <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-texto sm:text-[2.5rem]">
-            {c.ui.noEncontradoTitulo}
-          </h1>
-          <p className="mt-3 text-pretty text-[17px] leading-relaxed text-tenue">
-            {c.ui.noEncontradoTexto}
-          </p>
-          <Link
-            href={rutas.inicio(IDIOMA_POR_DEFECTO)}
-            className="mt-8 inline-block border border-texto bg-texto px-6 py-3 font-display text-[15px] font-semibold text-noche transition-colors hover:border-verde hover:bg-verde"
-          >
-            {c.ui.volverAlInicio}
+      <main id="contenido" className="no-encontrado" style={variables(paleta.hielo)}>
+        <p className="no-encontrado-codigo">{t.codigo}</p>
+        <h1>{t.titulo}</h1>
+        <p>{t.texto}</p>
+        <p className="acciones">
+          <Link href={rutas.inicio(IDIOMA_POR_DEFECTO)} className="boton boton-lleno">
+            {t.volver}
           </Link>
-        </div>
+        </p>
       </main>
     </div>
   );

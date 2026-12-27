@@ -6,7 +6,7 @@
 import { en } from "./en";
 import { es } from "./es";
 import type { Idioma } from "./idiomas";
-import type { Contenido } from "./tipos";
+import type { Contenido, Slug } from "./tipos";
 
 export {
   esIdioma,
@@ -14,7 +14,14 @@ export {
   IDIOMAS,
   type Idioma,
 } from "./idiomas";
-export type { Contenido };
+export type {
+  Categoria,
+  Contenido,
+  Figura,
+  Nivel,
+  Proyecto,
+  Slug,
+} from "./tipos";
 
 export const contenido: Record<Idioma, Contenido> = { es, en };
 
@@ -23,11 +30,20 @@ export const rutas = {
   inicio: (idioma: Idioma) => `/${idioma}`,
   cv: (idioma: Idioma) => `/${idioma}/cv`,
   pdf: (idioma: Idioma) => `/${idioma}/cv/pdf`,
+  proyecto: (idioma: Idioma, slug: Slug) => `/${idioma}/proyectos/${slug}`,
 };
 
-/** Sustituye los marcadores `{rev}` y similares de las cadenas de interfaz. */
-export function conValores(plantilla: string, valores: Record<string, string>) {
-  return plantilla.replace(/\{(\w+)\}/g, (coincidencia, clave) =>
-    clave in valores ? valores[clave] : coincidencia,
-  );
+/**
+ * El proyecto de un slug con el anterior y el siguiente, dando la vuelta en los extremos.
+ * Devuelve `undefined` si el slug no existe.
+ */
+export function proyectoConVecinos(idioma: Idioma, slug: string) {
+  const { proyectos } = contenido[idioma];
+  const i = proyectos.findIndex((p) => p.slug === slug);
+  if (i === -1) return undefined;
+  return {
+    proyecto: proyectos[i],
+    anterior: proyectos.at(i - 1)!,
+    siguiente: proyectos[(i + 1) % proyectos.length],
+  };
 }

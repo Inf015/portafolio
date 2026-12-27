@@ -6,9 +6,67 @@
  * falla. Es la única defensa real contra que una traducción se quede a medias.
  */
 
+import type { ClaveImagen } from "./comun";
+
+export type Slug =
+  | "ing-pista-ai"
+  | "franky"
+  | "gestor"
+  | "kepubli"
+  | "la-infanteria"
+  | "delta"
+  | "focused"
+  | "facturacion"
+  | "botqa"
+  | "tinta-de-luna"
+  | "tienda-y-demos";
+
+export type Nivel = "destacado" | "secundario" | "lista";
+
+export type Categoria =
+  | "web"
+  | "movil"
+  | "escritorio"
+  | "infraestructura"
+  | "ia"
+  | "qa";
+
+export type Figura = {
+  /** Clave del recurso en `comun.ts`: la imagen es la misma en los dos idiomas. */
+  recurso: ClaveImagen;
+  alt: string;
+  pie: string;
+};
+
+export type Proyecto = {
+  slug: Slug;
+  nombre: string;
+  /** La línea grande. Máximo 70 caracteres. */
+  frase: string;
+  /** Qué construyó, para el CV. Máximo 115 caracteres; solo los destacados. */
+  lineaCv?: string;
+  /** Máximo dos oraciones. */
+  resumen: string;
+  rol: string;
+  nivel: Nivel;
+  categorias: Categoria[];
+  caso: {
+    problema?: string;
+    /** De dos a cuatro. */
+    hice: string[];
+    verifique?: string;
+    resultado?: string;
+  };
+  tags: string[];
+  estado?: string;
+  enlace?: string;
+  figuras?: Figura[];
+  /** Cifra de pruebas que respalda el caso. Los proyectos sin suite no la llevan. */
+  cifra?: { valor: string; nota: string };
+};
+
 export type GrupoHabilidades = {
   categoria: string;
-  descripcion: string;
   items: string[];
 };
 
@@ -19,29 +77,6 @@ export type Puesto = {
   actual: boolean;
   logros: string[];
   tags: string[];
-};
-
-export type Figura = {
-  /** Clave del recurso en `comun.ts`: la imagen es la misma en los dos idiomas. */
-  recurso: string;
-  alt: string;
-  pie: string;
-  numero: number;
-};
-
-export type Proyecto = {
-  nombre: string;
-  resumen: string;
-  rol: string;
-  detalles: string[];
-  tags: string[];
-  destacado: boolean;
-  /** Rótulo de la cabecera. Si se omite, se deduce de `destacado`. */
-  estado?: string;
-  enlace?: string;
-  figuras?: Figura[];
-  /** Cifra de pruebas que respalda el caso. Los proyectos sin suite no la llevan. */
-  cifra?: { valor: string; nota: string };
 };
 
 export type Etapa = { paso: string; detalle: string };
@@ -74,15 +109,13 @@ export type ReporteDefecto = {
   evidencia: string;
 };
 
-/** Las ocho secciones del documento, en orden. Alimentan el menú y los títulos. */
+/** Las secciones de la portada. Sus títulos alimentan también el menú. */
 export type ClaveSeccion =
-  | "perfil"
+  | "proyectos"
+  | "experiencia"
   | "habilidades"
   | "comoTrabajo"
-  | "experiencia"
-  | "proyectos"
   | "formacion"
-  | "intereses"
   | "contacto";
 
 export type Seccion = {
@@ -98,41 +131,15 @@ export type Contenido = {
   nombreIdioma: string;
 
   titulo: string;
-  subtitulo: string;
+  /** La frase de la portada. */
+  titular: string;
+  /** Para los metadatos. */
+  descripcion: string;
   ubicacion: string;
-  pitch: string;
-  lema: string;
   sobreMi: string[];
 
   secciones: Record<ClaveSeccion, Seccion>;
 
-  paralelo: {
-    etiqueta: string;
-    titulo: string;
-    texto: string;
-    columnaPista: string;
-    columnaSoftware: string;
-    ciclo: {
-      paso: string;
-      pista: string;
-      pistaDetalle: string;
-      software: string;
-      softwareDetalle: string;
-    }[];
-  };
-
-  /** Rótulos de la traza de pruebas; las cifras viven en `comun.ts`. */
-  traza: {
-    etiqueta: string;
-    contexto: string;
-    aprobadas: string;
-    fallidas: string;
-    omitidas: string;
-    omitidasNota: string;
-    aria: string;
-  };
-
-  metricas: { valor: string; etiqueta: string; nota: string }[];
   flujoTrabajo: Etapa[];
   casoDePrueba: CasoDePrueba;
   reporteDefecto: ReporteDefecto;
@@ -142,102 +149,115 @@ export type Contenido = {
   educacion: {
     titulo: string;
     institucion: string;
+    /** La forma corta, para donde el nombre completo no cabe. */
+    siglas: string;
     periodo: string;
     distincion?: string;
+    proyectoFinal: { nombre: string; slug: Slug; detalle: string };
   };
-  certificaciones: { nombre: string; estado: string; anio: string }[];
+  certificaciones: {
+    nombre: string;
+    emisor: string;
+    /** Solo si está en curso; un certificado terminado no lo lleva. */
+    estado?: string;
+    anio?: string;
+  }[];
   idiomas: { idioma: string; nivel: string }[];
-  intereses: { titulo: string; detalle: string; datos: string[] }[];
-
-  figuras: {
-    retrato: Figura;
-    telemetria: Figura;
-    piloto: Figura;
-    pista: Figura;
-  };
+  intereses: string[];
 
   /** Todo lo que el sitio dice por su cuenta, fuera del contenido. */
   ui: {
+    retrato: string;
     saltarAlContenido: string;
-    heroLinea: string;
-    verDetalle: string;
     navegacionPrincipal: string;
     abrirMenu: string;
     cerrarMenu: string;
-    verCV: string;
-    cv: string;
     cambiarIdioma: string;
+    verCV: string;
+    hablemos: string;
 
-    encabezadoDocumento: string;
-    revision: string;
-    contactar: string;
-    verCasos: string;
-    disponible: string;
-    documentoVerificado: string;
-    fichaRol: string;
-    fichaUbicacion: string;
-    fichaCertificacion: string;
-    fichaCertificacionValor: string;
-    fichaFormacion: string;
-    fichaFormacionValor: string;
-
-    figura: string;
-    foto: string;
-    /** Las comillas del idioma: « » en español, “ ” en inglés. */
-    comillas: { abre: string; cierra: string };
-
-    elCicloPasoAPaso: string;
-    casoDePrueba: string;
-    reporteDefecto: string;
-    severidad: string;
-    modulo: string;
-    prioridad: string;
-    precondiciones: string;
-    pasos: string;
-    resultadoEsperado: string;
-    resultadoObtenido: string;
-    esperado: string;
-    obtenido: string;
-    entorno: string;
-    pasosParaReproducir: string;
-    impacto: string;
-    evidenciaAdjunta: string;
-    derivoEn: string;
-
-    enCurso: string;
-    caso: string;
-    destacado: string;
-    personal: string;
-    rol: string;
-    detalle: string;
-    verProyecto: string;
-
-    educacion: string;
-    certificaciones: string;
-    idiomasEtiqueta: string;
-
-    noEncontradoTitulo: string;
-    noEncontradoTexto: string;
-    volverAlInicio: string;
-
-    contactoDisponible: string;
-    contactoNoDisponible: string;
-    escribirme: string;
-    email: string;
-    telefono: string;
-    finDelDocumento: string;
+    selector: {
+      etiqueta: string;
+      anterior: string;
+      siguiente: string;
+      verTodos: string;
+    };
+    filtros: {
+      etiqueta: string;
+      todos: string;
+      /** Rótulo del conteo que se anuncia al filtrar. */
+      mostrando: string;
+      categorias: Record<Categoria, string>;
+    };
+    /** La página de cada caso y los enlaces que llevan a ella. */
+    caso: {
+      verCaso: string;
+      problema: string;
+      hice: string;
+      verifique: string;
+      resultado: string;
+      rol: string;
+      tecnologias: string;
+      verProyecto: string;
+      volver: string;
+      anterior: string;
+      siguiente: string;
+    };
+    /** Los dos ejemplos plegados de «Cómo trabajo». */
+    detalles: {
+      casoDePrueba: string;
+      reporteDefecto: string;
+      modulo: string;
+      prioridad: string;
+      severidad: string;
+      entorno: string;
+      precondiciones: string;
+      pasos: string;
+      pasosParaReproducir: string;
+      resultadoEsperado: string;
+      resultadoObtenido: string;
+      impacto: string;
+      evidencia: string;
+      derivoEn: string;
+    };
+    formacion: {
+      educacion: string;
+      certificaciones: string;
+      idiomas: string;
+      intereses: string;
+      proyectoFinal: string;
+    };
+    contacto: {
+      disponible: string;
+      noDisponible: string;
+      escribirme: string;
+      email: string;
+      telefono: string;
+    };
+    noEncontrado: {
+      codigo: string;
+      titulo: string;
+      texto: string;
+      volver: string;
+    };
   };
 
-  /** Etiquetas propias del CV, que no aparecen en el portafolio. */
+  /** El CV: titular, resumen y rótulos, en el orden en que aparecen. */
   cv: {
     tituloPagina: string;
     descripcionPagina: string;
-    perfil: string;
-    competencias: string;
-    experiencia: string;
-    proyectos: string;
-    educacion: string;
-    certificaciones: string;
+    titular: string;
+    resumen: string;
+    etiquetas: {
+      resumen: string;
+      experiencia: string;
+      proyectos: string;
+      habilidades: string;
+      educacion: string;
+      proyectoFinal: string;
+      certificaciones: string;
+      idiomas: string;
+    };
     descargarPdf: string;
     volver: string;
     /** Nombre con el que el PDF aterriza en el disco de quien lo descarga. */
