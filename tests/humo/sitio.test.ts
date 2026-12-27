@@ -1,4 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { contenido } from "@/data/contenido";
+import { SITIO } from "@/data/comun";
 import { IDIOMAS } from "@/data/idiomas";
 
 /**
@@ -20,6 +22,18 @@ const pedir = (ruta: string, cabeceras: HeadersInit = {}) =>
 
 const destino = (respuesta: Response) =>
   (respuesta.headers.get("location") ?? "").replace(BASE, "");
+
+/** Los textos llegan escapados en el HTML: `&` se vuelve `&amp;`, y así con el resto. */
+const escapar = (texto: string) =>
+  texto.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" })[c]!);
+
+const escaparRegex = (texto: string) => texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** El `href` del enlace canónico de una página. */
+const canonico = (html: string) =>
+  html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0].match(/href="([^"]+)"/)?.[1] ?? "";
+
+const proyectosDe = (idioma: (typeof IDIOMAS)[number]) => contenido[idioma].proyectos;
 
 beforeAll(async () => {
   try {
@@ -125,6 +139,54 @@ describe("lo que buscan los rastreadores", () => {
     const xml = await (await pedir("/sitemap.xml")).text();
     for (const idioma of IDIOMAS) expect(xml).toContain(`/${idioma}</loc>`);
     expect(xml).not.toContain("/cv");
+  });
+});
+
+describe.each(IDIOMAS)("los casos de proyecto en %s", (idioma) => {
+  it.each(proyectosDe(idioma).map((p) => [p.slug, p.nombre] as const))(
+    "%s responde 200 con su nombre en el título y su canónico",
+    async (slug, nombre) => {
+      const r = await pedir(`/${idioma}/proyectos/${slug}`);
+      expect(r.status).toBe(200);
+      const html = await r.text();
+      expect(html).toMatch(new RegExp(`<h1[^>]*>${escaparRegex(escapar(nombre))}</h1>`));
+      expect(canonico(html)).toMatch(new RegExp(`${escaparRegex(SITIO)}/${idioma}/proyectos/${slug}$`));
+    },
+  );
+
+  it("un slug que no existe responde 404", async () => {
+    const r = await pedir(`/${idioma}/proyectos/no-existe`);
+    expect(r.status).toBe(404);
+    expect(await r.text()).toContain("Error 404");
+  });
+});
+
+describe.each(IDIOMAS)("la portada en %s tras el rediseño", (idioma) => {
+  it("enlaza los cuatro proyectos destacados", async () => {
+    const html = await (await pedir(`/${idioma}`)).text();
+    const destacados = proyectosDe(idioma).filter((p) => p.nivel === "destacado");
+    expect(destacados).toHaveLength(4);
+    for (const p of destacados) {
+      expect(html).toContain(`href="/${idioma}/proyectos/${p.slug}"`);
+    }
+  });
+
+  it("no menciona proyectos ni títulos retirados", async () => {
+    const html = (await (await pedir(`/${idioma}`)).text()).toLowerCase();
+    for (const retirado of ["colorado launcher", "gastos de la casa", "ingeniero qa"]) {
+      expect(html).not.toContain(retirado);
+    }
+  });
+});
+
+describe("el sitemap incluye los casos de proyecto", () => {
+  it("lista la URL de cada proyecto en los dos idiomas", async () => {
+    const xml = await (await pedir("/sitemap.xml")).text();
+    for (const idioma of IDIOMAS) {
+      for (const p of proyectosDe(idioma)) {
+        expect(xml).toContain(`/${idioma}/proyectos/${p.slug}</loc>`);
+      }
+    }
   });
 });
 
